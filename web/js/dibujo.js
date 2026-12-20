@@ -12,7 +12,7 @@ const barra = (puntos) =>
   `<polyline points="${puntos}" fill="none" stroke="#1f1a33" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>` +
   `<polyline points="${puntos}" fill="none" stroke="#c9f158" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>`;
 
-export function dibujar({ letra, dedos, pulgar }) {
+export function dibujar({ letra, dedos, pulgar, orientacion }) {
   const palma = `<path class="piel" d="M62 150H196V232Q190 268 172 278V312H90V278Q62 258 62 226Z"/>`;
   const todos = Object.entries(dedos).map(([d, e]) => (e === "doblado" ? "" : dedo(d, e))).join("");
   let capas;
@@ -25,13 +25,15 @@ export function dibujar({ letra, dedos, pulgar }) {
       barra("82,240 88,212 108,190");
   else {
     // El pulgar va debajo: la punta asoma después del último dedo que lo cubre.
-    const punta = pulgar === "bajo_tres" ? 168 : 134;
+    const tres = pulgar === "bajo_tres" || dedos.anular === "sobre";
+    const punta = tres ? 168 : 134;
     capas = palma + barra(`80,240 90,196 ${punta},172`) + todos;
     // Los dedos que no cubren el pulgar quedan más bajos y detrás de la punta.
-    const detras = pulgar === "bajo_tres" ? ["menique"] : ["anular", "menique"];
+    const detras = tres ? ["menique"] : ["anular", "menique"];
     const delante = Object.keys(dedos).filter((d) => !detras.includes(d));
     capas = palma + detras.map((d) => dedo(d, "cerrado")).join("") + barra(`80,240 90,196 ${punta},166`) +
       delante.map((d) => dedo(d, "cerrado")).join("");
   }
+  if (orientacion === "abajo") capas = `<g transform="rotate(180 115 175)">${capas}</g>`;
   return `<svg viewBox="0 0 230 320" role="img" aria-label="Dibujo esquemático de la letra ${letra}">${capas}</svg>`;
 }

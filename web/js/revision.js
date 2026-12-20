@@ -1,6 +1,6 @@
 // Arma la hoja de revisión con los mismos datos, dibujos y mensajes que usa la práctica.
-import { dibujar } from "./dibujo.js";
-import { mensajesPosibles } from "./verificar.js";
+import { dibujar } from "./dibujo.js?v=2";
+import { mensajesPosibles } from "./verificar.js?v=2";
 
 // Mensajes fijos de app.js e index.html que también ve la persona.
 const GENERALES = [
@@ -34,8 +34,8 @@ function tabla(textos) {
     el("tbody", {}, ...textos.map(fila)));
 }
 
-const { letras } = await (await fetch("lecciones/peru.json?v=4")).json();
-const alfabeto = await (await fetch("lecciones/peru_alfabeto.json?v=2")).json();
+const { letras } = await (await fetch("lecciones/peru.json?v=5")).json();
+const alfabeto = await (await fetch("lecciones/peru_alfabeto.json?v=3")).json();
 for (const l of letras) {
   const figura = el("div");
   figura.innerHTML = dibujar(l); // SVG generado por nuestro propio código, sin datos externos

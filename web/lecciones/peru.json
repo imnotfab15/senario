@@ -1,18 +1,67 @@
 {
-  "pais": "Perú",
-  "lengua": "Lengua de Señas Peruana",
-  "fuente": "Ministerio de Educación del Perú, Lengua de Señas Peruana, 2015, páginas 42, 69 y 70",
-  "validada": false,
-  "letras": [
-    {"letra": "L", "descripcion": "Índice arriba y pulgar hacia el costado. Los otros tres dedos, cerrados.",
-     "dedos": {"indice": "arriba", "medio": "cerrado", "anular": "cerrado", "menique": "cerrado"}, "pulgar": "afuera"},
-    {"letra": "U", "descripcion": "Índice y meñique arriba. El pulgar sujeta el medio y el anular.",
-     "dedos": {"indice": "arriba", "medio": "cerrado", "anular": "cerrado", "menique": "arriba"}, "pulgar": "cruzado"},
-    {"letra": "F", "descripcion": "Medio, anular y meñique arriba. El índice se dobla hacia el pulgar.",
-     "dedos": {"indice": "doblado", "medio": "arriba", "anular": "arriba", "menique": "arriba"}, "pulgar": "junto_indice"},
-    {"letra": "M", "descripcion": "Índice, medio y anular doblados sobre el pulgar. Meñique cerrado.",
-     "dedos": {"indice": "cerrado", "medio": "cerrado", "anular": "cerrado", "menique": "cerrado"}, "pulgar": "bajo_tres", "pulgar_oculto": true},
-    {"letra": "N", "descripcion": "Índice y medio doblados sobre el pulgar. Anular y meñique cerrados.",
-     "dedos": {"indice": "cerrado", "medio": "cerrado", "anular": "cerrado", "menique": "cerrado"}, "pulgar": "bajo_dos", "pulgar_oculto": true}
-  ]
+ "pais": "Perú",
+ "lengua": "Lengua de Señas Peruana",
+ "fuente": "Ministerio de Educación del Perú, Lengua de Señas Peruana, 2015, páginas 42, 69 y 70",
+ "validada": false,
+ "letras": [
+  {
+   "letra": "L",
+   "descripcion": "Índice arriba y pulgar hacia el costado. Los otros tres dedos, cerrados.",
+   "dedos": {
+    "indice": "arriba",
+    "medio": "cerrado",
+    "anular": "cerrado",
+    "menique": "cerrado"
+   },
+   "pulgar": "afuera"
+  },
+  {
+   "letra": "U",
+   "descripcion": "Índice y meñique arriba. El pulgar sujeta el medio y el anular.",
+   "dedos": {
+    "indice": "arriba",
+    "medio": "cerrado",
+    "anular": "cerrado",
+    "menique": "arriba"
+   },
+   "pulgar": "cruzado"
+  },
+  {
+   "letra": "F",
+   "descripcion": "Medio, anular y meñique arriba. El índice se dobla hacia el pulgar.",
+   "dedos": {
+    "indice": "doblado",
+    "medio": "arriba",
+    "anular": "arriba",
+    "menique": "arriba"
+   },
+   "pulgar": "junto_indice"
+  },
+  {
+   "letra": "M",
+   "descripcion": "Mano hacia abajo. Índice, medio y anular doblados sobre el pulgar. Meñique cerrado.",
+   "dedos": {
+    "indice": "sobre",
+    "medio": "sobre",
+    "anular": "sobre",
+    "menique": "cerrado"
+   },
+   "pulgar": "debajo",
+   "pulgar_oculto": true,
+   "orientacion": "abajo"
+  },
+  {
+   "letra": "N",
+   "descripcion": "Mano hacia abajo. Índice y medio doblados sobre el pulgar. Anular y meñique cerrados.",
+   "dedos": {
+    "indice": "sobre",
+    "medio": "sobre",
+    "anular": "cerrado",
+    "menique": "cerrado"
+   },
+   "pulgar": "debajo",
+   "pulgar_oculto": true,
+   "orientacion": "abajo"
+  }
+ ]
 }

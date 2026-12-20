@@ -79,21 +79,24 @@
   },
   {
    "letra": "M",
-   "descripcion": "Índice, medio y anular doblados sobre el pulgar. Meñique cerrado.",
+   "descripcion": "Mano hacia abajo. Índice, medio y anular doblados sobre el pulgar. Meñique cerrado.",
    "movimiento": false,
-   "lectura_dudosa": false
+   "lectura_dudosa": false,
+   "correccion": "La guía del Ministerio la dibuja con la mano hacia arriba. R01 la hace hacia abajo y confirmó que es lo habitual (2026-12-20)."
   },
   {
    "letra": "N",
-   "descripcion": "Índice y medio doblados sobre el pulgar. Anular y meñique cerrados.",
+   "descripcion": "Mano hacia abajo. Índice y medio doblados sobre el pulgar. Anular y meñique cerrados.",
    "movimiento": false,
-   "lectura_dudosa": false
+   "lectura_dudosa": false,
+   "correccion": "La guía del Ministerio la dibuja con la mano hacia arriba. R01 la hace hacia abajo y confirmó que es lo habitual (2026-12-20)."
   },
   {
    "letra": "Ñ",
-   "descripcion": "La forma de la N, moviendo la mano de un lado a otro.",
+   "descripcion": "La forma de la N, con la mano hacia abajo, moviéndola de un lado a otro.",
    "movimiento": true,
-   "lectura_dudosa": false
+   "lectura_dudosa": false,
+   "correccion": "La guía del Ministerio la dibuja con la mano hacia arriba. R01 la hace hacia abajo y confirmó que es lo habitual (2026-12-20)."
   },
   {
    "letra": "O",

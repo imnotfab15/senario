@@ -1,6 +1,6 @@
 import { Camara, comoLista, entregar, hoy } from "./camara.js";
-import { verificar } from "./verificar.js";
-import { dibujar } from "./dibujo.js";
+import { verificar } from "./verificar.js?v=2";
+import { dibujar } from "./dibujo.js?v=2";
 
 const $ = (id) => document.getElementById(id);
 const video = $("video");
@@ -16,7 +16,7 @@ let descargado = true;
 
 // ---------- Lección ----------
 async function cargar() {
-  const r = await fetch("lecciones/peru.json?v=4");
+  const r = await fetch("lecciones/peru.json?v=5");
   if (!r.ok) throw new Error("No se pudo cargar la lección");
   leccion = await r.json();
   leccion.letras.forEach((l, i) => {

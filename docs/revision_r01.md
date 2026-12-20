@@ -27,7 +27,7 @@ Las 27 descripciones coinciden con los dibujos de la guía. Al medir los ejemplo
 
 | Letra | Dibujo y descripción | Cómo la hizo R01 | Estado |
 |---|---|---|---|
-| M, N, Ñ | Mano hacia arriba | **Mano hacia abajo** (dedos a unos −90°) | Preguntar si es la forma habitual |
+| M, N, Ñ | Mano hacia arriba | **Mano hacia abajo** (dedos a unos −90°) | **Confirmado:** es lo habitual. Descripciones y reglas cambiadas |
 | P | Mano hacia abajo, un dedo estirado | Mano de costado; índice hacia abajo, tocando el pulgar | Ya estaba marcada como dudosa |
 | Q | Índice y pulgar estirados | Índice curvo, como pinza abierta hacia abajo | Revisar la descripción |
 | X | Índice en gancho | Índice casi recto, inclinado; solo la punta algo doblada | Preguntar |
@@ -45,3 +45,26 @@ Las demás letras coinciden con la descripción: dedos estirados o cerrados dond
 | N | 0/24 |
 
 M y N fallan porque la regla exige la mano vertical con los nudillos hacia arriba y la palma hacia la cámara. No se cambia la regla con una sola persona: primero hay que confirmar si la mano hacia abajo es la forma habitual.
+
+## Cambio de M y N (2026-12-20)
+
+R01 confirmó que M, N y Ñ se hacen normalmente con la mano hacia abajo. Nuevas reglas:
+
+- La mano debe apuntar hacia abajo (inclinación de 135° o más). R01: 152–176°.
+- Los dedos que cubren el pulgar van medio doblados (55–145°). R01: 75–131°. Los demás, cerrados.
+- La M se distingue de la N por el anular: sobre el pulgar en la M, cerrado en la N. Así ya no depende del pulgar, que la cámara no ve.
+- Con la mano hacia abajo no se revisa la palma, porque mira al cuerpo.
+
+Con sus ejemplos, cuadro por cuadro:
+
+| Regla | Su propia letra | Otras letras aprobadas por error |
+|---|---|---|
+| L | 28/28 | 25 de 1249 (cuadros de G) |
+| U | 24/24 | 0 |
+| F | 29/29 | 0 |
+| M | 24/24 | 1 de 1253 (Ñ) |
+| N | 24/24 | 225 de 1253 (casi todos Ñ) |
+
+Que N acepte la Ñ es esperable: es la misma forma, y la página de práctica no revisa el movimiento. Que L acepte algunos cuadros de G se corregirá al crear la regla de G, que debe exigir el índice horizontal.
+
+Ojo: se ajustó con una sola persona. La fase 1 con 5 personas dirá si los límites sirven en general.

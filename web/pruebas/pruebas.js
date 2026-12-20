@@ -5,7 +5,7 @@ const L = Object.fromEntries(letras.map((l) => [l.letra, l]));
 
 // Plano de la palma: x = hacia el meñique, y = hacia los dedos, z = delante de la palma.
 const BASE = { indice: [0, 1], medio: [0.28, 1], anular: [0.54, 0.96], menique: [0.8, 0.88] };
-const GIROS = { arriba: [8, 5, 5], cerrado: [75, 95, 50], doblado: [45, 60, 20], medias: [35, 40, 20] };
+const GIROS = { arriba: [8, 5, 5], cerrado: [75, 95, 50], doblado: [45, 60, 20], medias: [35, 40, 20], sobre: [35, 40, 20] };
 export function mano(dedos, pulgar) {
   const p = [[0.28, 0, 0], [0.02, 0.2, 0.1], [-0.12, 0.45, 0.15], null, pulgar];
   p[3] = [0, 1, 2].map((i) => (p[2][i] + pulgar[i]) / 2);
@@ -28,32 +28,37 @@ const camara = (p, { zurda = false, giro = 0, tam = 0.09, dorso = false } = {}) 
   return { x: tam * (x * Math.cos(r) - y * Math.sin(r)), y: -tam * (x * Math.sin(r) + y * Math.cos(r)), z: -tam * z };
 });
 const D = (indice, medio, anular, menique) => ({ indice, medio, anular, menique });
-const [a, c, d] = ["arriba", "cerrado", "doblado"];
+const [a, c, d, s] = ["arriba", "cerrado", "doblado", "sobre"];
 const T = { afuera: [-0.75, 0.75, 0.1], cruzado: [0.4, 0.75, 0.6], bajo3: [0.66, 0.95, 0.15], bajo2: [0.4, 0.95, 0.15], frente: [0.15, 0.95, 0.75], pegado: [-0.2, 1.1, 0.15] };
 const CASOS = {
   L: mano(D(a, c, c, c), T.afuera), U: mano(D(a, c, c, a), T.cruzado), F: mano(D(d, a, a, a), [0.05, 1.0, 0.45]),
-  M: mano(D(c, c, c, c), T.bajo3), N: mano(D(c, c, c, c), T.bajo2),
+  M: mano(D(s, s, s, c), T.bajo3), N: mano(D(s, s, c, c), T.bajo2),
   A: mano(D(c, c, c, c), T.pegado), S: mano(D(c, c, c, c), T.frente),
   B: mano(D(a, a, a, a), [0.4, 0.8, 0.2]), V: mano(D(a, a, c, c), T.cruzado), I: mano(D(c, c, c, a), T.cruzado), Y: mano(D(c, c, c, a), T.afuera),
 };
+// M y N se hacen con la mano hacia abajo.
+const POSE = { M: { giro: 180 }, N: { giro: 180 } };
+const pose = (x, o = {}) => ({ ...POSE[x], ...o, giro: (POSE[x]?.giro ?? 0) + (o.giro ?? 0) });
 const filas = [];
 const probar = (nombre, ok, nota = "") => filas.push({ nombre, ok, nota });
 for (const [hecha, puntos] of Object.entries(CASOS)) for (const pedida of "LUFMN") {
-  const r = verificar(L[pedida], camara(puntos));
+  const r = verificar(L[pedida], camara(puntos, pose(hecha)));
   probar(`pide ${pedida}, hace ${hecha}`, r.correcta === (hecha === pedida), r.errores.map((e) => e.texto).join(" "));
 }
 for (const x of "LUFMN") {
   for (const [n, o] of Object.entries({ zurda: { zurda: true }, "girada 20°": { giro: 20 }, pequeña: { tam: 0.04 } })) {
-    const r = verificar(L[x], camara(CASOS[x], o));
+    const r = verificar(L[x], camara(CASOS[x], pose(x, o)));
     probar(`${x} ${n}`, r.correcta, r.errores.map((e) => e.texto).join(" "));
   }
-  for (const [n, o] of Object.entries({ dorso: { dorso: true }, "girada 80°": { giro: 80 } })) {
-    const r = verificar(L[x], camara(CASOS[x], o));
+  // Con la mano hacia abajo no se distingue palma de dorso: M y N no prueban el dorso.
+  const malas = L[x].orientacion === "abajo" ? { "girada 80°": { giro: 80 } } : { dorso: { dorso: true }, "girada 80°": { giro: 80 } };
+  for (const [n, o] of Object.entries(malas)) {
+    const r = verificar(L[x], camara(CASOS[x], pose(x, o)));
     probar(`${x} ${n}: corrige la mano`, r.errores[0]?.dedo === "mano", JSON.stringify(r.errores));
   }
 }
-const corrige = (n, x, puntos, dedo) => {
-  const r = verificar(L[x], camara(puntos));
+const corrige = (n, x, puntos, dedo, o) => {
+  const r = verificar(L[x], camara(puntos, o));
   probar(n, r.errores[0]?.dedo === dedo, r.errores.map((e) => e.texto).join(" "));
 };
 corrige("L con medio a medias", "L", mano(D(a, "medias", c, c), T.afuera), "medio");
@@ -62,8 +67,10 @@ corrige("U con meñique cerrado", "U", mano(D(a, c, c, c), T.cruzado), "menique"
 corrige("U con pulgar afuera", "U", mano(D(a, c, c, a), T.afuera), "pulgar");
 corrige("F con índice estirado", "F", mano(D(a, a, a, a), [0.05, 1.0, 0.45]), "indice");
 corrige("F con pulgar lejos", "F", mano(D(d, a, a, a), T.afuera), "pulgar");
-corrige("M con pulgar corto", "M", CASOS.N, "pulgar");
-corrige("N con pulgar largo", "N", CASOS.M, "pulgar");
+corrige("M con el anular cerrado", "M", CASOS.N, "anular", pose("M"));
+corrige("N con el anular sobre el pulgar", "N", CASOS.M, "anular", pose("N"));
+corrige("M con la mano hacia arriba", "M", CASOS.M, "mano");
+corrige("M en puño", "M", mano(D(c, c, c, c), T.bajo3), "indice", pose("M"));
 const alfabeto = await (await fetch("../lecciones/peru_alfabeto.json")).json();
 probar("el alfabeto tiene 27 letras distintas", new Set(alfabeto.letras.map((l) => l.letra)).size === 27);
 for (const l of letras) {
