@@ -121,10 +121,10 @@
   },
   {
    "letra": "S",
-   "descripcion": "Puño cerrado con el pulgar cruzado por delante de los dedos, con movimiento.",
+   "descripcion": "Puño cerrado con el pulgar cruzado por delante de los dedos. La mano dibuja una S en el aire.",
    "movimiento": true,
    "lectura_dudosa": false,
-   "correccion": "La persona sorda que revisó (R01, 2026-12-20) indicó que la S tiene movimiento. La guía del Ministerio la muestra quieta. Falta describir el movimiento."
+   "correccion": "La persona sorda que revisó (R01, 2026-12-20) indicó que, con esta forma de mano, se dibuja una S en el aire. La guía del Ministerio la muestra quieta."
   },
   {
    "letra": "T",
