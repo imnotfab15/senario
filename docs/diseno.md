@@ -1,7 +1,7 @@
 # Plataforma para aprender lengua de señas con la cámara
 
 - **Nombre:** pendiente
-- **Versión:** 0.6, borrador del 19 de diciembre de 2026
+- **Versión:** 0.7, borrador del 19 de diciembre de 2026
 - **Estado:** fase 0 completa, por validar. Prototipo de la [fase 1](fase1_prueba.md) construido, sin probar con personas.
 
 ## 1. Qué es
@@ -165,3 +165,4 @@ INCLUEDU (Perú), ELdeS (Uruguay), Hand Talk (Brasil), Comuseñas (Argentina), D
 | 2026-12-19 | 0.4: prototipo de 5 letras; M y N sin calificación automática del pulgar |
 | 2026-12-20 | 0.5: hoja de revisión y cálculo de resultados con metas fijadas; «grabar» cambia a «guardar ejemplos» |
 | 2026-12-20 | 0.6: página para guardar ejemplos de las 27 letras, hoja de revisión completa y envío desde el celular |
+| 2026-12-20 | 0.7: primera revisión de una persona sorda (R01): la S tiene movimiento |

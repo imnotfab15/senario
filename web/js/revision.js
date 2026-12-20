@@ -35,7 +35,7 @@ function tabla(textos) {
 }
 
 const { letras } = await (await fetch("lecciones/peru.json?v=4")).json();
-const alfabeto = await (await fetch("lecciones/peru_alfabeto.json?v=1")).json();
+const alfabeto = await (await fetch("lecciones/peru_alfabeto.json?v=2")).json();
 for (const l of letras) {
   const figura = el("div");
   figura.innerHTML = dibujar(l); // SVG generado por nuestro propio código, sin datos externos

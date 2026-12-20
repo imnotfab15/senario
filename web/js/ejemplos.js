@@ -68,7 +68,7 @@ function elegir(i) {
   $("letra").textContent = l.letra;
   $("descripcion").textContent = l.descripcion;
   $("extra").textContent = [
-    l.movimiento ? "Tiene movimiento: hazlo completo durante la grabación de puntos (2,5 segundos)." : "",
+    l.movimiento ? "Tiene movimiento: hazlo completo mientras se guardan los puntos (2,5 segundos)." : "",
     l.lectura_dudosa ? "La descripción es dudosa: haz la seña como la conoces." : "",
   ].join(" ");
   actualizar();
@@ -208,7 +208,7 @@ function deshacer() {
 
 // ---------- Inicio ----------
 async function iniciar() {
-  const r = await fetch("lecciones/peru_alfabeto.json?v=1");
+  const r = await fetch("lecciones/peru_alfabeto.json?v=2");
   if (!r.ok) throw new Error("No se pudo cargar el alfabeto");
   alfabeto = await r.json();
   for (const [i, l] of alfabeto.letras.entries()) {
