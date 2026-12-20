@@ -1,7 +1,7 @@
 # Plataforma para aprender lengua de señas con la cámara
 
 - **Nombre:** pendiente
-- **Versión:** 0.4, borrador del 19 de diciembre de 2026
+- **Versión:** 0.5, borrador del 19 de diciembre de 2026
 - **Estado:** fase 0 completa, por validar. Prototipo de la [fase 1](fase1_prueba.md) construido, sin probar con personas.
 
 ## 1. Qué es
@@ -80,7 +80,7 @@ La página debe aclarar que **el abecedario no es la lengua**: sirve sobre todo 
 | Fuente | Uso | Condición |
 |---|---|---|
 | [Alfabeto peruano estático](https://github.com/Expo99/Static-Hand-Gestures-of-the-Peruvian-Sign-Language-Alphabet): 24 letras, 150 imágenes por letra | Arranque | CC BY-SA 4.0: citar y compartir igual. No indica cuántas personas aparecen |
-| Grabaciones propias | Referencias y evaluación | Solo mayores de edad, con consentimiento |
+| Ejemplos propios: los 21 puntos de la mano, sin video | Referencias y evaluación | Solo mayores de edad, con consentimiento |
 | Materiales oficiales | Saber cómo es cada seña | No se copian sus imágenes sin permiso. Haremos dibujos propios |
 
 De cada participante se guardan **los puntos de la mano, no el video**, con un código en vez del nombre. Puede pedir que se borren.
@@ -111,10 +111,10 @@ La propuesta es hacerla en **dos momentos**, no solo al final:
 
 | Momento | Qué revisa | Tiempo |
 |---|---|---|
-| **Antes de grabar** | Que las letras y los dibujos estén bien | Unos 30 minutos, puede ser por videollamada |
+| **Antes de guardar ejemplos** | Que las letras y los dibujos estén bien | Unos 30 minutos, puede ser por videollamada |
 | **Antes de publicar** | Señas, frases, correcciones y textos | 1 a 2 horas |
 
-Si un error aparece solo al final, habría que repetir dibujos, grabaciones y mediciones. Quien valide recibe crédito, si lo desea, y de ser posible un pago.
+Si un error aparece solo al final, habría que repetir dibujos, ejemplos y mediciones. Quien valide recibe crédito, si lo desea, y de ser posible un pago.
 
 Para los otros países se buscará a una persona o asociación de cada uno. **Mientras un país no esté validado, se muestra como "en preparación" y no se publica como lección.**
 
@@ -143,7 +143,7 @@ Para los otros países se buscará a una persona o asociación de cada uno. **Mi
 | Confundirla con un traductor o un certificado | Aclararlo en la página |
 | Ya existen plataformas parecidas | Mencionarlas. Lo propio: gratis, abierta, privada, para varios países y con resultados medidos en público |
 
-**Fuera del alcance:** traducir conversaciones, certificar, reemplazar a docentes sordos, cuentas de usuario y grabar a menores de edad.
+**Fuera del alcance:** traducir conversaciones, certificar, reemplazar a docentes sordos, cuentas de usuario y guardar datos de menores de edad.
 
 ## 11. Plataformas de referencia
 
@@ -163,3 +163,4 @@ INCLUEDU (Perú), ELdeS (Uruguay), Hand Talk (Brasil), Comuseñas (Argentina), D
 | 2026-12-19 | 0.2: fuentes oficiales de Ecuador, Bolivia y Colombia, y comparación de sus alfabetos |
 | 2026-12-19 | 0.3: alfabeto peruano, orden de los países y letras de la primera prueba |
 | 2026-12-19 | 0.4: prototipo de 5 letras; M y N sin calificación automática del pulgar |
+| 2026-12-20 | 0.5: hoja de revisión y cálculo de resultados con metas fijadas; «grabar» cambia a «guardar ejemplos» |

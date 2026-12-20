@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Hoja de revisión · 5 letras de la LSP</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="revision.css?v=2">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Hoja de revisión: 5 letras de la Lengua de Señas Peruana</h1>
+    <p>Gracias por revisar este proyecto. Es una página gratuita para practicar el abecedario con la cámara. Tu revisión decide qué se corrige antes de probarla con otras personas.</p>
+    <dl class="datos">
+      <div><dt>Revisa</dt><dd class="linea"></dd></div>
+      <div><dt>Fecha</dt><dd class="linea"></dd></div>
+      <div class="creditos"><dt>¿Quieres aparecer en los créditos?</dt><dd><span class="caja"></span> Sí, con este nombre: <span class="linea corta"></span> <span class="caja"></span> No</dd></div>
+    </dl>
+  </header>
+
+  <section>
+    <h2>Cómo revisar</h2>
+    <ol>
+      <li>Mira cada letra: el dibujo y la descripción.</li>
+      <li>Marca si la seña es correcta en el Perú.</li>
+      <li>Lee los mensajes que da la página cuando algo está mal. Marca <strong>Bien</strong> o <strong>Cambiar</strong>, y escribe cómo lo dirías.</li>
+    </ol>
+    <p>Los dibujos son esquemas simples, no fotos. Dinos también si se entienden.</p>
+  </section>
+
+  <div id="letras"></div>
+
+  <section class="bloque">
+    <h2>Otros mensajes de la página</h2>
+    <table>
+      <thead><tr><th>Texto</th><th class="marca">Bien</th><th class="marca">Cambiar</th><th>Cómo lo dirías</th></tr></thead>
+      <tbody id="generales"></tbody>
+    </table>
+  </section>
+
+  <section class="bloque">
+    <h2>Preguntas generales</h2>
+    <ol class="preguntas">
+      <li>¿Alguna de estas letras se hace distinto según la región del Perú o la edad de la persona?</li>
+      <li>¿Falta algo importante que una persona oyente deba saber antes de aprender el abecedario?</li>
+      <li>¿Qué cambiarías de la página para que sea útil y respetuosa con la comunidad sorda?</li>
+      <li>¿Conoces a alguien de Bolivia, Ecuador o Colombia que pueda revisar las letras de su país?</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>Fuente de las letras: Ministerio de Educación del Perú, <cite>Lengua de Señas Peruana</cite>, 2015, páginas 42, 69 y 70. Dibujos propios.</p>
+    <button id="imprimir" type="button">Imprimir o guardar como PDF</button>
+  </footer>
+</main>
+<script type="module" src="js/revision.js?v=1"></script>
+</body>
+</html>

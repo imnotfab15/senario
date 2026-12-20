@@ -23,12 +23,53 @@ export const LIMITES = {
 
 const NOMBRE = { indice: "el índice", medio: "el medio", anular: "el anular", menique: "el meñique" };
 
+// Todos los textos de corrección. La hoja de revisión los muestra tal cual.
+export const MENSAJES = {
+  arriba: (d) => `Estira ${NOMBRE[d]}.`,
+  cerrado: (d) => `Cierra más ${NOMBRE[d]}.`,
+  doblar: (d) => `Dobla ${NOMBRE[d]} hacia el pulgar.`,
+  abrir: (d) => `Abre un poco ${NOMBRE[d]}.`,
+  vertical: "Pon la mano vertical, con los nudillos hacia arriba.",
+  palma: "Gira la palma hacia la cámara.",
+  afuera: "Separa el pulgar hacia el costado.",
+  cruzar: "Cruza el pulgar sobre los dedos cerrados.",
+  noMenique: "Retira un poco el pulgar: no debe llegar al meñique.",
+  juntar: "Acerca el pulgar a la punta del índice.",
+  esconder: "Esconde el pulgar debajo de los dedos.",
+  cubrir: "Baja los dedos hasta cubrir el pulgar.",
+  meter: "Mete más el pulgar, hasta que quede debajo del anular.",
+  soloDos: "Retira un poco el pulgar: solo lo cubren el índice y el medio.",
+  retirar: "Retira un poco el pulgar.",
+};
+const M = MENSAJES;
+
+const PULGAR = {
+  afuera: ["afuera"],
+  cruzado: ["cruzar", "noMenique"],
+  junto_indice: ["juntar"],
+  bajo_tres: ["esconder", "cubrir", "meter", "retirar"],
+  bajo_dos: ["esconder", "cubrir", "soloDos", "retirar"],
+};
+
+// Lista de correcciones que puede mostrar una letra, en orden de importancia.
+export function mensajesPosibles(letra) {
+  const lista = [{ dedo: "mano", texto: M.vertical }];
+  for (const [d, e] of Object.entries(letra.dedos)) {
+    if (e === "arriba") lista.push({ dedo: d, texto: M.arriba(d) });
+    if (e === "cerrado") lista.push({ dedo: d, texto: M.cerrado(d) });
+    if (e === "doblado") lista.push({ dedo: d, texto: M.doblar(d) }, { dedo: d, texto: M.abrir(d) });
+  }
+  lista.push({ dedo: "mano", texto: M.palma });
+  for (const k of PULGAR[letra.pulgar]) lista.push({ dedo: "pulgar", texto: M[k] });
+  return lista;
+}
+
 function revisarDedo(dedo, estado, f) {
   const L = LIMITES;
-  if (estado === "arriba" && f > L.arribaMax) return `Estira ${NOMBRE[dedo]}.`;
-  if (estado === "cerrado" && f < L.cerradoMin) return `Cierra más ${NOMBRE[dedo]}.`;
-  if (estado === "doblado" && f < L.dobladoMin) return `Dobla ${NOMBRE[dedo]} hacia el pulgar.`;
-  if (estado === "doblado" && f > L.dobladoMax) return `Abre un poco ${NOMBRE[dedo]}.`;
+  if (estado === "arriba" && f > L.arribaMax) return M.arriba(dedo);
+  if (estado === "cerrado" && f < L.cerradoMin) return M.cerrado(dedo);
+  if (estado === "doblado" && f < L.dobladoMin) return M.doblar(dedo);
+  if (estado === "doblado" && f > L.dobladoMax) return M.abrir(dedo);
   return null;
 }
 
@@ -37,22 +78,20 @@ function revisarPulgar(regla, m) {
   const t = m.ubicar(4);
   if (regla === "afuera") {
     if (t.u > L.afueraMax || m.anguloPulgar < L.pulgarAfueraMin || m.pulgarNudillo < L.pulgarSeparado)
-      return "Separa el pulgar hacia el costado.";
+      return M.afuera;
   } else if (regla === "cruzado") {
-    if (t.u < L.cruceMin) return "Cruza el pulgar sobre los dedos cerrados.";
-    if (t.u > L.cruceMax) return "Retira un poco el pulgar: no debe llegar al meñique.";
+    if (t.u < L.cruceMin) return M.cruzar;
+    if (t.u > L.cruceMax) return M.noMenique;
   } else if (regla === "junto_indice") {
-    if (m.pulgarIndice > L.contacto) return "Acerca el pulgar a la punta del índice.";
+    if (m.pulgarIndice > L.contacto) return M.juntar;
   } else {
     const frente = (m.ubicar(7).n + m.ubicar(11).n) / 2;
     const puntas = (m.ubicar(8).v + m.ubicar(12).v) / 2;
-    if (t.u < L.bajoMin || t.n > frente + 0.1) return "Esconde el pulgar debajo de los dedos.";
-    if (puntas > t.v + 0.05) return "Baja los dedos hasta cubrir el pulgar.";
-    if (regla === "bajo_tres" && t.u < L.bordeNM)
-      return "Mete más el pulgar, hasta que quede debajo del anular.";
-    if (regla === "bajo_dos" && t.u > L.bordeNM)
-      return "Retira un poco el pulgar: solo lo cubren el índice y el medio.";
-    if (t.u > L.bajoMax) return "Retira un poco el pulgar.";
+    if (t.u < L.bajoMin || t.n > frente + 0.1) return M.esconder;
+    if (puntas > t.v + 0.05) return M.cubrir;
+    if (regla === "bajo_tres" && t.u < L.bordeNM) return M.meter;
+    if (regla === "bajo_dos" && t.u > L.bordeNM) return M.soloDos;
+    if (t.u > L.bajoMax) return M.retirar;
   }
   return null;
 }
@@ -61,13 +100,13 @@ export function verificar(letra, puntos) {
   const m = medir(puntos);
   const errores = [];
   if (m.inclinacion > LIMITES.inclinacionMax)
-    errores.push({ dedo: "mano", texto: "Pon la mano vertical, con los nudillos hacia arriba." });
+    errores.push({ dedo: "mano", texto: M.vertical });
   for (const [dedo, estado] of Object.entries(letra.dedos)) {
     const texto = revisarDedo(dedo, estado, m.flexion[dedo]);
     if (texto) errores.push({ dedo, texto });
   }
   if (m.palma !== null && m.palma < LIMITES.palmaMin)
-    errores.push({ dedo: "mano", texto: "Gira la palma hacia la cámara." });
+    errores.push({ dedo: "mano", texto: M.palma });
   const pulgar = revisarPulgar(letra.pulgar, m);
   if (pulgar) errores.push({ dedo: "pulgar", texto: pulgar });
   return { correcta: errores.length === 0, errores, medidas: m };

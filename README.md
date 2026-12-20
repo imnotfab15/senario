@@ -19,8 +19,14 @@ Luego entra a http://localhost:8124. La cámara solo funciona en `localhost` o c
 
 La página bloquea toda conexión externa. El video no se guarda ni se envía.
 
+## Otras páginas y programas
+
+- [revision.html](web/revision.html): hoja para que una persona sorda o docente revise letras, dibujos y textos.
+- [evaluar.py](analisis/evaluar.py): calcula si la prueba con personas cumple las metas.
+
 ## Pruebas
 
-Abre http://localhost:8124/pruebas/. Usa manos simuladas: comprueba la lógica, **no** la precisión con personas.
+- Reglas: abre http://localhost:8124/pruebas/. Usa manos simuladas: comprueba la lógica, **no** la precisión con personas.
+- Cálculo de resultados: `.venv\Scripts\python -X utf8 -m unittest discover -s analisis`.
 
 Más detalle: [diseño](docs/diseno.md), [alfabetos](docs/fase0_alfabetos.md) y [primera prueba](docs/fase1_prueba.md).
