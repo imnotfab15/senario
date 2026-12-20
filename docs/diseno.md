@@ -1,8 +1,8 @@
 # Plataforma para aprender lengua de señas con la cámara
 
 - **Nombre:** pendiente
-- **Versión:** 0.2, borrador del 19 de diciembre de 2026
-- **Estado:** fase 0 en curso. No hay código todavía.
+- **Versión:** 0.3, borrador del 19 de diciembre de 2026
+- **Estado:** fase 0 completa, por validar. No hay código todavía.
 
 ## 1. Qué es
 
@@ -43,7 +43,7 @@ Los porcentajes son de Brenda Clark (2017), citados en [Wikipedia](https://en.wi
 | Nivel 2, palabras | 15 señas | Cuando haya material y validación de cada país |
 | Nivel 3, frases | 5 a 8 frases | Fuera de la primera versión |
 
-No encontramos ninguna comparación letra por letra publicada, así que la hicimos: ver [fase 0](fase0_alfabetos.md). Ecuador y Bolivia comparten 22 de 27 letras; Colombia difiere más. Falta el Perú.
+No encontramos ninguna comparación letra por letra publicada, así que la hicimos: ver [fase 0](fase0_alfabetos.md). El Perú comparte 21 de 27 letras con Bolivia, y 17 con Ecuador y con Colombia. Por eso el orden será Bolivia, Ecuador y Colombia.
 
 ## 4. Niveles
 
@@ -130,7 +130,7 @@ Para los otros países se buscará a una persona o asociación de cada uno. **Mi
 | **5. Frases** | 5 a 8 frases peruanas | Validación de una persona sorda o docente |
 | **6. Portafolio** | README, caso de estudio y video de 2 minutos | – |
 
-**Con las fases 0 a 2 ya hay un proyecto completo para mostrar.** Las demás lo amplían. Las 5 letras de la fase 1 incluirán un par parecido, como M y N, para no probar solo las fáciles.
+**Con las fases 0 a 2 ya hay un proyecto completo para mostrar.** Las demás lo amplían. Las 5 letras de la fase 1 son L, U, F, M y N; las dos últimas son difíciles a propósito.
 
 ## 10. Riesgos
 
@@ -154,7 +154,7 @@ INCLUEDU (Perú), ELdeS (Uruguay), Hand Talk (Brasil), Comuseñas (Argentina), D
 1. Nombre del proyecto.
 2. Aceptar la validación en dos momentos.
 3. Aceptar que Ecuador, Bolivia y Colombia empiecen solo con el abecedario.
-4. Autorizar la descarga de los materiales oficiales para la fase 0.
+4. Autorizar la descarga de MediaPipe para la fase 1.
 
 ## 13. Cambios
 
@@ -162,3 +162,4 @@ INCLUEDU (Perú), ELdeS (Uruguay), Hand Talk (Brasil), Comuseñas (Argentina), D
 |---|---|
 | 2026-12-19 | 0.1: primer borrador |
 | 2026-12-19 | 0.2: fuentes oficiales de Ecuador, Bolivia y Colombia, y comparación de sus alfabetos |
+| 2026-12-19 | 0.3: alfabeto peruano, orden de los países y letras de la primera prueba |
