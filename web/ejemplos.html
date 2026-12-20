@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Guardar ejemplos · 27 letras de la LSP</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilos.css?v=2">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Guardar ejemplos de las 27 letras</h1>
+    <p>Lengua de Señas Peruana</p>
+  </div>
+  <nav class="paginas" aria-label="Páginas">
+    <a href="./">Practicar</a>
+    <a href="ejemplos.html" aria-current="page">Guardar ejemplos</a>
+    <a href="revision.html">Hoja de revisión</a>
+  </nav>
+</header>
+
+<main class="una-columna">
+  <section class="tarjeta" id="permiso">
+    <h2>Antes de empezar</h2>
+    <p>Se guardan los 21 puntos de la mano durante unos segundos. <strong>Nunca el video ni la cara.</strong> Los ejemplos servirán para que la página aprenda a revisar cada letra.</p>
+    <fieldset>
+      <legend>Confirma con la persona que hará las señas</legend>
+      <label class="opcion"><input type="checkbox" class="acepta"> Es mayor de edad.</label>
+      <label class="opcion"><input type="checkbox" class="acepta"> Sabe qué se guarda y para qué.</label>
+      <label class="opcion"><input type="checkbox" class="acepta"> Acepta que se usen en este proyecto. No se publican sin su permiso.</label>
+      <label class="opcion"><input type="checkbox" class="acepta"> Sabe que puede pedir que se borren.</label>
+    </fieldset>
+    <div class="campos">
+      <label>Código de la persona
+        <input id="codigo" maxlength="3" placeholder="R01" autocomplete="off" autocapitalize="characters">
+      </label>
+      <label>Mano con la que hace las señas
+        <select id="mano"><option value="derecha">Derecha</option><option value="izquierda">Izquierda</option></select>
+      </label>
+      <label>Cámara
+        <select id="lado"><option value="frontal">Frontal (selfi)</option><option value="trasera">Trasera (otra persona sostiene el celular)</option></select>
+      </label>
+    </div>
+  </section>
+
+  <nav id="letras" class="alfabeto" aria-label="Elige una letra"></nav>
+
+  <section class="tarjeta">
+    <div class="letra-grande">
+      <span id="letra" aria-live="polite"></span>
+      <div>
+        <p id="descripcion"></p>
+        <p id="extra" class="nota"></p>
+      </div>
+    </div>
+    <div id="escena" class="espejo">
+      <video id="video" playsinline muted></video>
+      <canvas id="lienzo" aria-hidden="true"></canvas>
+      <div id="inicio">
+        <button id="encender" class="principal">Encender cámara</button>
+        <p>El video se analiza en este equipo. No se guarda.</p>
+      </div>
+    </div>
+    <p id="consejo" role="status" aria-live="polite">Completa el recuadro de arriba y enciende la cámara.</p>
+    <div class="pie">
+      <button id="guardar" class="principal">Guardar en 3 segundos</button>
+      <button id="siguiente">Siguiente letra</button>
+      <button id="apagar" hidden>Apagar cámara</button>
+      <span id="velocidad"></span>
+    </div>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Ejemplos guardados</h2>
+    <p id="resumen" role="status"></p>
+    <div class="pie">
+      <button id="entregar" class="principal">Enviar a la laptop o descargar</button>
+      <button id="deshacer">Borrar el último</button>
+      <button id="vaciar">Borrar todo de este equipo</button>
+    </div>
+    <p class="nota">Los ejemplos quedan guardados en este navegador hasta que los borres, aunque se cierre la página.</p>
+  </section>
+</main>
+<script type="module" src="js/ejemplos.js?v=3"></script>
+</body>
+</html>

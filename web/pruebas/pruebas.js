@@ -64,6 +64,12 @@ corrige("F con índice estirado", "F", mano(D(a, a, a, a), [0.05, 1.0, 0.45]), "
 corrige("F con pulgar lejos", "F", mano(D(d, a, a, a), T.afuera), "pulgar");
 corrige("M con pulgar corto", "M", CASOS.N, "pulgar");
 corrige("N con pulgar largo", "N", CASOS.M, "pulgar");
+const alfabeto = await (await fetch("../lecciones/peru_alfabeto.json")).json();
+probar("el alfabeto tiene 27 letras distintas", new Set(alfabeto.letras.map((l) => l.letra)).size === 27);
+for (const l of letras) {
+  const igual = alfabeto.letras.find((x) => x.letra === l.letra)?.descripcion === l.descripcion;
+  probar(`descripción de ${l.letra} igual en los dos archivos`, igual);
+}
 const mal = filas.filter((f) => !f.ok);
 window.resultado = { total: filas.length, fallan: mal };
 document.getElementById("salida").textContent = `${filas.length - mal.length} de ${filas.length} pasan\n` + mal.map((f) => `FALLA ${f.nombre}: ${f.nota}`).join("\n");

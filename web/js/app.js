@@ -1,27 +1,22 @@
-import { FilesetResolver, HandLandmarker } from "../vendor/mediapipe/vision_bundle.mjs";
-import { DEDOS } from "./mano.js";
+import { Camara, comoLista, entregar, hoy } from "./camara.js";
 import { verificar } from "./verificar.js";
 import { dibujar } from "./dibujo.js";
 
 const $ = (id) => document.getElementById(id);
 const video = $("video");
-const lienzo = $("lienzo");
-const ctx = lienzo.getContext("2d");
 
 const MANTENER_MS = 800; // tiempo que la letra debe sostenerse para aprobarla
 const VENTANA_MS = 700; // tiempo que se observa antes de elegir la corrección más repetida
 
 let leccion, actual = 0;
-let detector = null, flujo = null, ultimoTiempo = -1;
 let desde = null, aprobada = false, recientes = [];
-let cuadros = [];
 let captura = null;
 const ejemplos = [];
 let descargado = true;
 
 // ---------- Lección ----------
 async function cargar() {
-  const r = await fetch("lecciones/peru.json?v=3");
+  const r = await fetch("lecciones/peru.json?v=4");
   if (!r.ok) throw new Error("No se pudo cargar la lección");
   leccion = await r.json();
   leccion.letras.forEach((l, i) => {
@@ -42,7 +37,7 @@ function elegir(i) {
   $("descripcion").textContent = l.descripcion;
   $("dibujo").innerHTML = dibujar(l);
   reiniciar();
-  aviso(flujo ? "Muestra la mano a la cámara." : "Enciende la cámara para empezar.");
+  aviso(camara.encendida ? "Muestra la mano a la cámara." : "Enciende la cámara para empezar.");
 }
 
 function reiniciar() {
@@ -61,89 +56,36 @@ function aviso(texto, clase = "") {
 const progreso = (x) => ($("progreso").firstElementChild.style.transform = `scaleX(${x})`);
 
 // ---------- Cámara ----------
-async function crearDetector() {
-  const archivos = await FilesetResolver.forVisionTasks(new URL("vendor/mediapipe/wasm", document.baseURI).href);
-  const opciones = (delegate) => ({
-    baseOptions: { modelAssetPath: "vendor/mediapipe/hand_landmarker.task", delegate },
-    runningMode: "VIDEO",
-    numHands: 1,
-  });
-  try {
-    return await HandLandmarker.createFromOptions(archivos, opciones("GPU"));
-  } catch {
-    return HandLandmarker.createFromOptions(archivos, opciones("CPU"));
-  }
-}
-
-const ERRORES_CAMARA = {
-  NotAllowedError: "No diste permiso para usar la cámara. Actívalo en el navegador e inténtalo de nuevo.",
-  NotFoundError: "No encontré ninguna cámara.",
-  NotReadableError: "Otra aplicación está usando la cámara. Ciérrala e inténtalo de nuevo.",
-};
+const camara = new Camara({
+  video,
+  lienzo: $("lienzo"),
+  alCuadro: procesar,
+  alVelocidad: (n) => ($("velocidad").textContent = n ? `${n} imágenes por segundo` : ""),
+  alApagar: apagado,
+});
 
 async function encender() {
-  if (!navigator.mediaDevices?.getUserMedia) {
-    aviso("Este navegador no permite usar la cámara aquí. Abre la página con https o desde localhost.", "corregir");
-    return;
-  }
   $("encender").disabled = true;
   try {
-    aviso("Pidiendo permiso para la cámara…");
-    flujo = await navigator.mediaDevices.getUserMedia({
-      video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: "user" },
-      audio: false,
-    });
-    video.srcObject = flujo;
-    await video.play();
-    aviso("Preparando el detector de manos…");
-    detector ??= await crearDetector();
+    await camara.encender({ frontal: true, alEstado: aviso });
     $("inicio").hidden = true;
     $("apagar").hidden = false;
-    flujo.getVideoTracks()[0].addEventListener("ended", apagar);
     reiniciar();
     aviso("Muestra la mano a la cámara.");
-    programar();
   } catch (e) {
     console.error(e);
-    apagar();
-    aviso(ERRORES_CAMARA[e.name] ?? "No se pudo iniciar. Recarga la página e inténtalo de nuevo.", "corregir");
+    aviso(e.mensaje, "corregir");
   } finally {
     $("encender").disabled = false;
   }
 }
 
-function apagar() {
-  flujo?.getTracks().forEach((t) => t.stop());
-  flujo = null;
-  video.srcObject = null;
+function apagado() {
   if (captura) terminarCaptura("Se apagó la cámara. No se guardó el ejemplo.");
-  ctx.clearRect(0, 0, lienzo.width, lienzo.height);
   $("inicio").hidden = false;
   $("apagar").hidden = true;
-  $("velocidad").textContent = "";
-  ultimoTiempo = -1;
-  cuadros = [];
   reiniciar();
   aviso("Cámara apagada.");
-}
-
-// Una revisión por cada imagen nueva de la cámara, sin repetir la misma.
-function programar() {
-  if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(ciclo);
-  else requestAnimationFrame(ciclo);
-}
-
-function ciclo() {
-  if (!flujo) return;
-  if (video.readyState >= 2 && video.currentTime !== ultimoTiempo) {
-    ultimoTiempo = video.currentTime;
-    const ahora = performance.now();
-    procesar(detector.detectForVideo(video, ahora), ahora);
-    cuadros = cuadros.filter((t) => ahora - t < 2000).concat(ahora);
-    if (cuadros.length > 2)
-      $("velocidad").textContent = `${Math.round(((cuadros.length - 1) * 1000) / (ahora - cuadros[0]))} imágenes por segundo`;
-  }
-  programar();
 }
 
 // ---------- Revisión ----------
@@ -152,7 +94,7 @@ function procesar(r, ahora) {
   const resultado = puntos ? verificar(leccion.letras[actual], puntos) : null;
   const letra = leccion.letras[actual];
   if (captura) {
-    pintar(r.landmarks[0], null);
+    camara.pintar(r.landmarks[0]);
     return registrar(puntos, r.landmarks[0], resultado, ahora);
   }
   // El pulgar tapado no se ve bien: en esas letras no se aprueba ni se corrige.
@@ -160,7 +102,7 @@ function procesar(r, ahora) {
     resultado.errores = resultado.errores.filter((e) => e.dedo !== "pulgar");
     resultado.correcta = resultado.errores.length === 0;
   }
-  pintar(r.landmarks[0], resultado);
+  camara.pintar(r.landmarks[0], resultado?.errores[0]?.dedo);
 
   if (!resultado) {
     reiniciarSiNoAprobo();
@@ -204,39 +146,15 @@ function moda(lista) {
   return { valor, veces };
 }
 
-function pintar(p, resultado) {
-  if (lienzo.width !== video.videoWidth) {
-    lienzo.width = video.videoWidth;
-    lienzo.height = video.videoHeight;
-  }
-  ctx.clearRect(0, 0, lienzo.width, lienzo.height);
-  if (!p) return;
-  const malo = resultado?.errores[0]?.dedo;
-  const grosor = lienzo.width / 130;
-  for (const [dedo, idx] of Object.entries(DEDOS)) {
-    ctx.strokeStyle = ctx.fillStyle = dedo === malo || malo === "mano" ? "#ff8a3d" : "#c9f158";
-    ctx.lineWidth = dedo === malo ? grosor * 1.8 : grosor;
-    ctx.beginPath();
-    [0, ...idx].forEach((i, k) => ctx[k ? "lineTo" : "moveTo"](p[i].x * lienzo.width, p[i].y * lienzo.height));
-    ctx.stroke();
-    for (const i of idx) {
-      ctx.beginPath();
-      ctx.arc(p[i].x * lienzo.width, p[i].y * lienzo.height, grosor * 1.2, 0, 7);
-      ctx.fill();
-    }
-  }
-}
-
 // ---------- Ejemplos para medir ----------
 const CUENTA_MS = 3000, CAPTURA_MS = 1000;
-const hoy = () => new Date().toLocaleDateString("sv"); // AAAA-MM-DD, hora local
 const estado = (t) => ($("estado-pruebas").textContent = t);
 
 function grabar() {
   const codigo = $("codigo").value.trim().toUpperCase();
   if (!$("consentimiento").checked) return estado("Primero confirma que la persona es mayor de edad y aceptó.");
   if (!/^P\d{2}$/.test(codigo)) return estado("Escribe un código como P01. No uses el nombre.");
-  if (!flujo) return estado("Enciende la cámara primero.");
+  if (!camara.encendida) return estado("Enciende la cámara primero.");
   captura = { codigo, letra: leccion.letras[actual].letra, intento: $("intento").value, inicio: performance.now(), cuadros: [], vistos: 0 };
   $("grabar").disabled = true;
   reiniciar();
@@ -249,8 +167,7 @@ function registrar(puntos, imagen, resultado, ahora) {
     aviso("No te muevas…");
     captura.vistos++;
     if (puntos) {
-      const lista = (p) => p.map((q) => [q.x, q.y, q.z].map((n) => +n.toFixed(5)));
-      captura.cuadros.push({ mundo: lista(puntos), imagen: lista(imagen), correcta: resultado.correcta, dedo: resultado.errores[0]?.dedo ?? null });
+      captura.cuadros.push({ mundo: comoLista(puntos), imagen: comoLista(imagen), correcta: resultado.correcta, dedo: resultado.errores[0]?.dedo ?? null });
     }
     return;
   }
@@ -281,18 +198,15 @@ function contar(mensaje = "") {
   estado(`${mensaje} ${n} ${n === 1 ? "ejemplo" : "ejemplos"}. Se pierden si cierras la página sin descargarlos.`.trim());
 }
 
-function descargar() {
-  const datos = { version: 1, pais: leccion.pais, ejemplos };
-  const url = URL.createObjectURL(new Blob([JSON.stringify(datos)], { type: "application/json" }));
-  const a = Object.assign(document.createElement("a"), { href: url, download: `ejemplos_${hoy()}_${Date.now()}.json` });
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+async function descargar() {
+  const datos = { version: 1, tipo: "prueba", pais: leccion.pais, ejemplos };
+  estado(await entregar(`ejemplos_${hoy()}_${Date.now()}.json`, datos));
   descargado = true;
 }
 
 // ---------- Eventos ----------
 $("encender").addEventListener("click", encender);
-$("apagar").addEventListener("click", apagar);
+$("apagar").addEventListener("click", () => camara.apagar());
 $("siguiente").addEventListener("click", () => elegir((actual + 1) % leccion.letras.length));
 $("zurda").addEventListener("change", (e) => $("dibujo").classList.toggle("zurda", e.target.checked));
 $("grabar").addEventListener("click", grabar);

@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Prueba de 5 letras · Lengua de Señas Peruana</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="estilos.css?v=1">
+<link rel="stylesheet" href="estilos.css?v=2">
 </head>
 <body>
 <header>
@@ -15,6 +15,11 @@
     <p>Lengua de Señas Peruana</p>
   </div>
   <p class="borrador">Prototipo: ninguna persona sorda lo ha validado todavía</p>
+  <nav class="paginas" aria-label="Páginas">
+    <a href="./" aria-current="page">Practicar</a>
+    <a href="ejemplos.html">Guardar ejemplos</a>
+    <a href="revision.html">Hoja de revisión</a>
+  </nav>
 </header>
 
 <main>
@@ -28,7 +33,7 @@
   </section>
 
   <section class="tarjeta practica" aria-label="Cámara">
-    <div id="escena">
+    <div id="escena" class="espejo">
       <video id="video" playsinline muted></video>
       <canvas id="lienzo" aria-hidden="true"></canvas>
       <div id="inicio">
@@ -67,7 +72,7 @@
     </div>
     <div class="pie">
       <button id="grabar" class="principal">Guardar en 3 segundos</button>
-      <button id="descargar" disabled>Descargar ejemplos</button>
+      <button id="descargar" disabled>Guardar archivo</button>
       <button id="borrar" disabled>Borrar el último</button>
     </div>
     <p id="estado-pruebas" role="status">0 ejemplos. Se pierden si cierras la página sin descargarlos.</p>
@@ -78,6 +83,6 @@
   <p>El abecedario sirve para nombres y palabras sin seña. <strong>No es toda la lengua</strong>, que también usa el rostro y el cuerpo.</p>
   <p>Letras según la guía del Ministerio de Educación del Perú (2015). Dibujos propios. Detección de la mano: MediaPipe, de Google.</p>
 </footer>
-<script type="module" src="js/app.js?v=4"></script>
+<script type="module" src="js/app.js?v=5"></script>
 </body>
 </html>

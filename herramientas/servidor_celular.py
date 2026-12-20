@@ -7,13 +7,16 @@ Uso, desde C:\\PORTAFOLIO\\senas:
     .venv\\Scripts\\python herramientas\\servidor_celular.py
 
 Ciérralo con Ctrl+C cuando termines: mientras está abierto, cualquier equipo de tu
-wifi puede ver la página (no tus archivos: solo la carpeta web).
+wifi puede ver la página (no tus archivos: solo la carpeta web) y enviarle ejemplos,
+que se guardan en data/referencias o data/ejemplos.
 """
 from __future__ import annotations
 
 import functools
 import os
 import http.server
+import json
+import time
 import shutil
 import socket
 import ssl
@@ -25,6 +28,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 WEB = RAIZ / "web"
 CERT = RAIZ / ".cert"  # fuera de web: la clave privada nunca se sirve
 PUERTO = 8443
+MAX_BYTES = 20 * 1024 * 1024
+DESTINO = {"referencia": RAIZ / "data" / "referencias", "prueba": RAIZ / "data" / "ejemplos"}
 OPENSSL_GIT = [
     Path(r"C:\Program Files\Git\mingw64\bin\openssl.exe"),
     Path(r"C:\Program Files\Git\usr\bin\openssl.exe"),
@@ -67,6 +72,16 @@ def crear_certificado(ip: str) -> None:
          "-out", str(CERT / "certificado.cer")], check=True, capture_output=True, env=entorno())
 
 
+class Servidor(http.server.ThreadingHTTPServer):
+    # Sin esto, Windows deja abrir dos servidores en el mismo puerto y no avisa.
+    allow_reuse_address = False
+
+    def server_bind(self):
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 class Manejador(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("Cache-Control", "no-cache")
@@ -83,6 +98,34 @@ class Manejador(http.server.SimpleHTTPRequestHandler):
             return
         super().do_GET()
 
+    def responder(self, codigo: int, datos: dict) -> None:
+        cuerpo = json.dumps(datos, ensure_ascii=False).encode()
+        self.send_response(codigo)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(cuerpo)))
+        self.end_headers()
+        self.wfile.write(cuerpo)
+
+    def do_POST(self):
+        """Recibe los ejemplos que envía la página y los guarda en data/."""
+        if self.path != "/recibir":
+            return self.responder(404, {"error": "no existe"})
+        largo = int(self.headers.get("Content-Length") or 0)
+        if not 0 < largo <= MAX_BYTES:
+            return self.responder(413, {"error": "tamaño no válido"})
+        try:
+            datos = json.loads(self.rfile.read(largo))
+            assert isinstance(datos, dict) and isinstance(datos.get("ejemplos"), list)
+            carpeta = DESTINO[datos.get("tipo", "prueba")]
+        except (ValueError, AssertionError, KeyError):
+            return self.responder(400, {"error": "datos no válidos"})
+        carpeta.mkdir(parents=True, exist_ok=True)
+        # El nombre lo pone el servidor: nunca se usa uno que venga de la red.
+        nombre = f"{datos.get('tipo', 'prueba')}_{time.strftime('%Y-%m-%d_%H%M%S')}_{time.time_ns() % 10**6:06d}.json"
+        (carpeta / nombre).write_text(json.dumps(datos, ensure_ascii=False), encoding="utf-8")
+        print(f"Recibido: data/{carpeta.name}/{nombre} ({len(datos['ejemplos'])} {'ejemplo' if len(datos['ejemplos']) == 1 else 'ejemplos'})")
+        self.responder(201, {"archivo": nombre})
+
     def log_message(self, formato, *args):
         pass  # sin registro de visitas
 
@@ -97,11 +140,15 @@ def main() -> None:
         crear_certificado(ip)
     contexto = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     contexto.load_cert_chain(CERT / "certificado.pem", CERT / "clave.pem")
-    servidor = http.server.ThreadingHTTPServer(
-        ("0.0.0.0", PUERTO), functools.partial(Manejador, directory=str(WEB)))
+    puerto = int(sys.argv[1]) if len(sys.argv) > 1 else PUERTO
+    try:
+        servidor = Servidor(("0.0.0.0", puerto), functools.partial(Manejador, directory=str(WEB)))
+    except OSError:
+        sys.exit(f"Ya hay un servidor abierto en el puerto {puerto}. Ciérralo con Ctrl+C en su ventana y vuelve a intentarlo.")
     servidor.socket = contexto.wrap_socket(servidor.socket, server_side=True)
-    print(f"\nEn el iPhone, abre Safari y entra a:\n\n    https://{ip}:{PUERTO}\n")
-    print("Hoja de revisión:", f"https://{ip}:{PUERTO}/revision.html")
+    print(f"\nEn el iPhone, abre Safari y entra a:\n\n    https://{ip}:{puerto}\n")
+    print("Guardar ejemplos:", f"https://{ip}:{puerto}/ejemplos.html")
+    print("Hoja de revisión:", f"https://{ip}:{puerto}/revision.html")
     print("Ciérralo con Ctrl+C.\n")
     try:
         servidor.serve_forever()

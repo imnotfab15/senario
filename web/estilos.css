@@ -25,7 +25,8 @@ button.principal{background:var(--lila);color:#fff;font-weight:600}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--naranja);outline-offset:2px}
 #escena{position:relative;aspect-ratio:4/3;max-height:62vh;margin:auto;background:var(--noche);border-radius:14px;overflow:hidden}
-#video,#lienzo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}
+#video,#lienzo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.espejo #video,.espejo #lienzo{transform:scaleX(-1)}
 #inicio{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;color:#fff;text-align:center;padding:16px;background:var(--noche)}
 #inicio p{margin:0;font-size:.95rem}
 #progreso{height:10px;background:var(--lila-claro);border-radius:5px;margin:12px 0;overflow:hidden}
@@ -44,3 +45,21 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 footer{color:var(--suave);font-size:.92rem}
 footer p{margin:0 0 6px}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.modelo{display:grid;grid-template-columns:130px 1fr;gap:0 14px}.modelo h2,.modelo .opcion{grid-column:1/-1}#dibujo svg{max-height:170px}}
+.paginas{display:flex;flex-wrap:wrap;gap:6px}
+.paginas a{color:var(--tinta);text-decoration:none;padding:8px 12px;border-radius:10px;background:var(--tarjeta);min-height:40px;display:inline-flex;align-items:center}
+.paginas a[aria-current=page]{background:var(--lila);color:#fff}
+main.una-columna{grid-template-columns:minmax(0,1fr)}
+.tarjeta h2{margin:0 0 8px;font-size:1.2rem}
+fieldset{border:0;margin:8px 0;padding:0}
+legend{font-weight:600;margin-bottom:4px}
+.alfabeto{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.alfabeto button{min-width:0;padding:6px 2px;display:grid;justify-items:center;line-height:1.1}
+.alfabeto small{font-size:.7rem;font-weight:400;min-height:1em}
+.alfabeto button.lograda{background:var(--lima)}
+.alfabeto button.lograda::after{content:none}
+.alfabeto button[aria-pressed=true]{background:var(--lila);color:#fff}
+.letra-grande{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.letra-grande #letra{font-size:3.4rem;font-weight:800;line-height:1;min-width:1.4em;text-align:center;color:var(--lila)}
+.letra-grande p{margin:0}
+.nota{color:var(--suave);font-size:.92rem}
+#entregar:disabled,#deshacer:disabled,#vaciar:disabled{opacity:.5}

@@ -4,15 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Hoja de revisión · 5 letras de la LSP</title>
+<title>Hoja de revisión · Abecedario de la LSP</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="revision.css?v=2">
+<link rel="stylesheet" href="revision.css?v=3">
 </head>
 <body>
 <main>
   <header>
-    <h1>Hoja de revisión: 5 letras de la Lengua de Señas Peruana</h1>
+    <nav class="paginas" aria-label="Páginas">
+    <a href="./">Practicar</a>
+    <a href="ejemplos.html">Guardar ejemplos</a>
+    <a href="revision.html" aria-current="page">Hoja de revisión</a>
+  </nav>
+    <h1>Hoja de revisión: abecedario de la Lengua de Señas Peruana</h1>
     <p>Gracias por revisar este proyecto. Es una página gratuita para practicar el abecedario con la cámara. Tu revisión decide qué se corrige antes de probarla con otras personas.</p>
+    <p>Tiene dos partes: las <strong>5 letras</strong> que la página ya revisa, con sus mensajes, y las <strong>otras 22</strong>, solo con su descripción.</p>
     <dl class="datos">
       <div><dt>Revisa</dt><dd class="linea"></dd></div>
       <div><dt>Fecha</dt><dd class="linea"></dd></div>
@@ -24,13 +30,26 @@
     <h2>Cómo revisar</h2>
     <ol>
       <li>Mira cada letra: el dibujo y la descripción.</li>
-      <li>Marca si la seña es correcta en el Perú.</li>
+      <li>Marca si la seña es correcta en el Perú. Si la haces distinto, explica cómo.</li>
       <li>Lee los mensajes que da la página cuando algo está mal. Marca <strong>Bien</strong> o <strong>Cambiar</strong>, y escribe cómo lo dirías.</li>
     </ol>
     <p>Los dibujos son esquemas simples, no fotos. Dinos también si se entienden.</p>
   </section>
 
+  <h2 class="parte">Parte 1: las 5 letras que la página ya revisa</h2>
   <div id="letras"></div>
+
+  <section class="bloque">
+    <h2 class="parte">Parte 2: las otras 22 letras</h2>
+    <p>Todavía no tienen dibujo ni revisión automática. Revisa si la descripción es correcta.</p>
+    <table>
+      <thead><tr><th class="estrecha">Letra</th><th>Descripción</th><th class="marca">Sí</th><th class="marca">No</th><th class="marca">Depende</th><th>Cómo la haces tú</th></tr></thead>
+      <tbody id="resto"></tbody>
+    </table>
+    <p class="nota">«Depende»: cambia según la región o la persona.</p>
+    <p><strong>Letras dobles.</strong> <span id="digrafos"></span> ¿Es así?</p>
+    <p class="opciones"><span class="caja"></span> Sí <span class="caja"></span> No. Comentario: <span class="linea"></span></p>
+  </section>
 
   <section class="bloque">
     <h2>Otros mensajes de la página</h2>
@@ -55,6 +74,6 @@
     <button id="imprimir" type="button">Imprimir o guardar como PDF</button>
   </footer>
 </main>
-<script type="module" src="js/revision.js?v=1"></script>
+<script type="module" src="js/revision.js?v=2"></script>
 </body>
 </html>

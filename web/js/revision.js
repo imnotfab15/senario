@@ -34,7 +34,8 @@ function tabla(textos) {
     el("tbody", {}, ...textos.map(fila)));
 }
 
-const { letras } = await (await fetch("lecciones/peru.json?v=3")).json();
+const { letras } = await (await fetch("lecciones/peru.json?v=4")).json();
+const alfabeto = await (await fetch("lecciones/peru_alfabeto.json?v=1")).json();
 for (const l of letras) {
   const figura = el("div");
   figura.innerHTML = dibujar(l); // SVG generado por nuestro propio código, sin datos externos
@@ -52,5 +53,15 @@ for (const l of letras) {
       tabla(unicos),
       el("p", { textContent: "Comentarios:" }), el("span", { className: "linea" })));
 }
+const conRegla = new Set(letras.map((l) => l.letra));
+document.getElementById("resto").append(...alfabeto.letras.filter((l) => !conRegla.has(l.letra)).map((l) =>
+  el("tr", {},
+    el("td", { className: "estrecha", textContent: l.letra }),
+    el("td", {}, l.descripcion,
+      l.movimiento ? el("span", { className: "nota", textContent: " Tiene movimiento." }) : "",
+      l.lectura_dudosa ? el("span", {}, " ", el("span", { className: "dudosa", textContent: "dibujo poco claro" })) : ""),
+    ...[0, 1, 2].map(() => el("td", { className: "marca" }, caja())),
+    el("td", { className: "escribir" }))));
+document.getElementById("digrafos").textContent = alfabeto.digrafos;
 document.getElementById("generales").append(...GENERALES.map(fila));
 document.getElementById("imprimir").addEventListener("click", () => print());

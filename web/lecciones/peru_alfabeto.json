@@ -1,0 +1,171 @@
+{
+ "pais": "Perú",
+ "fuente": "Ministerio de Educación del Perú, Lengua de Señas Peruana, 2015, páginas 42, 69 y 70",
+ "validada": false,
+ "nota": "Descripciones propias a partir de los dibujos de la guía. Las marcadas como dudosas no se ven bien en el dibujo.",
+ "digrafos": "CH: C seguida de H. LL y RR: la letra repetida con un movimiento corto al costado.",
+ "letras": [
+  {
+   "letra": "A",
+   "descripcion": "Puño cerrado con el pulgar estirado hacia arriba, pegado al costado del índice.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "B",
+   "descripcion": "Cuatro dedos estirados y juntos hacia arriba. El pulgar, doblado sobre la palma.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "C",
+   "descripcion": "Dedos y pulgar curvos, formando una C. La mano se ve de costado.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "D",
+   "descripcion": "Índice arriba. Medio, anular y meñique doblados, tocando la punta del pulgar.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "E",
+   "descripcion": "Los cuatro dedos doblados, con las puntas sobre el pulgar, que queda debajo.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "F",
+   "descripcion": "Medio, anular y meñique arriba. El índice se dobla hacia el pulgar.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "G",
+   "descripcion": "Índice y pulgar estirados en horizontal, paralelos y separados. Los otros dedos, cerrados.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "H",
+   "descripcion": "Índice y medio estirados y juntos en horizontal. El pulgar, debajo.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "I",
+   "descripcion": "Meñique arriba. Los otros dedos, cerrados con el pulgar encima.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "J",
+   "descripcion": "Meñique arriba, que dibuja una J en el aire: baja y se curva hacia un lado.",
+   "movimiento": true,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "K",
+   "descripcion": "Índice y medio arriba y separados. El pulgar se apoya entre los dos.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "L",
+   "descripcion": "Índice arriba y pulgar hacia el costado. Los otros tres dedos, cerrados.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "M",
+   "descripcion": "Índice, medio y anular doblados sobre el pulgar. Meñique cerrado.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "N",
+   "descripcion": "Índice y medio doblados sobre el pulgar. Anular y meñique cerrados.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "Ñ",
+   "descripcion": "La forma de la N, moviendo la mano de un lado a otro.",
+   "movimiento": true,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "O",
+   "descripcion": "Dedos y pulgar curvos, con las puntas juntas, formando un círculo.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "P",
+   "descripcion": "Mano hacia abajo, con un dedo estirado hacia abajo y el pulgar separado.",
+   "movimiento": false,
+   "lectura_dudosa": true
+  },
+  {
+   "letra": "Q",
+   "descripcion": "Mano hacia abajo, con el índice y el pulgar estirados y separados.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "R",
+   "descripcion": "Índice y medio arriba, cruzados.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "S",
+   "descripcion": "Puño cerrado con el pulgar cruzado por delante de los dedos.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "T",
+   "descripcion": "Índice doblado en gancho sobre la punta del pulgar.",
+   "movimiento": false,
+   "lectura_dudosa": true
+  },
+  {
+   "letra": "U",
+   "descripcion": "Índice y meñique arriba. El pulgar sujeta el medio y el anular.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "V",
+   "descripcion": "Índice y medio arriba y separados. Los otros dedos, cerrados.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "W",
+   "descripcion": "Índice, medio y anular arriba y separados. El pulgar sujeta el meñique.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "X",
+   "descripcion": "Índice doblado en gancho. Los otros dedos, cerrados.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "Y",
+   "descripcion": "Pulgar y meñique estirados. Los otros dedos, cerrados.",
+   "movimiento": false,
+   "lectura_dudosa": false
+  },
+  {
+   "letra": "Z",
+   "descripcion": "Índice arriba, que dibuja una Z en el aire.",
+   "movimiento": true,
+   "lectura_dudosa": false
+  }
+ ]
+}

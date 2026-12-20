@@ -1,6 +1,6 @@
 # Señas
 
-Página gratuita para practicar el abecedario de la Lengua de Señas Peruana con la cámara. Está en prototipo: revisa 5 letras (L, U, F, M y N) y **todavía no la ha validado ninguna persona sorda**.
+Página gratuita para practicar el abecedario de la Lengua de Señas Peruana con la cámara. Está en prototipo: revisa 5 letras (L, U, F, M y N) y **todavía no la ha validado ninguna persona sorda**. Ya permite guardar ejemplos de las 27 letras para crear las reglas que faltan.
 
 ## Abrirla
 
@@ -19,7 +19,7 @@ cd C:\PORTAFOLIO\senas
 .venv\Scripts\python herramientas\servidor_celular.py
 ```
 
-Abre en el celular la dirección https que aparece. El certificado es propio de esta laptop, así que el navegador avisará que no es privado: es esperado. La clave se guarda en `.cert`, fuera del repositorio. Cierra el servidor con Ctrl+C al terminar.
+Abre en el celular la dirección https que aparece. Desde el celular, «Enviar a la laptop» guarda los ejemplos en `data/referencias` o `data/ejemplos`. El certificado es propio de esta laptop, así que el navegador avisará que no es privado: es esperado. La clave se guarda en `.cert`, fuera del repositorio. Cierra el servidor con Ctrl+C al terminar.
 
 ## Cómo funciona
 
@@ -32,7 +32,8 @@ La página bloquea toda conexión externa. El video no se guarda ni se envía.
 
 ## Otras páginas y programas
 
-- [revision.html](web/revision.html): hoja para que una persona sorda o docente revise letras, dibujos y textos.
+- [ejemplos.html](web/ejemplos.html): guarda ejemplos de referencia de las 27 letras, sin calificarlos. Solo puntos de la mano, nunca video.
+- [revision.html](web/revision.html): hoja para que una persona sorda o docente revise las 27 letras, los dibujos y los textos.
 - [evaluar.py](analisis/evaluar.py): calcula si la prueba con personas cumple las metas.
 
 ## Pruebas
