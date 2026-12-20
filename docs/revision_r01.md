@@ -29,7 +29,7 @@ Las 27 descripciones coinciden con los dibujos de la guía. Al medir los ejemplo
 |---|---|---|---|
 | M, N, Ñ | Mano hacia arriba | **Mano hacia abajo** (dedos a unos −90°) | **Confirmado:** es lo habitual. Descripciones y reglas cambiadas |
 | P | Mano hacia abajo, un dedo estirado | Mano de costado; índice hacia abajo, tocando el pulgar | Ya estaba marcada como dudosa |
-| Q | Índice y pulgar estirados | Índice curvo, como pinza abierta hacia abajo | Revisar la descripción |
+| Q | Índice y pulgar estirados | Índice curvo, como pinza abierta hacia abajo | **Corregida:** índice curvo |
 | X | Índice en gancho | Índice casi recto, inclinado; solo la punta algo doblada | Preguntar |
 
 Las demás letras coinciden con la descripción: dedos estirados o cerrados donde corresponde, R cruzados, G y H con el índice horizontal, T con el índice sobre la punta del pulgar.
@@ -68,3 +68,21 @@ Con sus ejemplos, cuadro por cuadro:
 Que N acepte la Ñ es esperable: es la misma forma, y la página de práctica no revisa el movimiento. Que L acepte algunos cuadros de G se corregirá al crear la regla de G, que debe exigir el índice horizontal.
 
 Ojo: se ajustó con una sola persona. La fase 1 con 5 personas dirá si los límites sirven en general.
+
+## Segundo envío (2026-12-20, 18:58)
+
+Archivo `data/referencias/referencia_2026-12-20_185814_411500.json` (SHA-256 `d6a36a3a06c4`): 88 ejemplos. 81 son los mismos del primer archivo, porque no se borraron del celular; **7 son nuevos**: M, N ×2, Ñ, P, Q y X. Al analizar, se cuentan una sola vez.
+
+| Nuevo | Resultado |
+|---|---|
+| M | Aprobada 8/8 con la regla nueva |
+| N (1) | **Rechazada 0/8**: el anular va sobre el pulgar, como en una M. Puede ser una M guardada como N |
+| N (2) | Aprobada 9/9 |
+| Ñ | Igual que las anteriores: mano abajo, forma de N |
+| P | **Distinta a sus P anteriores**: antes, mano de costado y pulgar tocando el índice; ahora, mano y dedos hacia abajo, pulgar separado. Hay que preguntar cuál es la correcta |
+| Q | Igual que antes: índice curvo. Con 4 ejemplos y el dibujo de acuerdo, se corrigió la descripción |
+| X | **Índice más doblado** (115° frente a 74–83°) y vertical. Coincide mejor con «gancho». Hay que preguntar si las X anteriores estaban bien |
+
+En los ejemplos nuevos de M y N los dedos van menos doblados (59–81°). El límite inferior es 55°: hay poco margen. Se revisará con más personas.
+
+**Las S siguen siendo las 3 antiguas, de 1 segundo**, sin el movimiento. Falta repetirlas.

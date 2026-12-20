@@ -112,9 +112,10 @@
   },
   {
    "letra": "Q",
-   "descripcion": "Mano hacia abajo, con el índice y el pulgar estirados y separados.",
+   "descripcion": "Mano hacia abajo. Índice curvo y pulgar separado, como una pinza abierta. Los otros dedos, cerrados.",
    "movimiento": false,
-   "lectura_dudosa": false
+   "lectura_dudosa": false,
+   "correccion": "Corregida con los 4 ejemplos de R01 (2026-12-20): el índice va curvo, no estirado, como también muestra el dibujo de la guía."
   },
   {
    "letra": "R",
