@@ -2,3 +2,4 @@ data/
 .venv/
 __pycache__/
 ejemplos_*.json
+.cert/

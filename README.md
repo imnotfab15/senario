@@ -10,6 +10,17 @@ python -m http.server 8124 --bind 127.0.0.1 --directory C:\PORTAFOLIO\senas\web
 
 Luego entra a http://localhost:8124. La cámara solo funciona en `localhost` o con https.
 
+### Desde el celular
+
+El celular debe estar en el mismo wifi. Ejecuta:
+
+```powershell
+cd C:\PORTAFOLIO\senas
+.venv\Scripts\python herramientas\servidor_celular.py
+```
+
+Abre en el celular la dirección https que aparece. El certificado es propio de esta laptop, así que el navegador avisará que no es privado: es esperado. La clave se guarda en `.cert`, fuera del repositorio. Cierra el servidor con Ctrl+C al terminar.
+
 ## Cómo funciona
 
 1. MediaPipe ubica 21 puntos de la mano, dentro del navegador.
