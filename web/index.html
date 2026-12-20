@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Prueba de 5 letras · Lengua de Señas Peruana</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilos.css?v=1">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Practica 5 letras</h1>
+    <p>Lengua de Señas Peruana</p>
+  </div>
+  <p class="borrador">Prototipo: ninguna persona sorda lo ha validado todavía</p>
+</header>
+
+<main>
+  <nav id="letras" aria-label="Elige una letra"></nav>
+
+  <section class="tarjeta modelo" aria-labelledby="titulo-letra">
+    <h2 id="titulo-letra"></h2>
+    <div id="dibujo"></div>
+    <p id="descripcion"></p>
+    <label class="opcion"><input type="checkbox" id="zurda"> Uso la mano izquierda</label>
+  </section>
+
+  <section class="tarjeta practica" aria-label="Cámara">
+    <div id="escena">
+      <video id="video" playsinline muted></video>
+      <canvas id="lienzo" aria-hidden="true"></canvas>
+      <div id="inicio">
+        <button id="encender" class="principal">Encender cámara</button>
+        <p>El video se analiza en este equipo. No se guarda ni se envía.</p>
+      </div>
+    </div>
+    <div id="progreso" aria-hidden="true"><span></span></div>
+    <p id="consejo" role="status" aria-live="polite">Enciende la cámara para empezar.</p>
+    <div class="pie">
+      <button id="siguiente">Siguiente letra</button>
+      <button id="apagar" hidden>Apagar cámara</button>
+      <span id="velocidad"></span>
+    </div>
+  </section>
+
+  <details class="tarjeta" id="pruebas">
+    <summary>Guardar ejemplos para medir si acierta</summary>
+    <p>Guarda los 21 puntos de la mano, nunca el video. Solo para mayores de edad que aceptaron participar.</p>
+    <label class="opcion"><input type="checkbox" id="consentimiento"> La persona es mayor de edad y aceptó</label>
+    <div class="campos">
+      <label>Código de la persona
+        <input id="codigo" maxlength="4" placeholder="P01" autocomplete="off">
+      </label>
+      <label>Qué va a hacer
+        <select id="intento">
+          <option value="correcta">La letra correcta</option>
+          <option value="indice">Un error con el índice</option>
+          <option value="medio">Un error con el medio</option>
+          <option value="anular">Un error con el anular</option>
+          <option value="menique">Un error con el meñique</option>
+          <option value="pulgar">Un error con el pulgar</option>
+          <option value="mano">Un error de posición de la mano</option>
+        </select>
+      </label>
+    </div>
+    <div class="pie">
+      <button id="grabar" class="principal">Guardar en 3 segundos</button>
+      <button id="descargar" disabled>Descargar ejemplos</button>
+      <button id="borrar" disabled>Borrar el último</button>
+    </div>
+    <p id="estado-pruebas" role="status">0 ejemplos. Se pierden si cierras la página sin descargarlos.</p>
+  </details>
+</main>
+
+<footer>
+  <p>El abecedario sirve para nombres y palabras sin seña. <strong>No es toda la lengua</strong>, que también usa el rostro y el cuerpo.</p>
+  <p>Letras según la guía del Ministerio de Educación del Perú (2015). Dibujos propios. Detección de la mano: MediaPipe, de Google.</p>
+</footer>
+<script type="module" src="js/app.js?v=3"></script>
+</body>
+</html>

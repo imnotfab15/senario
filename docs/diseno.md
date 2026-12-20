@@ -1,8 +1,8 @@
 # Plataforma para aprender lengua de señas con la cámara
 
 - **Nombre:** pendiente
-- **Versión:** 0.3, borrador del 19 de diciembre de 2026
-- **Estado:** fase 0 completa, por validar. No hay código todavía.
+- **Versión:** 0.4, borrador del 19 de diciembre de 2026
+- **Estado:** fase 0 completa, por validar. Prototipo de la [fase 1](fase1_prueba.md) construido, sin probar con personas.
 
 ## 1. Qué es
 
@@ -154,7 +154,6 @@ INCLUEDU (Perú), ELdeS (Uruguay), Hand Talk (Brasil), Comuseñas (Argentina), D
 1. Nombre del proyecto.
 2. Aceptar la validación en dos momentos.
 3. Aceptar que Ecuador, Bolivia y Colombia empiecen solo con el abecedario.
-4. Autorizar la descarga de MediaPipe para la fase 1.
 
 ## 13. Cambios
 
@@ -163,3 +162,4 @@ INCLUEDU (Perú), ELdeS (Uruguay), Hand Talk (Brasil), Comuseñas (Argentina), D
 | 2026-12-19 | 0.1: primer borrador |
 | 2026-12-19 | 0.2: fuentes oficiales de Ecuador, Bolivia y Colombia, y comparación de sus alfabetos |
 | 2026-12-19 | 0.3: alfabeto peruano, orden de los países y letras de la primera prueba |
+| 2026-12-19 | 0.4: prototipo de 5 letras; M y N sin calificación automática del pulgar |
