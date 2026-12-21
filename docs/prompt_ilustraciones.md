@@ -342,3 +342,8 @@ Adjunta `data/dibujos/hojas/hoja3_T-Z.png` y escribe:
 5. Al final, la persona sorda revisa las 27.
 
 Las imágenes generadas se marcarán en la página como «Ilustración hecha con IA a partir de los puntos de la mano de una persona sorda».
+
+## Hojas fotorrealistas (estilo elegido, 2026-12-20)
+
+La primera hoja (A–J) salió con otra IA en estilo foto. Se aceptaron B, C, D, E, F, G, I; A, H y J se rehacen en la hoja 2.
+La imagen llegó aplastada a 1536×701: se corrige a 1536×1024 antes de recortar. Los prompts de las hojas 2 (A, H, J, K–P) y 3 (Q–Z) están en el chat del 2026-12-20 y copian las descripciones de `web/lecciones/peru_alfabeto.json`.
