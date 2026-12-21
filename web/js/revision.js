@@ -33,8 +33,8 @@ function tabla(textos) {
     el("tbody", {}, ...textos.map(fila)));
 }
 
-const { letras } = await (await fetch("lecciones/peru.json?v=6")).json();
-const alfabeto = await (await fetch("lecciones/peru_alfabeto.json?v=5")).json();
+const { letras } = await (await fetch("lecciones/peru.json?v=7")).json();
+const alfabeto = await (await fetch("lecciones/peru_alfabeto.json?v=6")).json();
 for (const l of letras) {
   const figura = el("div");
   figura.append(el("img", { src: `dibujos/${l.letra === "Ñ" ? "enie" : l.letra}.webp?v=3`, alt: `Dibujo de la letra ${l.letra}` }));

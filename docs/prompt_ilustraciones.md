@@ -163,9 +163,9 @@ Adjunta `data/dibujos/O.png` y escribe:
 
 Adjunta `data/dibujos/P.png` y escribe:
 
-> Letra P de la Lengua de Señas Peruana. La mano forma una P hacia abajo: el medio estirado hacia abajo es el palo, y el índice doblado con el pulgar forma la curva. Copia exactamente la posición de los dedos de la imagen de referencia.
+> Letra P de la Lengua de Señas Peruana. La mano forma una P hacia abajo: el medio estirado hacia abajo es el palo, y el índice doblado, con la punta apoyada en el medio, forma la curva. El pulgar queda aparte, sobre los dedos cerrados. Copia exactamente la posición de los dedos de la imagen de referencia.
 
-- **Comprueba:** Medio estirado hacia abajo (el palo de la P); índice doblado y pulgar juntos forman la curva; anular y meñique cerrados.
+- **Comprueba:** Medio estirado hacia abajo (el palo de la P); índice doblado, con la punta en el medio, forma la curva; pulgar aparte; anular y meñique cerrados.
 
 ### Q
 
@@ -304,7 +304,7 @@ Adjunta `data/dibujos/hojas/hoja2_K-S.png` y escribe:
 > - **N:** Mano hacia abajo; índice y medio doblados sobre el pulgar; anular y meñique cerrados.
 > - **Ñ:** Igual que la N, mano hacia abajo; flecha doble de lado a lado.
 > - **O:** Los 4 dedos curvos y el pulgar se juntan por las puntas: forman un círculo.
-> - **P:** Medio estirado hacia abajo (el palo de la P); índice doblado y pulgar juntos forman la curva; anular y meñique cerrados.
+> - **P:** Medio estirado hacia abajo (el palo de la P); índice doblado, con la punta en el medio, forma la curva; pulgar aparte; anular y meñique cerrados.
 > - **Q:** Mano hacia abajo; índice curvo y pulgar separados, como una pinza abierta; los otros 3 cerrados.
 > - **R:** Índice y medio estirados hacia arriba y cruzados (el medio por encima); anular y meñique cerrados.
 > - **S:** Puño cerrado con el pulgar cruzado por delante de los dedos; flecha en forma de S.

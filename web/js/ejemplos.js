@@ -208,7 +208,7 @@ function deshacer() {
 
 // ---------- Inicio ----------
 async function iniciar() {
-  const r = await fetch("lecciones/peru_alfabeto.json?v=5");
+  const r = await fetch("lecciones/peru_alfabeto.json?v=6");
   if (!r.ok) throw new Error("No se pudo cargar el alfabeto");
   alfabeto = await r.json();
   for (const [i, l] of alfabeto.letras.entries()) {

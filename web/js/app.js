@@ -15,7 +15,7 @@ let descargado = true;
 
 // ---------- Lección ----------
 async function cargar() {
-  const r = await fetch("lecciones/peru.json?v=6");
+  const r = await fetch("lecciones/peru.json?v=7");
   if (!r.ok) throw new Error("No se pudo cargar la lección");
   leccion = await r.json();
   leccion.letras.forEach((l, i) => {
