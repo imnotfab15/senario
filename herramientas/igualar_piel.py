@@ -4,12 +4,12 @@ Cada hoja salió con una piel distinta. Se mide la piel en Lab y se lleva la med
 variación de cada hoja a un mismo objetivo. Fondo, títulos, flechas y mangas no cambian.
 
 Uso (necesita numpy y Pillow):  python herramientas/igualar_piel.py
-Lee data/dibujos/ia/hojas/ y escribe data/dibujos/ia/iguales/<hoja>.png y web/dibujos/<letra>.webp
+Lee data/dibujos/ia/hojas/ y sueltas/ (letras que reemplazan a las de su hoja) y escribe data/dibujos/ia/iguales/<hoja>.png y web/dibujos/<letra>.webp
 """
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 CARPETA = Path(__file__).resolve().parent.parent / "data" / "dibujos" / "ia"
 M = np.array([[0.4124564, 0.3575761, 0.1804375], [0.2126729, 0.7151522, 0.0721750], [0.0193339, 0.1191920, 0.9503041]])
@@ -75,6 +75,47 @@ def recortar(img, nombre, salida):
         Image.fromarray(celda).resize((LADO, LADO), Image.LANCZOS).save(salida / f"{archivo}.webp", quality=88, method=6)
 
 
+# Letras en una imagen aparte: recorte cuadrado (x, y, lado) y flecha en puntos de control
+# de curvas de Bézier, en píxeles de la imagen original.
+MORADO = (108, 79, 216)
+SUELTAS = {
+    "S": ((0, 130, 760), [
+        [(245, 265), (215, 225), (75, 215), (75, 320)],
+        [(75, 320), (75, 430), (250, 395), (250, 510)],
+        [(250, 510), (250, 625), (130, 625), (70, 585)],
+    ]),
+}
+
+
+def igualar(lab, media, desv):
+    """Lleva la piel al objetivo y devuelve la imagen con el fondo blanco puro."""
+    m, d = medir(lab)
+    res = lab + ((lab - m) * (desv / d) + media - lab) * peso_piel(lab)[..., None]
+    # el fondo casi blanco pasa a blanco puro, para que no se note el recorte
+    fondo = suave(res[..., 0], 95, 98) * (1 - suave(np.hypot(res[..., 1], res[..., 2]), 2, 5))
+    rgb = a_rgb(res)
+    rgb = rgb + (1 - rgb) * fondo[..., None]
+    print("  antes", m.round(1), "| después", medir(res)[0].round(1))
+    return (rgb * 255 + 0.5).astype(np.uint8)
+
+
+def flecha(img, curvas, grosor=11):
+    k = 4  # se dibuja más grande y se reduce, para que el borde quede suave
+    capa = Image.new("L", (img.width * k, img.height * k), 0)
+    d = ImageDraw.Draw(capa)
+    t = np.linspace(0, 1, 200)[:, None]
+    pts = np.concatenate([(1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t**2 * c + t**3 * e
+                          for a, b, c, e in (np.array(q, float) for q in curvas)])
+    for x, y in pts * k:
+        r = grosor * k / 2
+        d.ellipse((x - r, y - r, x + r, y + r), fill=255)
+    fin = pts[-1]
+    u = (fin - np.array(curvas[-1][2], float)) / np.linalg.norm(fin - np.array(curvas[-1][2], float))
+    n = np.array([-u[1], u[0]])
+    d.polygon([tuple(q * k) for q in (fin + u * 34, fin + n * 21, fin - n * 21)], fill=255)
+    img.paste(MORADO, (0, 0), capa.resize(img.size, Image.LANCZOS))
+
+
 def main():
     hojas = {p.stem: a_lab(np.asarray(Image.open(p).convert("RGB")) / 255) for p in sorted((CARPETA / "hojas").iterdir())}
     medidas = {k: medir(v) for k, v in hojas.items()}
@@ -83,19 +124,18 @@ def main():
     print("objetivo", media.round(1), desv.round(1))
     salida = CARPETA / "iguales"
     salida.mkdir(exist_ok=True)
+    web = CARPETA.parents[2] / "web" / "dibujos"
     for k, lab in hojas.items():
-        m, d = medidas[k]
-        nuevo = (lab - m) * (desv / d) + media
-        w = peso_piel(lab)[..., None]
-        res = lab + (nuevo - lab) * w
-        print(k, "antes", m.round(1), d.round(1), "| después", medir(res)[0].round(1))
-        # el fondo casi blanco pasa a blanco puro, para que no se note el recorte
-        fondo = suave(res[..., 0], 95, 98) * (1 - suave(np.hypot(res[..., 1], res[..., 2]), 2, 5))
-        rgb = a_rgb(res)
-        rgb = rgb + (1 - rgb) * fondo[..., None]
-        img = (rgb * 255 + 0.5).astype(np.uint8)
+        print(k)
+        img = igualar(lab, media, desv)
         Image.fromarray(img).save(salida / f"{k}.png")
-        recortar(img, k, CARPETA.parents[2] / "web" / "dibujos")
+        recortar(img, k, web)
+    for letra, ((x, y, lado), curvas) in SUELTAS.items():
+        print(letra)
+        lab = a_lab(np.asarray(Image.open(CARPETA / "sueltas" / f"{letra}.png").convert("RGB")) / 255)
+        img = Image.fromarray(igualar(lab, media, desv))
+        flecha(img, curvas)
+        img.crop((x, y, x + lado, y + lado)).resize((LADO, LADO), Image.LANCZOS).save(web / f"{letra}.webp", quality=88, method=6)
 
 
 if __name__ == "__main__":

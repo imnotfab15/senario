@@ -171,4 +171,4 @@ INCLUEDU (Perú), ELdeS (Uruguay), Hand Talk (Brasil), Comuseñas (Argentina), D
 | 2026-12-20 | 0.10: dibujos de las 27 letras generados desde los puntos de R01; prompt para ilustrarlos con IA |
 | 2026-12-20 | 0.11: dibujos 3D propios de las 27 letras, generados desde los puntos de R01 (la IA de imágenes no respetó los dedos) |
 | 2026-12-20 | 0.12: dibujos a línea propios (la lámina del Minedu no se puede usar: todos los derechos reservados) |
-| 2026-12-20 | 0.13: fotos generadas con IA para las 27 letras, con la piel igualada; pendiente la S (pulgar) y la revisión de R01 |
+| 2026-12-20 | 0.13: fotos generadas con IA para las 27 letras, con la piel igualada, con la S corregida; pendiente la revisión de R01 |
