@@ -1,5 +1,5 @@
 import { Camara, comoLista, entregar, hoy } from "./camara.js";
-import { verificar } from "./verificar.js?v=2";
+import { verificar, recorrido, MOVIMIENTO } from "./verificar.js?v=3";
 import { dibujar } from "./dibujo.js?v=2";
 
 const $ = (id) => document.getElementById(id);
@@ -9,14 +9,14 @@ const MANTENER_MS = 800; // tiempo que la letra debe sostenerse para aprobarla
 const VENTANA_MS = 700; // tiempo que se observa antes de elegir la corrección más repetida
 
 let leccion, actual = 0;
-let desde = null, aprobada = false, recientes = [];
+let desde = null, aprobada = false, recientes = [], trazo = [];
 let captura = null;
 const ejemplos = [];
 let descargado = true;
 
 // ---------- Lección ----------
 async function cargar() {
-  const r = await fetch("lecciones/peru.json?v=5");
+  const r = await fetch("lecciones/peru.json?v=6");
   if (!r.ok) throw new Error("No se pudo cargar la lección");
   leccion = await r.json();
   leccion.letras.forEach((l, i) => {
@@ -35,15 +35,20 @@ function elegir(i) {
   [...$("letras").children].forEach((b, j) => b.setAttribute("aria-pressed", j === i));
   $("titulo-letra").textContent = `Letra ${l.letra}`;
   $("descripcion").textContent = l.descripcion;
-  $("dibujo").innerHTML = dibujar(l);
+  // Solo hay dibujo propio para las formas que dibujo.js sabe trazar.
+  $("dibujo").innerHTML = tieneDibujo(l) ? dibujar(l) : `<p class="nota">Esta letra aún no tiene dibujo: guíate por la descripción.</p>`;
   reiniciar();
   aviso(camara.encendida ? "Muestra la mano a la cámara." : "Enciende la cámara para empezar.");
 }
+
+const tieneDibujo = (l) =>
+  ["afuera", "cruzado", "junto_indice", "debajo"].includes(l.pulgar) && Object.keys(l.dedos).length === 4;
 
 function reiniciar() {
   desde = null;
   aprobada = false;
   recientes = [];
+  trazo = [];
   progreso(0);
 }
 
@@ -110,6 +115,7 @@ function procesar(r, ahora) {
     return;
   }
   if (aprobada) return;
+  if (letra.movimiento) return conMovimiento(letra, resultado, r.landmarks[0], ahora);
   if (resultado.correcta) {
     desde ??= ahora;
     recientes = [];
@@ -132,10 +138,40 @@ function procesar(r, ahora) {
   if (masRepetido.veces >= recientes.length / 2) aviso(masRepetido.valor, "corregir");
 }
 
+// Letras con movimiento: se aprueban cuando, en la última ventana, la forma fue
+// correcta en buena parte de los cuadros y la mano recorrió lo suficiente.
+function conMovimiento(letra, resultado, imagen, ahora) {
+  trazo = trazo.filter((c) => ahora - c.t < MOVIMIENTO.ventanaMs).concat({ t: ahora, imagen, ok: resultado.correcta });
+  const bien = trazo.filter((c) => c.ok);
+  const forma = bien.length / trazo.length;
+  const largo = recorrido(bien, letra.movimiento.punto);
+  const lleno = ahora - trazo[0].t > MOVIMIENTO.ventanaMs * 0.6;
+  progreso(forma >= MOVIMIENTO.formaMin ? Math.min(1, largo / letra.movimiento.minimo) : 0);
+  if (lleno && forma >= MOVIMIENTO.formaMin && largo >= letra.movimiento.minimo) {
+    aprobada = true;
+    progreso(1);
+    if (letra.pulgar_oculto) aviso("La forma y el movimiento parecen bien. No puedo ver el pulgar: compáralo con la descripción.");
+    else {
+      $("letras").children[actual].classList.add("lograda");
+      aviso(`¡Bien! Cumple lo que reviso de la ${letra.letra}.`, "bien");
+    }
+    return;
+  }
+  if (resultado.correcta) {
+    recientes = [];
+    return aviso(`Bien la forma. ${letra.movimiento.texto}`, "bien");
+  }
+  recientes = recientes.filter((x) => ahora - x.t < VENTANA_MS * 1.5).concat({ t: ahora, texto: resultado.errores[0].texto });
+  if (ahora - recientes[0].t < VENTANA_MS) return;
+  const masRepetido = moda(recientes.map((x) => x.texto));
+  if (masRepetido.veces >= recientes.length / 2) aviso(masRepetido.valor, "corregir");
+}
+
 function reiniciarSiNoAprobo() {
   if (aprobada) return;
   desde = null;
   recientes = [];
+  trazo = [];
   progreso(0);
 }
 

@@ -5,26 +5,152 @@
  "validada": false,
  "letras": [
   {
-   "letra": "L",
-   "descripcion": "Índice arriba y pulgar hacia el costado. Los otros tres dedos, cerrados.",
+   "letra": "A",
+   "descripcion": "Puño cerrado con el pulgar estirado hacia arriba, pegado al costado del índice.",
+   "dedos": {
+    "indice": "cerrado",
+    "medio": "cerrado",
+    "anular": "cerrado",
+    "menique": "cerrado"
+   },
+   "pulgar": "libre",
+   "rasgos": [
+    {
+     "medida": "pulgarU",
+     "dedo": "pulgar",
+     "min": -0.8,
+     "menos": "Pega el pulgar al costado del índice.",
+     "max": 0.1,
+     "mas": "Pon el pulgar al costado del índice, no delante de los dedos."
+    },
+    {
+     "medida": "pulgarV",
+     "dedo": "pulgar",
+     "min": 0.15,
+     "menos": "Estira el pulgar hacia arriba."
+    }
+   ]
+  },
+  {
+   "letra": "B",
+   "descripcion": "Cuatro dedos estirados y juntos hacia arriba. El pulgar, doblado sobre la palma.",
+   "dedos": {
+    "indice": "arriba",
+    "medio": "arriba",
+    "anular": "arriba",
+    "menique": "arriba"
+   },
+   "pulgar": "libre",
+   "rasgos": [
+    {
+     "medida": "pulgarU",
+     "dedo": "pulgar",
+     "min": 0.4,
+     "menos": "Dobla el pulgar sobre la palma."
+    },
+    {
+     "medida": "separacion",
+     "dedo": "indice",
+     "max": 20,
+     "mas": "Junta los cuatro dedos."
+    }
+   ]
+  },
+  {
+   "letra": "C",
+   "descripcion": "Dedos y pulgar curvos, formando una C. La mano se ve de costado.",
+   "dedos": {},
+   "pulgar": "libre",
+   "rasgos": [
+    {
+     "medida": "indice",
+     "dedo": "indice",
+     "min": 55,
+     "menos": "Curva más el índice.",
+     "max": 140,
+     "mas": "Abre un poco el índice: forma una C."
+    },
+    {
+     "medida": "medio",
+     "dedo": "medio",
+     "min": 55,
+     "menos": "Curva más el medio.",
+     "max": 140,
+     "mas": "Abre un poco el medio: forma una C."
+    },
+    {
+     "medida": "anular",
+     "dedo": "anular",
+     "min": 50,
+     "menos": "Curva más el anular.",
+     "max": 140,
+     "mas": "Abre un poco el anular: forma una C."
+    },
+    {
+     "medida": "menique",
+     "dedo": "menique",
+     "min": 40,
+     "menos": "Curva más el meñique.",
+     "max": 135,
+     "mas": "Abre un poco el meñique: forma una C."
+    },
+    {
+     "medida": "pulgarIndice",
+     "dedo": "pulgar",
+     "min": 0.85,
+     "menos": "Separa el pulgar de los dedos: forma una C, no una O."
+    }
+   ]
+  },
+  {
+   "letra": "D",
+   "descripcion": "Índice arriba. Medio, anular y meñique doblados, tocando la punta del pulgar.",
    "dedos": {
     "indice": "arriba",
     "medio": "cerrado",
     "anular": "cerrado",
     "menique": "cerrado"
    },
-   "pulgar": "afuera"
+   "pulgar": "libre",
+   "rasgos": [
+    {
+     "medida": "pulgarMedio",
+     "dedo": "pulgar",
+     "max": 0.35,
+     "mas": "Junta la punta del pulgar con la del medio."
+    },
+    {
+     "medida": "medio",
+     "dedo": "medio",
+     "max": 195,
+     "mas": "Abre un poco el medio: su punta toca la del pulgar."
+    }
+   ]
   },
   {
-   "letra": "U",
-   "descripcion": "Índice y meñique arriba. El pulgar sujeta el medio y el anular.",
+   "letra": "E",
+   "descripcion": "Los cuatro dedos doblados, con las puntas sobre el pulgar, que queda debajo.",
    "dedos": {
-    "indice": "arriba",
+    "indice": "cerrado",
     "medio": "cerrado",
     "anular": "cerrado",
-    "menique": "arriba"
+    "menique": "cerrado"
    },
-   "pulgar": "cruzado"
+   "pulgar": "libre",
+   "rasgos": [
+    {
+     "medida": "pulgarU",
+     "dedo": "pulgar",
+     "min": 0.2,
+     "menos": "Pon el pulgar debajo de los dedos, no al costado."
+    },
+    {
+     "medida": "pulgarV",
+     "dedo": "pulgar",
+     "max": -0.15,
+     "mas": "Baja el pulgar: las puntas de los dedos van encima."
+    }
+   ]
   },
   {
    "letra": "F",
@@ -36,6 +162,176 @@
     "menique": "arriba"
    },
    "pulgar": "junto_indice"
+  },
+  {
+   "letra": "G",
+   "descripcion": "Índice y pulgar estirados en horizontal, paralelos y separados. Los otros dedos, cerrados.",
+   "dedos": {
+    "indice": "arriba",
+    "medio": "cerrado",
+    "anular": "cerrado",
+    "menique": "cerrado"
+   },
+   "pulgar": "libre",
+   "rasgos": [
+    {
+     "medida": "dirIndice",
+     "dedo": "indice",
+     "min": 55,
+     "menos": "Apunta el índice hacia el costado.",
+     "max": 130,
+     "mas": "Sube un poco el índice: va en horizontal."
+    },
+    {
+     "medida": "pulgarU",
+     "dedo": "pulgar",
+     "max": -0.5,
+     "mas": "Estira el pulgar, paralelo al índice."
+    }
+   ]
+  },
+  {
+   "letra": "H",
+   "descripcion": "Índice y medio estirados y juntos en horizontal. El pulgar, debajo.",
+   "orientacion": "libre",
+   "dedos": {
+    "anular": "cerrado",
+    "menique": "cerrado"
+   },
+   "pulgar": "libre",
+   "rasgos": [
+    {
+     "medida": "indice",
+     "dedo": "indice",
+     "max": 125,
+     "mas": "Estira el índice."
+    },
+    {
+     "medida": "medio",
+     "dedo": "medio",
+     "max": 125,
+     "mas": "Estira el medio."
+    },
+    {
+     "medida": "dirIndice",
+     "dedo": "indice",
+     "min": 50,
+     "menos": "Pon los dedos en horizontal.",
+     "max": 130,
+     "mas": "Sube un poco los dedos: van en horizontal."
+    },
+    {
+     "medida": "separacion",
+     "dedo": "indice",
+     "max": 25,
+     "mas": "Junta el índice y el medio."
+    },
+    {
+     "medida": "pulgarIndice",
+     "dedo": "pulgar",
+     "min": 0.4,
+     "menos": "Pon el pulgar debajo, sin tocar la punta del índice."
+    }
+   ]
+  },
+  {
+   "letra": "I",
+   "descripcion": "Meñique arriba. Los otros dedos, cerrados con el pulgar encima.",
+   "dedos": {
+    "indice": "cerrado",
+    "medio": "cerrado",
+    "anular": "cerrado",
+    "menique": "arriba"
+   },
+   "pulgar": "cruzado"
+  },
+  {
+   "letra": "J",
+   "descripcion": "Meñique arriba, que dibuja una J en el aire: baja y se curva hacia un lado.",
+   "orientacion": "libre",
+   "dedos": {},
+   "pulgar": "libre",
+   "rasgos": [
+    {
+     "medida": "indice",
+     "dedo": "indice",
+     "min": 110,
+     "menos": "Cierra más el índice."
+    },
+    {
+     "medida": "medio",
+     "dedo": "medio",
+     "min": 110,
+     "menos": "Cierra más el medio."
+    },
+    {
+     "medida": "anular",
+     "dedo": "anular",
+     "min": 110,
+     "menos": "Cierra más el anular."
+    },
+    {
+     "medida": "menique",
+     "dedo": "menique",
+     "max": 120,
+     "mas": "Estira el meñique."
+    }
+   ],
+   "movimiento": {
+    "punto": 20,
+    "minimo": 1.2,
+    "texto": "Dibuja una J con el meñique: baja y curva hacia un lado."
+   }
+  },
+  {
+   "letra": "K",
+   "descripcion": "Índice y medio arriba y separados. El pulgar se apoya entre los dos.",
+   "dedos": {
+    "indice": "arriba",
+    "anular": "cerrado",
+    "menique": "cerrado"
+   },
+   "pulgar": "libre",
+   "palma": false,
+   "rasgos": [
+    {
+     "medida": "medio",
+     "dedo": "medio",
+     "max": 170,
+     "mas": "Estira el medio hacia adelante."
+    },
+    {
+     "medida": "dirMedio",
+     "dedo": "medio",
+     "max": 135,
+     "mas": "Estira el medio: no lo cierres."
+    },
+    {
+     "medida": "pulgarV",
+     "dedo": "pulgar",
+     "min": 0.05,
+     "menos": "Sube el pulgar entre el índice y el medio."
+    }
+   ]
+  },
+  {
+   "letra": "L",
+   "descripcion": "Índice arriba y pulgar hacia el costado. Los otros tres dedos, cerrados.",
+   "dedos": {
+    "indice": "arriba",
+    "medio": "cerrado",
+    "anular": "cerrado",
+    "menique": "cerrado"
+   },
+   "pulgar": "afuera",
+   "rasgos": [
+    {
+     "medida": "dirIndice",
+     "dedo": "indice",
+     "max": 45,
+     "mas": "Apunta el índice hacia arriba."
+    }
+   ]
   },
   {
    "letra": "M",
@@ -62,6 +358,371 @@
    "pulgar": "debajo",
    "pulgar_oculto": true,
    "orientacion": "abajo"
+  },
+  {
+   "letra": "Ñ",
+   "descripcion": "La forma de la N, con la mano hacia abajo, moviéndola de un lado a otro.",
+   "dedos": {
+    "indice": "sobre",
+    "medio": "sobre",
+    "anular": "cerrado",
+    "menique": "cerrado"
+   },
+   "pulgar": "debajo",
+   "pulgar_oculto": true,
+   "orientacion": "abajo",
+   "movimiento": {
+    "punto": 9,
+    "minimo": 0.35,
+    "texto": "Mueve la mano de un lado a otro."
+   }
+  },
+  {
+   "letra": "O",
+   "descripcion": "Dedos y pulgar curvos, con las puntas juntas, formando un círculo.",
+   "dedos": {},
+   "pulgar": "libre",
+   "palma": false,
+   "rasgos": [
+    {
+     "medida": "indice",
+     "dedo": "indice",
+     "min": 115,
+     "menos": "Curva más el índice.",
+     "max": 180,
+     "mas": "Abre un poco el índice: forma un círculo."
+    },
+    {
+     "medida": "medio",
+     "dedo": "medio",
+     "min": 125,
+     "menos": "Curva más el medio.",
+     "max": 195,
+     "mas": "Abre un poco el medio: forma un círculo."
+    },
+    {
+     "medida": "anular",
+     "dedo": "anular",
+     "min": 115,
+     "menos": "Curva más el anular.",
+     "max": 185,
+     "mas": "Abre un poco el anular: forma un círculo."
+    },
+    {
+     "medida": "menique",
+     "dedo": "menique",
+     "min": 100,
+     "menos": "Curva más el meñique.",
+     "max": 180,
+     "mas": "Abre un poco el meñique: forma un círculo."
+    },
+    {
+     "medida": "pulgarIndice",
+     "dedo": "pulgar",
+     "max": 1.0,
+     "mas": "Junta el pulgar con las puntas de los dedos, formando un círculo."
+    }
+   ]
+  },
+  {
+   "letra": "P",
+   "descripcion": "La mano forma una P hacia abajo: el medio estirado hacia abajo es el palo, y el índice doblado con el pulgar forma la curva.",
+   "orientacion": "libre",
+   "dedos": {
+    "anular": "cerrado",
+    "menique": "cerrado"
+   },
+   "pulgar": "libre",
+   "rasgos": [
+    {
+     "medida": "inclinacion",
+     "dedo": "mano",
+     "max": 140,
+     "mas": "No apuntes toda la mano hacia abajo: solo el medio va hacia abajo."
+    },
+    {
+     "medida": "dirMedio",
+     "dedo": "medio",
+     "min": 140,
+     "menos": "Apunta el medio hacia abajo."
+    },
+    {
+     "medida": "medio",
+     "dedo": "medio",
+     "max": 190,
+     "mas": "Estira más el medio hacia abajo."
+    },
+    {
+     "medida": "dirIndice",
+     "dedo": "indice",
+     "min": 120,
+     "menos": "Apunta el índice hacia abajo."
+    },
+    {
+     "medida": "indice",
+     "dedo": "indice",
+     "min": 100,
+     "menos": "Dobla un poco el índice.",
+     "max": 165,
+     "mas": "Abre un poco el índice."
+    },
+    {
+     "medida": "pulgarIndice",
+     "dedo": "pulgar",
+     "max": 0.7,
+     "mas": "Acerca el pulgar al índice."
+    }
+   ]
+  },
+  {
+   "letra": "Q",
+   "descripcion": "Mano hacia abajo. Índice curvo y pulgar separado, como una pinza abierta. Los otros dedos, cerrados.",
+   "orientacion": "libre",
+   "dedos": {
+    "medio": "cerrado",
+    "anular": "cerrado",
+    "menique": "cerrado"
+   },
+   "pulgar": "libre",
+   "rasgos": [
+    {
+     "medida": "inclinacion",
+     "dedo": "mano",
+     "min": 100,
+     "menos": "Apunta la mano hacia abajo."
+    },
+    {
+     "medida": "indice",
+     "dedo": "indice",
+     "min": 105,
+     "menos": "Curva el índice.",
+     "max": 175,
+     "mas": "Abre un poco el índice."
+    },
+    {
+     "medida": "dirIndice",
+     "dedo": "indice",
+     "min": 120,
+     "menos": "Apunta el índice hacia abajo."
+    },
+    {
+     "medida": "pulgarIndice",
+     "dedo": "pulgar",
+     "min": 0.3,
+     "menos": "Separa el pulgar del índice, como una pinza abierta."
+    }
+   ]
+  },
+  {
+   "letra": "R",
+   "descripcion": "Índice y medio arriba, cruzados.",
+   "dedos": {
+    "indice": "arriba",
+    "medio": "arriba",
+    "anular": "cerrado",
+    "menique": "cerrado"
+   },
+   "pulgar": "libre",
+   "rasgos": [
+    {
+     "medida": "cruce",
+     "dedo": "medio",
+     "min": -0.1,
+     "menos": "Cruza el medio sobre el índice."
+    }
+   ]
+  },
+  {
+   "letra": "S",
+   "descripcion": "Puño cerrado con el pulgar cruzado por delante de los dedos. La mano dibuja una S en el aire.",
+   "dedos": {
+    "indice": "cerrado",
+    "medio": "cerrado",
+    "anular": "cerrado",
+    "menique": "cerrado"
+   },
+   "pulgar": "cruzado",
+   "movimiento": {
+    "punto": 9,
+    "minimo": 1.0,
+    "texto": "Dibuja una S en el aire con la mano."
+   }
+  },
+  {
+   "letra": "T",
+   "descripcion": "Índice doblado en gancho sobre la punta del pulgar.",
+   "dedos": {},
+   "pulgar": "libre",
+   "rasgos": [
+    {
+     "medida": "indice",
+     "dedo": "indice",
+     "min": 85,
+     "menos": "Dobla el índice sobre el pulgar.",
+     "max": 160,
+     "mas": "Abre un poco el índice."
+    },
+    {
+     "medida": "anular",
+     "dedo": "anular",
+     "min": 110,
+     "menos": "Cierra más el anular."
+    },
+    {
+     "medida": "menique",
+     "dedo": "menique",
+     "min": 110,
+     "menos": "Cierra más el meñique."
+    },
+    {
+     "medida": "pulgarIndice",
+     "dedo": "pulgar",
+     "max": 0.35,
+     "mas": "Apoya el índice en la punta del pulgar."
+    }
+   ]
+  },
+  {
+   "letra": "U",
+   "descripcion": "Índice y meñique arriba. El pulgar sujeta el medio y el anular.",
+   "dedos": {
+    "indice": "arriba",
+    "medio": "cerrado",
+    "anular": "cerrado",
+    "menique": "arriba"
+   },
+   "pulgar": "cruzado"
+  },
+  {
+   "letra": "V",
+   "descripcion": "Índice y medio arriba y separados. Los otros dedos, cerrados.",
+   "dedos": {
+    "indice": "arriba",
+    "medio": "arriba",
+    "anular": "cerrado",
+    "menique": "cerrado"
+   },
+   "pulgar": "libre",
+   "rasgos": [
+    {
+     "medida": "separacion",
+     "dedo": "indice",
+     "min": 15,
+     "menos": "Separa el índice y el medio."
+    },
+    {
+     "medida": "cruce",
+     "dedo": "medio",
+     "max": -0.3,
+     "mas": "No cruces los dedos."
+    }
+   ]
+  },
+  {
+   "letra": "W",
+   "descripcion": "Índice, medio y anular arriba y separados. El pulgar sujeta el meñique.",
+   "dedos": {
+    "indice": "arriba",
+    "medio": "arriba",
+    "anular": "arriba",
+    "menique": "cerrado"
+   },
+   "pulgar": "libre",
+   "rasgos": [
+    {
+     "medida": "pulgarU",
+     "dedo": "pulgar",
+     "min": 0.4,
+     "menos": "Sujeta el meñique con el pulgar."
+    }
+   ]
+  },
+  {
+   "letra": "X",
+   "descripcion": "Índice doblado en gancho. Los otros dedos, cerrados. Se puede ver de frente o de costado.",
+   "dedos": {
+    "medio": "cerrado",
+    "anular": "cerrado",
+    "menique": "cerrado"
+   },
+   "pulgar": "libre",
+   "rasgos": [
+    {
+     "medida": "indice",
+     "dedo": "indice",
+     "min": 60,
+     "menos": "Dobla la punta del índice en gancho.",
+     "max": 155,
+     "mas": "Estira un poco el índice: solo la punta va doblada."
+    },
+    {
+     "medida": "dirIndice",
+     "dedo": "indice",
+     "max": 70,
+     "mas": "Apunta el índice hacia arriba."
+    },
+    {
+     "medida": "pulgarU",
+     "dedo": "pulgar",
+     "min": 0,
+     "menos": "Pon el pulgar sobre los dedos cerrados."
+    },
+    {
+     "medida": "pulgarMedio",
+     "dedo": "pulgar",
+     "min": 0.3,
+     "menos": "Separa el pulgar del medio."
+    }
+   ]
+  },
+  {
+   "letra": "Y",
+   "descripcion": "Pulgar y meñique estirados. Los otros dedos, cerrados.",
+   "dedos": {
+    "indice": "cerrado",
+    "medio": "cerrado",
+    "anular": "cerrado",
+    "menique": "arriba"
+   },
+   "pulgar": "afuera"
+  },
+  {
+   "letra": "Z",
+   "descripcion": "Índice arriba, que dibuja una Z en el aire.",
+   "orientacion": "libre",
+   "dedos": {},
+   "pulgar": "libre",
+   "rasgos": [
+    {
+     "medida": "indice",
+     "dedo": "indice",
+     "max": 110,
+     "mas": "Estira el índice."
+    },
+    {
+     "medida": "medio",
+     "dedo": "medio",
+     "min": 120,
+     "menos": "Cierra más el medio."
+    },
+    {
+     "medida": "anular",
+     "dedo": "anular",
+     "min": 120,
+     "menos": "Cierra más el anular."
+    },
+    {
+     "medida": "menique",
+     "dedo": "menique",
+     "min": 120,
+     "menos": "Cierra más el meñique."
+    }
+   ],
+   "movimiento": {
+    "punto": 8,
+    "minimo": 1.2,
+    "texto": "Dibuja una Z en el aire con el índice."
+   }
   }
  ]
 }

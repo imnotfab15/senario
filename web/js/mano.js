@@ -22,6 +22,8 @@ const cruz = (a, b) => ({
 const angulo = (a, b) =>
   (Math.acos(Math.max(-1, Math.min(1, punto(unidad(a), unidad(b))))) * 180) / Math.PI;
 
+const direccion = (a, b) => (Math.atan2(Math.abs(b.x - a.x), -(b.y - a.y)) * 180) / Math.PI;
+
 export function medir(p) {
   const tam = norma(resta(p[9], p[0]));
   const arriba = unidad(resta(p[9], p[0]));
@@ -64,6 +66,14 @@ export function medir(p) {
     // 1 = palma de frente a la cámara; -1 = dorso. null si no hay dedos cerrados.
     palma: hacia === 0 ? null : -normal.z,
     // Grados de inclinación de la mano respecto de la vertical de la imagen.
-    inclinacion: (Math.atan2(Math.abs(arriba.x), -arriba.y) * 180) / Math.PI,
+    inclinacion: direccion(p[0], p[9]),
+    // Hacia dónde apunta cada dedo, de la base a la punta: 0 = arriba, 90 = de lado, 180 = abajo.
+    dirIndice: direccion(p[5], p[8]),
+    dirMedio: direccion(p[9], p[12]),
+    pulgarMedio: norma(resta(p[4], p[12])) / tam,
+    // Ángulo entre índice y medio: separados en V, juntos en H.
+    separacion: angulo(resta(p[8], p[5]), resta(p[12], p[9])),
+    // Positivo si la punta del índice pasó al otro lado de la del medio (R).
+    cruce: ubicar(8).u - ubicar(12).u,
   };
 }

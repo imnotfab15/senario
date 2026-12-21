@@ -1,6 +1,6 @@
 # Señas
 
-Página gratuita para practicar el abecedario de la Lengua de Señas Peruana con la cámara. Está en prototipo: revisa 5 letras (L, U, F, M y N) y **todavía no la ha validado ninguna persona sorda**. Ya permite guardar ejemplos de las 27 letras para crear las reglas que faltan.
+Página gratuita para practicar el abecedario de la Lengua de Señas Peruana con la cámara. Está en prototipo: revisa las 27 letras, con reglas hechas a partir de los ejemplos de **una** persona sorda. Falta probarla con más personas (ver [reglas_27.md](docs/reglas_27.md)).
 
 ## Abrirla
 

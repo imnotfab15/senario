@@ -19,7 +19,7 @@ export const LIMITES = {
   bajoMax: 1.15,
   palmaMin: 0.3,
   inclinacionMax: 45,
-  sobreMin: 55, // dedo doblado sobre el pulgar (M y N): R01 midió 75–131
+  sobreMin: 40, // dedo doblado sobre el pulgar (M y N): R01 midió 57–131
   sobreMax: 145,
 };
 
@@ -55,20 +55,44 @@ const PULGAR = {
   bajo_tres: ["esconder", "cubrir", "meter", "retirar"],
   bajo_dos: ["esconder", "cubrir", "soloDos", "retirar"],
   debajo: [], // M y N: la cámara no ve el pulgar, así que no se revisa
+  libre: [], // la letra revisa el pulgar con sus propios rasgos
 };
+
+// Medidas que una letra puede pedir en "rasgos", con un rango y un texto por lado.
+const MEDIDAS = {
+  indice: (m) => m.flexion.indice,
+  medio: (m) => m.flexion.medio,
+  anular: (m) => m.flexion.anular,
+  menique: (m) => m.flexion.menique,
+  inclinacion: (m) => m.inclinacion,
+  dirIndice: (m) => m.dirIndice,
+  dirMedio: (m) => m.dirMedio,
+  pulgarU: (m) => m.ubicar(4).u,
+  pulgarV: (m) => m.ubicar(4).v,
+  pulgarIndice: (m) => m.pulgarIndice,
+  pulgarMedio: (m) => m.pulgarMedio,
+  separacion: (m) => m.separacion,
+  cruce: (m) => m.cruce,
+};
+export const NOMBRES_MEDIDAS = Object.keys(MEDIDAS);
 
 // Lista de correcciones que puede mostrar una letra, en orden de importancia.
 export function mensajesPosibles(letra) {
   const abajo = letra.orientacion === "abajo";
-  const lista = [{ dedo: "mano", texto: abajo ? M.abajo : M.vertical }];
+  const lista = letra.orientacion === "libre" ? [] : [{ dedo: "mano", texto: abajo ? M.abajo : M.vertical }];
   for (const [d, e] of Object.entries(letra.dedos)) {
     if (e === "arriba") lista.push({ dedo: d, texto: M.arriba(d) });
     if (e === "cerrado") lista.push({ dedo: d, texto: M.cerrado(d) });
     if (e === "doblado") lista.push({ dedo: d, texto: M.doblar(d) }, { dedo: d, texto: M.abrir(d) });
     if (e === "sobre") lista.push({ dedo: d, texto: M.sobreMas(d) }, { dedo: d, texto: M.sobreMenos(d) });
   }
-  if (!abajo) lista.push({ dedo: "mano", texto: M.palma });
+  if (!abajo && letra.orientacion !== "libre" && letra.palma !== false) lista.push({ dedo: "mano", texto: M.palma });
   for (const k of PULGAR[letra.pulgar]) lista.push({ dedo: "pulgar", texto: M[k] });
+  for (const r of letra.rasgos ?? []) {
+    if (r.menos) lista.push({ dedo: r.dedo, texto: r.menos });
+    if (r.mas) lista.push({ dedo: r.dedo, texto: r.mas });
+  }
+  if (letra.movimiento) lista.push({ dedo: "mano", texto: letra.movimiento.texto });
   return lista;
 }
 
@@ -94,7 +118,7 @@ function revisarPulgar(regla, m) {
     if (t.u > L.cruceMax) return M.noMenique;
   } else if (regla === "junto_indice") {
     if (m.pulgarIndice > L.contacto) return M.juntar;
-  } else if (regla === "debajo") {
+  } else if (regla === "debajo" || regla === "libre") {
     return null;
   } else {
     const frente = (m.ubicar(7).n + m.ubicar(11).n) / 2;
@@ -113,16 +137,32 @@ export function verificar(letra, puntos) {
   const errores = [];
   // M y N se hacen con la mano hacia abajo (confirmado por R01, 2026-12-20).
   const abajo = letra.orientacion === "abajo";
-  if (abajo ? m.inclinacion < 180 - LIMITES.inclinacionMax : m.inclinacion > LIMITES.inclinacionMax)
+  const libre = letra.orientacion === "libre";
+  if (!libre && (abajo ? m.inclinacion < 180 - LIMITES.inclinacionMax : m.inclinacion > LIMITES.inclinacionMax))
     errores.push({ dedo: "mano", texto: abajo ? M.abajo : M.vertical });
   for (const [dedo, estado] of Object.entries(letra.dedos)) {
     const texto = revisarDedo(dedo, estado, m.flexion[dedo]);
     if (texto) errores.push({ dedo, texto });
   }
   // Con la mano hacia abajo la palma mira al cuerpo: no se revisa.
-  if (!abajo && m.palma !== null && m.palma < LIMITES.palmaMin)
+  if (!abajo && !libre && letra.palma !== false && m.palma !== null && m.palma < LIMITES.palmaMin)
     errores.push({ dedo: "mano", texto: M.palma });
   const pulgar = revisarPulgar(letra.pulgar, m);
   if (pulgar) errores.push({ dedo: "pulgar", texto: pulgar });
+  for (const r of letra.rasgos ?? []) {
+    const x = MEDIDAS[r.medida](m);
+    if (r.min !== undefined && x < r.min) errores.push({ dedo: r.dedo, texto: r.menos });
+    else if (r.max !== undefined && x > r.max) errores.push({ dedo: r.dedo, texto: r.mas });
+  }
   return { correcta: errores.length === 0, errores, medidas: m };
+}
+
+// Letras con movimiento: la forma se revisa cuadro a cuadro con verificar() y el
+// recorrido con esta función. "cuadros" son los últimos {t, imagen} de la cámara.
+export const MOVIMIENTO = { ventanaMs: 1500, formaMin: 0.5 };
+export function recorrido(cuadros, punto) {
+  if (cuadros.length < 2) return 0;
+  const tam = cuadros.map((c) => Math.hypot(c.imagen[9].x - c.imagen[0].x, c.imagen[9].y - c.imagen[0].y)).sort((a, b) => a - b)[cuadros.length >> 1];
+  const xs = cuadros.map((c) => c.imagen[punto].x), ys = cuadros.map((c) => c.imagen[punto].y);
+  return Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) / (tam || 1e-9);
 }

@@ -1,5 +1,5 @@
 // Pruebas con manos simuladas. Comprueban la lógica, no la precisión con personas.
-import { verificar } from "../js/verificar.js";
+import { verificar, recorrido, mensajesPosibles, NOMBRES_MEDIDAS } from "../js/verificar.js?v=3";
 const { letras } = await (await fetch("../lecciones/peru.json")).json();
 const L = Object.fromEntries(letras.map((l) => [l.letra, l]));
 
@@ -77,6 +77,19 @@ for (const l of letras) {
   const igual = alfabeto.letras.find((x) => x.letra === l.letra)?.descripcion === l.descripcion;
   probar(`descripción de ${l.letra} igual en los dos archivos`, igual);
 }
+// Cada regla de las 27 letras está bien escrita: medidas conocidas y un texto para cada límite.
+probar("hay reglas para las 27 letras", letras.length === 27 && alfabeto.letras.every((x) => L[x.letra]));
+for (const l of letras) {
+  const ok = (l.rasgos ?? []).every((r) => NOMBRES_MEDIDAS.includes(r.medida) &&
+    (r.min === undefined || typeof r.menos === "string") && (r.max === undefined || typeof r.mas === "string"));
+  const textos = mensajesPosibles(l).every((m) => typeof m.texto === "string" && m.texto.length > 5);
+  probar(`regla de ${l.letra} bien escrita`, ok && textos);
+  if (l.movimiento) probar(`movimiento de ${l.letra} completo`, l.movimiento.punto >= 0 && l.movimiento.minimo > 0 && !!l.movimiento.texto);
+}
+// recorrido(): mano quieta = 0; la punta del índice se mueve dos tamaños de mano = 2.
+const cuadro = (dx) => ({ imagen: Array.from({ length: 21 }, (_, i) => ({ x: (i === 8 ? dx : 0) + (i === 9 ? 0 : 0), y: i === 9 ? -0.1 : 0 })) });
+probar("recorrido de una mano quieta", recorrido([cuadro(0), cuadro(0), cuadro(0)], 8) === 0);
+probar("recorrido de dos tamaños de mano", Math.abs(recorrido([cuadro(0), cuadro(0.1), cuadro(0.2)], 8) - 2) < 1e-9);
 const mal = filas.filter((f) => !f.ok);
 window.resultado = { total: filas.length, fallan: mal };
 document.getElementById("salida").textContent = `${filas.length - mal.length} de ${filas.length} pasan\n` + mal.map((f) => `FALLA ${f.nombre}: ${f.nota}`).join("\n");

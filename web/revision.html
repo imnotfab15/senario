@@ -18,7 +18,7 @@
   </nav>
     <h1>Hoja de revisión: abecedario de la Lengua de Señas Peruana</h1>
     <p>Gracias por revisar este proyecto. Es una página gratuita para practicar el abecedario con la cámara. Tu revisión decide qué se corrige antes de probarla con otras personas.</p>
-    <p>Tiene dos partes: las <strong>5 letras</strong> que la página ya revisa, con sus mensajes, y las <strong>otras 22</strong>, solo con su descripción.</p>
+    <p>Están las <strong>27 letras</strong>: cada una con su descripción y los mensajes que da la página cuando algo está mal.</p>
     <dl class="datos">
       <div><dt>Revisa</dt><dd class="linea"></dd></div>
       <div><dt>Fecha</dt><dd class="linea"></dd></div>
@@ -36,17 +36,19 @@
     <p>Los dibujos son esquemas simples, no fotos. Dinos también si se entienden.</p>
   </section>
 
-  <h2 class="parte">Parte 1: las 5 letras que la página ya revisa</h2>
+  <h2 class="parte">Las letras que la página revisa</h2>
   <div id="letras"></div>
 
   <section class="bloque">
-    <h2 class="parte">Parte 2: las otras 22 letras</h2>
-    <p>Todavía no tienen dibujo ni revisión automática. Revisa si la descripción es correcta.</p>
+    <div id="parte2">
+    <h2 class="parte">Letras sin revisión automática</h2>
+    <p>Todavía no tienen revisión automática. Revisa si la descripción es correcta.</p>
     <table>
       <thead><tr><th class="estrecha">Letra</th><th>Descripción</th><th class="marca">Sí</th><th class="marca">No</th><th class="marca">Depende</th><th>Cómo la haces tú</th></tr></thead>
       <tbody id="resto"></tbody>
     </table>
     <p class="nota">«Depende»: cambia según la región o la persona.</p>
+    </div>
     <p><strong>Letras dobles.</strong> <span id="digrafos"></span> ¿Es así?</p>
     <p class="opciones"><span class="caja"></span> Sí <span class="caja"></span> No. Comentario: <span class="linea"></span></p>
   </section>
@@ -74,6 +76,6 @@
     <button id="imprimir" type="button">Imprimir o guardar como PDF</button>
   </footer>
 </main>
-<script type="module" src="js/revision.js?v=6"></script>
+<script type="module" src="js/revision.js?v=7"></script>
 </body>
 </html>
