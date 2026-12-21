@@ -105,7 +105,7 @@ Adjunta `data/dibujos/I.png` y escribe:
 
 Adjunta `data/dibujos/J.png` y escribe:
 
-> Letra J de la Lengua de Señas Peruana. Meñique arriba, que dibuja una J en el aire: baja y se curva hacia un lado. Copia exactamente la posición de los dedos de la imagen de referencia.
+> Letra J de la Lengua de Señas Peruana. Empieza como la I, con la palma al frente. El meñique dibuja una J en el aire: baja y se curva hacia un lado, mientras la mano gira hasta mostrar el dorso. Copia exactamente la posición de los dedos de la imagen de referencia.
 
 - **Comprueba:** Meñique estirado; los otros 3 cerrados; flecha que baja y se curva hacia un lado (la J).
 - **Movimiento:** dibuja una flecha morada (#6c4fd8) que muestre el recorrido, igual que en la referencia.
