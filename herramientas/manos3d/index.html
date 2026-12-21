@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Taller de dibujos 3D</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:16px;background:#f4f1fd;color:#1f1a33}
+  #letras button{min-width:36px;margin:2px;padding:6px;font-weight:700}
+  #vista{display:flex;gap:16px;align-items:flex-start;margin-top:12px}
+  canvas{background:repeating-conic-gradient(#fff 0 25%,#eee 0 50%) 0 0/20px 20px;border:1px solid #ccc;width:512px;height:512px}
+  #estado{white-space:pre-line}
+</style>
+</head>
+<body>
+<h1>Taller de dibujos 3D</h1>
+<p>Cada mano se dibuja con los puntos reales de la persona sorda. Nada sale de este equipo.</p>
+<nav id="letras"></nav>
+<p><button id="todas">Generar y guardar las 27</button></p>
+<div id="vista"><canvas id="salida" width="512" height="512"></canvas><p id="estado"></p></div>
+<script type="module" src="manos3d.js"></script>
+</body>
+</html>

@@ -1,8 +1,9 @@
 """Dibuja una mano por letra a partir de los puntos reales guardados (data/referencias).
 
 Uso: .venv/Scripts/python -X utf8 -I herramientas/dibujar_manos.py
-Escribe web/dibujos/<letra>.svg (para la página) y data/dibujos/<letra>.png (referencias,
-fuera del repositorio). Los dibujos son propios: no copian ninguna imagen.
+Escribe data/dibujos/<letra>.png: referencias planas, fuera del repositorio. Los dibujos
+de la página son los 3D de herramientas/taller_dibujos.py, que usa este mismo módulo
+para elegir el cuadro de cada letra. Los dibujos son propios: no copian ninguna imagen.
 """
 import glob
 import hashlib
@@ -197,7 +198,6 @@ def png(letra, p, tam, trazo, lado=900):
 
 
 def main():
-    SALIDA_SVG.mkdir(parents=True, exist_ok=True)
     SALIDA_PNG.mkdir(parents=True, exist_ok=True)
     por = {}
     for x in ejemplos():
@@ -207,7 +207,6 @@ def main():
         x, q = elegir(lista, letra)
         p, tam, trazo = geometria(x, q)
         nombre = "enie" if letra == "Ñ" else letra  # nombres de archivo sin tildes
-        (SALIDA_SVG / f"{nombre}.svg").write_text(svg(letra, p, tam, trazo), encoding="utf-8", newline="\n")
         png(letra, p, tam, trazo).save(SALIDA_PNG / f"{nombre}.png")
         elegidos[letra] = {"ejemplo": huella(x), "t": q["t"]}
     json.dump(elegidos, open(SALIDA_PNG / "elegidos.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

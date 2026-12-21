@@ -45,10 +45,10 @@ Más detalle: [diseño](docs/diseno.md), [alfabetos](docs/fase0_alfabetos.md) y 
 
 ## Dibujos
 
-Los dibujos de `web/dibujos/` se generan con `herramientas/dibujar_manos.py` a partir de los puntos de la mano de la persona sorda que revisó (no copian ninguna imagen):
+Los dibujos de `web/dibujos/` son manos en 3D hechas con los puntos reales de la persona sorda que revisó (no copian ninguna imagen). Para volver a generarlos:
 
 ```
-.venv/Scripts/python -X utf8 -I herramientas/dibujar_manos.py
+.venv/Scripts/python -X utf8 -I herramientas/taller_dibujos.py
 ```
 
-También deja referencias en PNG en `data/dibujos/` para ilustrarlas con IA; ver [prompt_ilustraciones.md](docs/prompt_ilustraciones.md).
+Abre `http://127.0.0.1:8125/` y pulsa «Generar y guardar las 27». El taller solo escucha en este equipo.

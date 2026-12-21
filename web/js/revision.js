@@ -37,7 +37,7 @@ const { letras } = await (await fetch("lecciones/peru.json?v=6")).json();
 const alfabeto = await (await fetch("lecciones/peru_alfabeto.json?v=5")).json();
 for (const l of letras) {
   const figura = el("div");
-  figura.append(el("img", { src: `dibujos/${l.letra === "Ñ" ? "enie" : l.letra}.svg?v=1`, alt: `Dibujo de la letra ${l.letra}` }));
+  figura.append(el("img", { src: `dibujos/${l.letra === "Ñ" ? "enie" : l.letra}.webp?v=2`, alt: `Dibujo de la letra ${l.letra}` }));
   const unicos = [...new Set(mensajesPosibles(l).map((m) => m.texto))];
   document.getElementById("letras").append(
     el("section", { className: "letra" },
