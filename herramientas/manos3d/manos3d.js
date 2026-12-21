@@ -25,6 +25,7 @@ uniform vec4 uA[24]; uniform vec4 uB[24]; uniform int uGrupo[24]; uniform int uN
 uniform vec3 uT[12]; // 4 triángulos de la palma
 uniform vec4 uMangaA; uniform vec4 uMangaB;
 uniform vec3 uUnaA[5]; uniform vec3 uUnaB[5]; uniform vec3 uDorso[5]; uniform float uUnaR[5];
+uniform int uModo; // 0 = color; 1 = datos para el dibujo a línea
 out vec4 color;
 
 float smin(float a, float b, float k){ float h = max(k - abs(a - b), 0.0) / k; return min(a, b) - h*h*k*0.25; }
@@ -68,6 +69,15 @@ float pliegue(vec3 p){
   if(d[0] < a - 0.0004) return 0.0;
   return (1.0 - smoothstep(0.0, 0.0012, b - a)) * (1.0 - smoothstep(0.001, 0.0035, b));
 }
+// Qué parte se ve en p: grupo (0 palma, 1..5 dedos) y tramo más cercano.
+vec2 parte(vec3 p){
+  float mejor = 1e3, g = 0.0, tramo = -1.0;
+  for(int t=0; t<4; t++){ float d = tri(p, uT[t*3], uT[t*3+1], uT[t*3+2]) - 0.0105; if(d < mejor){ mejor = d; g = 0.0; tramo = -1.0; } }
+  for(int i=0; i<24; i++){ if(i >= uN) break;
+    float d = cono(p, uA[i].xyz, uB[i].xyz, uA[i].w, uB[i].w);
+    if(d < mejor){ mejor = d; g = float(uGrupo[i]); tramo = float(i); } }
+  return vec2(g, tramo);
+}
 float una(vec3 p, vec3 n){
   float u = 0.0;
   for(int f=0; f<5; f++){
@@ -101,6 +111,15 @@ void main(){
   float t = 0.0, minimo = 1e3; vec2 h = vec2(1e3, 0.0);
   for(int i=0; i<160; i++){ h = escena(o + r*t); minimo = min(minimo, h.x); if(h.x < 0.00005 || t > 0.8) break; t += h.x*0.9; }
   float grosor = uEscala * 0.006;
+  if(uModo == 1){
+    if(h.x > 0.0005){ color = vec4(0.0, -1.0, 0.0, 0.0); return; }
+    vec3 q = o + r*t, nq = normal(q);
+    vec2 pt = parte(q);
+    float g = h.y > 0.5 ? 6.0 : pt.x;
+    float u = h.y > 0.5 ? 0.0 : step(0.5, una(q, nq));
+    color = vec4(t, g, dot(nq, -r), pt.y * 2.0 + u);
+    return;
+  }
   if(h.x > 0.0005){
     if(minimo < grosor) color = vec4(${BORDE.join(",")}, 1.0); else color = vec4(0.0);
     return;
@@ -142,6 +161,121 @@ gl.enableVertexAttribArray(0);
 gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 const U = (n) => gl.getUniformLocation(prog, n);
 
+// ---------- Dibujo a línea ----------
+// Primer paso: por cada píxel, profundidad, parte de la mano, orientación y uña.
+// Segundo paso (aquí, en JS): donde cambian, va una línea; el resto, blanco.
+const N = LADO * SS;
+gl.getExtension("EXT_color_buffer_float");
+const texDatos = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, texDatos);
+gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, N, N, 0, gl.RGBA, gl.FLOAT, null);
+const fbDatos = gl.createFramebuffer();
+gl.bindFramebuffer(gl.FRAMEBUFFER, fbDatos);
+gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texDatos, 0);
+gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+const buf = new Float32Array(N * N * 4);
+const lienzoLinea = document.createElement("canvas");
+lienzoLinea.width = lienzoLinea.height = N;
+
+export const TRAZO = { contorno: 7, salto: 4.6, contacto: 3.6, una: 2.6, pliegue: 3.2, saltoMin: 0.0045 };
+const TINTA = [31, 26, 51];
+const RELLENO_PIEL = [255, 255, 255];
+const RELLENO_MANGA = [214, 204, 245];
+
+function lineas() {
+  gl.uniform1i(U("uModo"), 1);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbDatos);
+  gl.viewport(0, 0, N, N);
+  gl.clearColor(0, -1, 0, 0);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.readPixels(0, 0, N, N, gl.RGBA, gl.FLOAT, buf);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  // fila 0 de buf es la de abajo
+  const idx = (x, y) => ((N - 1 - y) * N + x) * 4;
+  // etiqueta por píxel: -1 vacío, -2 palma, -3 manga, 0..14 tramo de dedo
+  const T = new Float32Array(N * N), L0 = new Int8Array(N * N), A0 = new Uint8Array(N * N), V = new Float32Array(N * N);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const k = idx(x, y), j = y * N + x, gr = Math.round(buf[k + 1]);
+    T[j] = buf[k]; V[j] = buf[k + 2];
+    const a = buf[k + 3], tr = Math.floor(a / 2);
+    L0[j] = gr < 0 ? -1 : gr === 6 ? -3 : gr === 0 || tr < 0 || tr >= 15 ? -2 : tr;
+    A0[j] = gr < 0 ? 0 : Math.round(a - 2 * tr);
+  }
+  // donde dos superficies casi se tocan la etiqueta parpadea: se queda la mayoritaria alrededor
+  const moda = (src, r) => {
+    const out = new Int8Array(src), cuenta = new Map();
+    for (let y = r; y < N - r; y++) for (let x = r; x < N - r; x++) {
+      const j = y * N + x, c = src[j];
+      let igual = true;
+      for (let d = -r; d <= r && igual; d++) if (src[j + d * N - r] !== c || src[j + d * N + r] !== c || src[j - r * N + d] !== c || src[j + r * N + d] !== c) igual = false;
+      if (igual) continue;
+      cuenta.clear();
+      let mejor = c, max = 0;
+      for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+        const v = src[j + dy * N + dx], n = (cuenta.get(v) || 0) + 1;
+        cuenta.set(v, n);
+        if (n > max) { max = n; mejor = v; }
+      }
+      out[j] = src[j] === -1 ? -1 : mejor === -1 ? c : mejor; // el contorno no se mueve
+    }
+    return out;
+  };
+  const S = moda(L0, 3), A = moda(A0, 2);
+  const G = new Int8Array(N * N);
+  for (let j = 0; j < N * N; j++) G[j] = S[j] === -1 ? -1 : S[j] === -3 ? 6 : S[j] === -2 ? 0 : Math.floor(S[j] / 3) + 1;
+  // bordes de 1 píxel, con el grosor que les toca
+  const radio = new Float32Array(N * N);
+  const marca = (j, r) => { if (r > radio[j]) radio[j] = r; };
+  for (let y = 0; y < N - 1; y++) for (let x = 0; x < N - 1; x++) {
+    const j = y * N + x;
+    for (const m of [j + 1, j + N]) {
+      const g1 = G[j], g2 = G[m];
+      if (g1 < 0 && g2 < 0) continue;
+      if (g1 < 0 || g2 < 0) { marca(g1 < 0 ? m : j, TRAZO.contorno); continue; }
+      const frente = T[j] < T[m] ? j : m;
+      if (Math.abs(T[j] - T[m]) > TRAZO.saltoMin) { marca(frente, (g1 === 6) !== (g2 === 6) ? TRAZO.contorno * 0.8 : TRAZO.salto); continue; }
+      if (g1 !== g2) {
+        if (g1 === 6 || g2 === 6) marca(frente, TRAZO.salto);
+        else if (g1 > 0 && g2 > 0) marca(frente, TRAZO.contacto);
+        continue;
+      }
+      if (A[j] !== A[m]) { marca(frente, TRAZO.una); continue; }
+      // pliegue de la articulación: cambio de tramo dentro del mismo dedo, solo del lado de la palma (sin uña cerca)
+      // y corto: solo en el centro del dedo (de frente), como un pliegue dibujado a mano
+      if (g1 > 0 && S[j] !== S[m] && Math.abs(S[j] - S[m]) === 1 && V[frente] > 0.8) marca(frente, TRAZO.pliegue * 0.7);
+    }
+  }
+  // tinta suave: distancia a la marca más cercana dentro de su radio
+  const R = Math.ceil(TRAZO.contorno / 2) + 1;
+  const tinta = new Float32Array(N * N);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const r = radio[y * N + x];
+    if (!r) continue;
+    for (let dy = -R; dy <= R; dy++) {
+      const yy = y + dy; if (yy < 0 || yy >= N) continue;
+      for (let dx = -R; dx <= R; dx++) {
+        const xx = x + dx; if (xx < 0 || xx >= N) continue;
+        const v = Math.min(1, Math.max(0, r / 2 - Math.hypot(dx, dy) + 0.5));
+        const j = yy * N + xx;
+        if (v > tinta[j]) tinta[j] = v;
+      }
+    }
+  }
+  const g = lienzoLinea.getContext("2d");
+  const img = g.createImageData(N, N);
+  for (let j = 0; j < N * N; j++) {
+    const o = j * 4, t = tinta[j], gr = G[j];
+    if (gr < 0 && !t) continue;
+    const base = gr === 6 ? RELLENO_MANGA : RELLENO_PIEL;
+    if (gr < 0) { img.data.set([...TINTA, Math.round(255 * t)], o); continue; }
+    for (let c = 0; c < 3; c++) img.data[o + c] = Math.round(base[c] * (1 - t) + TINTA[c] * t);
+    img.data[o + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  return lienzoLinea;
+}
+
 // Mundo de MediaPipe (x derecha, y abajo, z lejos) a escena en espejo (X derecha, Y arriba, Z hacia quien mira).
 const aEscena = (m) => m.map(([x, y, z]) => [-x, -y, -z]);
 const resta = (a, b) => a.map((v, i) => v - b[i]);
@@ -162,8 +296,8 @@ function piezas(P) {
   // muñeca: sigue la línea del nudillo del medio a la muñeca
   const dir = unidad(resta(P[0], P[9]));
   const codo = suma(P[0], por(dir, 0.045));
-  lista.push({ a: P[0], b: codo, r1: 0.021, r2: 0.022, g: 0 });
-  return { lista, manga: { a: suma(P[0], por(dir, 0.04)), b: suma(P[0], por(dir, 0.11)), r1: 0.028, r2: 0.03 } };
+  lista.push({ a: P[0], b: codo, r1: 0.0175, r2: 0.019, g: 0 });
+  return { lista, manga: { a: suma(P[0], por(dir, 0.04)), b: suma(P[0], por(dir, 0.11)), r1: 0.024, r2: 0.026 } };
 }
 
 function suavizar(t, n = 6) {
@@ -173,7 +307,7 @@ function suavizar(t, n = 6) {
   });
 }
 
-export function dibujar(dato, destino) {
+export function dibujar(dato, destino, modo = "linea") {
   const P = aEscena(dato.mundo);
   const { lista, manga } = piezas(P);
   // recorrido del movimiento en coordenadas de escena
@@ -223,14 +357,19 @@ export function dibujar(dato, destino) {
   gl.uniform1fv(U("uUnaR"), DEDOS.map((d) => d.r[3]));
   gl.uniform4f(U("uMangaA"), ...manga.a, manga.r1);
   gl.uniform4f(U("uMangaB"), ...manga.b, manga.r2);
-  gl.clearColor(0, 0, 0, 0);
-  gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.drawArrays(gl.TRIANGLES, 0, 3);
-
   const g = destino.getContext("2d");
   g.clearRect(0, 0, LADO, LADO);
   g.imageSmoothingQuality = "high";
-  g.drawImage(lienzoGL, 0, 0, LADO, LADO);
+  if (modo === "linea") {
+    g.drawImage(lineas(), 0, 0, LADO, LADO);
+  } else {
+    gl.uniform1i(U("uModo"), 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    g.drawImage(lienzoGL, 0, 0, LADO, LADO);
+  }
   // flechas de movimiento, encima
   const esc = escala + (dato.letra === "Ñ" ? 0.03 : 0);
   const aPx = ([x, y]) => [((x - centro[0]) / esc + 0.5) * LADO, (0.5 - (y - centro[1]) / esc) * LADO];

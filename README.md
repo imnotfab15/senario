@@ -45,7 +45,7 @@ Más detalle: [diseño](docs/diseno.md), [alfabetos](docs/fase0_alfabetos.md) y 
 
 ## Dibujos
 
-Los dibujos de `web/dibujos/` son manos en 3D hechas con los puntos reales de la persona sorda que revisó (no copian ninguna imagen). Para volver a generarlos:
+Los dibujos de `web/dibujos/` son dibujos a línea (estilo lámina) hechos con los puntos reales de la persona sorda que revisó (no copian ninguna imagen). Para volver a generarlos:
 
 ```
 .venv/Scripts/python -X utf8 -I herramientas/taller_dibujos.py

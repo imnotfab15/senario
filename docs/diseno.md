@@ -1,7 +1,7 @@
 # Plataforma para aprender lengua de señas con la cámara
 
 - **Nombre:** pendiente
-- **Versión:** 0.11, borrador del 19 de diciembre de 2026
+- **Versión:** 0.12, borrador del 19 de diciembre de 2026
 - **Estado:** fase 0 completa, por validar. Prototipo de la [fase 1](fase1_prueba.md) construido, sin probar con personas.
 
 ## 1. Qué es
@@ -170,3 +170,4 @@ INCLUEDU (Perú), ELdeS (Uruguay), Hand Talk (Brasil), Comuseñas (Argentina), D
 | 2026-12-20 | 0.9: reglas de las 27 letras a partir de R01, con rasgos y movimiento; la práctica ya tiene el abecedario completo |
 | 2026-12-20 | 0.10: dibujos de las 27 letras generados desde los puntos de R01; prompt para ilustrarlos con IA |
 | 2026-12-20 | 0.11: dibujos 3D propios de las 27 letras, generados desde los puntos de R01 (la IA de imágenes no respetó los dedos) |
+| 2026-12-20 | 0.12: dibujos a línea propios (la lámina del Minedu no se puede usar: todos los derechos reservados) |
