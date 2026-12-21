@@ -1,101 +1,32 @@
-import { Camara, comoLista, entregar, hoy } from "./camara.js?v=2";
-import { verificar, recorrido, MOVIMIENTO } from "./verificar.js?v=3";
+import { comoLista, entregar, hoy } from "./camara.js?v=2";
+import { verificar } from "./verificar.js?v=3";
+import { $, el, foto, cargarLeccion, avance, anotarBien, anotarFallo, borrarAvance, fechaHace, hechasHace, repaso } from "./comun.js?v=1";
+import { Revisor, moda } from "./revisor.js?v=1";
+import { aviso, progreso, montarCamara } from "./pantalla.js?v=2";
 
-const $ = (id) => document.getElementById(id);
 const video = $("video");
-
-const MANTENER_MS = 800; // tiempo que la letra debe sostenerse para aprobarla
-const VENTANA_MS = 700; // tiempo que se observa antes de elegir la corrección más repetida
-
-let leccion, actual = 0;
-let desde = null, aprobada = false, recientes = [], trazo = [];
+let leccion, actual = 0, filtro = "todas";
 let captura = null;
 const ejemplos = [];
 let descargado = true;
-const foto = (letra) => `dibujos/${letra === "Ñ" ? "enie" : letra}.webp?v=5`;
-
-// ---------- Avance: solo en este navegador ----------
-// dias: señas bien hechas por fecha; letras: veces que salió bien cada una.
-const CLAVE = "senas_avance_v1";
-let avance = { dias: {}, letras: {} }, filtro = "todas";
-try {
-  const a = JSON.parse(localStorage.getItem(CLAVE));
-  if (a?.dias && a?.letras) avance = a;
-} catch { /* sin almacenamiento: el avance dura mientras la página esté abierta */ }
-
-function fechaHace(n) {
-  const d = new Date();
-  d.setHours(12, 0, 0, 0);
-  d.setDate(d.getDate() - n);
-  return d;
-}
-const clave = (d) => d.toLocaleDateString("sv");
-
-function guardarAvance() {
-  try { localStorage.setItem(CLAVE, JSON.stringify(avance)); } catch { /* ver arriba */ }
-  pintarAvance();
-}
-
-function anotar(letra) {
-  const dia = clave(fechaHace(0));
-  avance.dias[dia] = (avance.dias[dia] ?? 0) + 1;
-  avance.letras[letra] = (avance.letras[letra] ?? 0) + 1;
-  guardarAvance();
-}
-
-function pintarAvance() {
-  const cuenta = (n) => avance.dias[clave(fechaHace(n))] ?? 0;
-  $("n-letras").textContent = Object.keys(avance.letras).length;
-  $("n-hoy").textContent = cuenta(0);
-  // la racha sigue viva si hoy todavía no practicó, pero ayer sí
-  let i = cuenta(0) ? 0 : 1, racha = 0;
-  while (cuenta(i++)) racha++;
-  $("n-dias").textContent = racha;
-
-  const semana = [6, 5, 4, 3, 2, 1, 0].map((n) => ({ n, total: cuenta(n), dia: fechaHace(n) }));
-  const tope = Math.max(1, ...semana.map((x) => x.total));
-  $("barras").replaceChildren(...semana.map(({ n, total, dia }) => {
-    const li = document.createElement("li"), num = document.createElement("b"), via = document.createElement("span"), barra = document.createElement("i"), nombre = document.createElement("span");
-    const largo = dia.toLocaleDateString("es-PE", { weekday: "long", day: "numeric", month: "long" });
-    li.title = `${largo}: ${total}`;
-    num.textContent = total || "";
-    via.className = "via";
-    barra.style.height = `${(100 * total) / tope}%`;
-    via.append(barra);
-    nombre.textContent = n === 0 ? "hoy" : dia.toLocaleDateString("es-PE", { weekday: "short" }).slice(0, 3);
-    if (n === 0) nombre.className = "hoy";
-    li.append(num, via, nombre);
-    return li;
-  }));
-
-  let visibles = 0;
-  [...$("letras").children].forEach((b, j) => {
-    const letra = leccion.letras[j].letra, hecha = letra in avance.letras;
-    b.classList.toggle("lograda", hecha);
-    b.setAttribute("aria-label", `Letra ${letra}${hecha ? ", practicada" : ""}`);
-    b.hidden = (filtro === "faltan" && hecha) || (filtro === "hechas" && !hecha);
-    if (!b.hidden) visibles++;
-  });
-  $("sin-letras").hidden = visibles > 0;
-  $("sin-letras").textContent = filtro === "hechas" ? "Aún no hay letras practicadas. Enciende la cámara y haz la primera." : "Ya practicaste las 27 letras.";
-}
 
 // ---------- Lección ----------
 async function cargar() {
-  const r = await fetch("lecciones/peru.json?v=8");
-  if (!r.ok) throw new Error("No se pudo cargar la lección");
-  leccion = await r.json();
-  leccion.letras.forEach((l, i) => {
-    const b = document.createElement("button");
-    b.append(Object.assign(document.createElement("img"), { src: foto(l.letra), alt: "", width: 52, height: 52 }), l.letra);
-    b.addEventListener("click", () => {
-      elegir(i);
-      if (matchMedia("(max-width:900px)").matches) $("titulo-letra").scrollIntoView({ block: "start" });
-    });
-    $("letras").append(b);
-  });
+  leccion = await cargarLeccion();
+  $("letras").append(...leccion.letras.map((l, i) => {
+    const b = el("button", { type: "button" }, el("img", { src: foto(l.letra), alt: "", width: 52, height: 52 }), l.letra);
+    b.addEventListener("click", () => abrir(i));
+    return b;
+  }));
   pintarAvance();
-  elegir(0);
+  // Desde el abecedario o los juegos se llega con ?letra=B
+  const pedida = leccion.letras.findIndex((l) => l.letra === new URLSearchParams(location.search).get("letra"));
+  elegir(Math.max(0, pedida));
+}
+
+function abrir(i) {
+  elegir(i);
+  if (matchMedia("(max-width:900px)").matches) $("titulo-letra").scrollIntoView({ block: "start" });
 }
 
 function elegir(i) {
@@ -105,148 +36,75 @@ function elegir(i) {
   [...$("letras").children].forEach((b, j) => b.setAttribute("aria-pressed", j === i));
   $("titulo-letra").textContent = `Letra ${l.letra}`;
   $("descripcion").textContent = l.descripcion;
-  const img = Object.assign(document.createElement("img"), {
-    src: foto(l.letra),
-    alt: `Imagen de la letra ${l.letra}`,
-  });
-  $("dibujo").replaceChildren(img);
-  reiniciar();
+  $("dibujo").replaceChildren(el("img", { src: foto(l.letra), alt: `Imagen de la letra ${l.letra}` }));
+  revisor.fijar(l);
   aviso(camara.encendida ? "Muestra la mano a la cámara." : "Enciende la cámara para empezar.");
 }
 
-function reiniciar() {
-  desde = null;
-  aprobada = false;
-  recientes = [];
-  trazo = [];
-  progreso(0);
+// ---------- Avance ----------
+function pintarAvance() {
+  $("n-letras").textContent = Object.keys(avance.letras).length;
+  $("n-hoy").textContent = hechasHace(0);
+  // la racha sigue viva si hoy todavía no practicó, pero ayer sí
+  let i = hechasHace(0) ? 0 : 1, racha = 0;
+  while (hechasHace(i++)) racha++;
+  $("n-dias").textContent = racha;
+
+  const semana = [6, 5, 4, 3, 2, 1, 0].map((n) => ({ n, total: hechasHace(n), dia: fechaHace(n) }));
+  const tope = Math.max(1, ...semana.map((x) => x.total));
+  $("barras").replaceChildren(...semana.map(({ n, total, dia }) => {
+    const largo = dia.toLocaleDateString("es-PE", { weekday: "long", day: "numeric", month: "long" });
+    const barra = el("i");
+    barra.style.height = `${(100 * total) / tope}%`;
+    return el("li", { title: `${largo}: ${total}` },
+      el("b", { textContent: total || "" }),
+      el("span", { className: "via" }, barra),
+      el("span", { className: n ? "" : "hoy", textContent: n ? dia.toLocaleDateString("es-PE", { weekday: "short" }).slice(0, 3) : "hoy" }));
+  }));
+
+  $("repaso").replaceChildren(...repaso(leccion.letras.map((l) => l.letra)).map(({ letra, motivo }) => {
+    const b = el("button", { type: "button" }, el("img", { src: foto(letra), alt: "", width: 64, height: 64 }),
+      el("span", {}, el("b", { textContent: `Letra ${letra}` }), motivo));
+    b.addEventListener("click", () => {
+      elegir(leccion.letras.findIndex((l) => l.letra === letra));
+      $("titulo-letra").scrollIntoView({ block: "center" });
+    });
+    return el("li", {}, b);
+  }));
+  $("sin-repaso").hidden = $("repaso").children.length > 0;
+
+  let visibles = 0;
+  [...$("letras").children].forEach((b, j) => {
+    const { letra } = leccion.letras[j], hecha = letra in avance.letras;
+    b.classList.toggle("lograda", hecha);
+    b.setAttribute("aria-label", `Letra ${letra}${hecha ? ", practicada" : ""}`);
+    b.hidden = (filtro === "faltan" && hecha) || (filtro === "hechas" && !hecha);
+    if (!b.hidden) visibles++;
+  });
+  $("sin-letras").hidden = visibles > 0;
+  $("sin-letras").textContent = filtro === "hechas" ? "Aún no hay letras practicadas. Enciende la cámara y haz la primera." : "Ya practicaste las 27 letras.";
 }
 
-// ---------- Mensajes ----------
-function aviso(texto, clase = "") {
-  const c = $("consejo");
-  if (c.textContent !== texto) c.textContent = texto;
-  c.className = clase;
-}
-const progreso = (x) => ($("progreso").firstElementChild.style.transform = `scaleX(${x})`);
-
-// ---------- Cámara ----------
-const camara = new Camara({
-  video,
-  lienzo: $("lienzo"),
-  alCuadro: procesar,
-  alVelocidad: (n) => ($("velocidad").textContent = n ? `${n} imágenes por segundo` : ""),
-  alApagar: apagado,
+// ---------- Cámara y revisión ----------
+const revisor = new Revisor({
+  aviso, progreso,
+  alAprobar: (l) => { anotarBien(l.letra); pintarAvance(); },
+  alAtascar: (l, texto) => { anotarFallo(l.letra, texto); pintarAvance(); },
 });
-
-async function encender() {
-  $("encender").disabled = true;
-  try {
-    await camara.encender({ frontal: true, alEstado: aviso });
-    $("inicio").hidden = true;
-    $("apagar").hidden = false;
-    reiniciar();
-    aviso("Muestra la mano a la cámara.");
-  } catch (e) {
-    console.error(e);
-    aviso(e.mensaje, "corregir");
-  } finally {
-    $("encender").disabled = false;
-  }
-}
-
-function apagado() {
-  if (captura) terminarCaptura("Se apagó la cámara. No se guardó el ejemplo.");
-  $("inicio").hidden = false;
-  $("apagar").hidden = true;
-  reiniciar();
-  aviso("Cámara apagada.");
-}
-
-// ---------- Revisión ----------
-function procesar(r, ahora) {
-  const puntos = r.worldLandmarks[0];
-  const resultado = puntos ? verificar(leccion.letras[actual], puntos) : null;
-  const letra = leccion.letras[actual];
-  if (captura) {
+const camara = montarCamara({
+  alCuadro(r, ahora) {
+    if (!captura) return camara.pintar(r.landmarks[0], revisor.ver(r, ahora));
     camara.pintar(r.landmarks[0]);
-    return registrar(puntos, r.landmarks[0], resultado, ahora);
-  }
-  // El pulgar tapado no se ve bien: en esas letras no se aprueba ni se corrige.
-  if (resultado && letra.pulgar_oculto) {
-    resultado.errores = resultado.errores.filter((e) => e.dedo !== "pulgar");
-    resultado.correcta = resultado.errores.length === 0;
-  }
-  camara.pintar(r.landmarks[0], resultado?.errores[0]?.dedo);
-
-  if (!resultado) {
-    reiniciarSiNoAprobo();
-    if (!aprobada) aviso("No veo tu mano. Acércala y busca buena luz.");
-    return;
-  }
-  if (aprobada) return;
-  if (letra.movimiento) return conMovimiento(letra, resultado, r.landmarks[0], ahora);
-  if (resultado.correcta) {
-    desde ??= ahora;
-    recientes = [];
-    progreso(Math.min(1, (ahora - desde) / MANTENER_MS));
-    if (ahora - desde >= MANTENER_MS) {
-      aprobada = true;
-      anotar(letra.letra);
-      if (letra.pulgar_oculto) aviso("Los dedos parecen bien. No puedo ver el pulgar: compáralo con la foto.");
-      else aviso(`¡Bien! Cumple lo que reviso de la ${letra.letra}.`, "bien");
-    } else aviso("Así. Mantén la posición…", "bien");
-    return;
-  }
-  desde = null;
-  progreso(0);
-  recientes = recientes.filter((x) => ahora - x.t < VENTANA_MS * 1.5).concat({ t: ahora, texto: resultado.errores[0].texto });
-  if (ahora - recientes[0].t < VENTANA_MS) return;
-  const masRepetido = moda(recientes.map((x) => x.texto));
-  if (masRepetido.veces >= recientes.length / 2) aviso(masRepetido.valor, "corregir");
-}
-
-// Letras con movimiento: se aprueban cuando, en la última ventana, la forma fue
-// correcta en buena parte de los cuadros y la mano recorrió lo suficiente.
-function conMovimiento(letra, resultado, imagen, ahora) {
-  trazo = trazo.filter((c) => ahora - c.t < MOVIMIENTO.ventanaMs).concat({ t: ahora, imagen, ok: resultado.correcta });
-  const bien = trazo.filter((c) => c.ok);
-  const forma = bien.length / trazo.length;
-  const largo = recorrido(bien, letra.movimiento.punto);
-  const lleno = ahora - trazo[0].t > MOVIMIENTO.ventanaMs * 0.6;
-  progreso(forma >= MOVIMIENTO.formaMin ? Math.min(1, largo / letra.movimiento.minimo) : 0);
-  if (lleno && forma >= MOVIMIENTO.formaMin && largo >= letra.movimiento.minimo) {
-    aprobada = true;
-    progreso(1);
-    anotar(letra.letra);
-    if (letra.pulgar_oculto) aviso("La forma y el movimiento parecen bien. No puedo ver el pulgar: compáralo con la foto.");
-    else aviso(`¡Bien! Cumple lo que reviso de la ${letra.letra}.`, "bien");
-    return;
-  }
-  if (resultado.correcta) {
-    recientes = [];
-    return aviso(`Bien la forma. ${letra.movimiento.texto}`, "bien");
-  }
-  recientes = recientes.filter((x) => ahora - x.t < VENTANA_MS * 1.5).concat({ t: ahora, texto: resultado.errores[0].texto });
-  if (ahora - recientes[0].t < VENTANA_MS) return;
-  const masRepetido = moda(recientes.map((x) => x.texto));
-  if (masRepetido.veces >= recientes.length / 2) aviso(masRepetido.valor, "corregir");
-}
-
-function reiniciarSiNoAprobo() {
-  if (aprobada) return;
-  desde = null;
-  recientes = [];
-  trazo = [];
-  progreso(0);
-}
-
-function moda(lista) {
-  const n = new Map();
-  for (const x of lista) n.set(x, (n.get(x) ?? 0) + 1);
-  const [valor, veces] = [...n].sort((a, b) => b[1] - a[1])[0];
-  return { valor, veces };
-}
+    const puntos = r.worldLandmarks[0];
+    registrar(puntos, r.landmarks[0], puntos ? verificar(leccion.letras[actual], puntos) : null, ahora);
+  },
+  alEncender: () => revisor.fijar(leccion.letras[actual]),
+  alApagar() {
+    if (captura) terminarCaptura("Se apagó la cámara. No se guardó el ejemplo.");
+    revisor.fijar(leccion.letras[actual]);
+    aviso("Cámara apagada.");
+  },
+});
 
 // ---------- Ejemplos para medir ----------
 const CUENTA_MS = 3000, CAPTURA_MS = 1000;
@@ -259,7 +117,7 @@ function grabar() {
   if (!camara.encendida) return estado("Enciende la cámara primero.");
   captura = { codigo, letra: leccion.letras[actual].letra, intento: $("intento").value, inicio: performance.now(), cuadros: [], vistos: 0 };
   $("grabar").disabled = true;
-  reiniciar();
+  progreso(0);
 }
 
 function registrar(puntos, imagen, resultado, ahora) {
@@ -290,6 +148,7 @@ function terminarCaptura(mensaje) {
   captura = null;
   $("grabar").disabled = false;
   contar(mensaje);
+  revisor.fijar(leccion.letras[actual]);
   aviso("Muestra la mano a la cámara.");
 }
 
@@ -307,8 +166,6 @@ async function descargar() {
 }
 
 // ---------- Eventos ----------
-$("encender").addEventListener("click", encender);
-$("apagar").addEventListener("click", () => camara.apagar());
 $("siguiente").addEventListener("click", () => elegir((actual + 1) % leccion.letras.length));
 $("zurda").addEventListener("change", (e) => $("dibujo").classList.toggle("zurda", e.target.checked));
 $("filtros").addEventListener("click", (e) => {
@@ -320,9 +177,11 @@ $("filtros").addEventListener("click", (e) => {
 });
 $("borrar-avance").addEventListener("click", () => {
   if (!confirm("¿Borrar tu avance de este navegador? No se puede deshacer.")) return;
-  avance = { dias: {}, letras: {} };
-  guardarAvance();
+  borrarAvance();
+  pintarAvance();
 });
+// Herramienta interna para medir con personas: solo aparece al abrir la página con ?medir
+$("pruebas").hidden = !new URLSearchParams(location.search).has("medir");
 $("grabar").addEventListener("click", grabar);
 $("descargar").addEventListener("click", descargar);
 $("borrar").addEventListener("click", () => { ejemplos.pop(); descargado = ejemplos.length === 0; contar(); });

@@ -1,4 +1,4 @@
-.contenido{display:grid;gap:16px;min-width:0}
+.contenido{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
 .tarjeta,.superior{background:var(--tarjeta);border-radius:14px;padding:20px}
 .superior{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:14px 20px}
 h1{font-size:1.3rem;font-weight:600;line-height:1.25}
@@ -46,16 +46,16 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 .tablero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:stretch}
 .modelo{grid-column:2;grid-row:1;display:flex;flex-direction:column}
 .practica{grid-column:1;grid-row:1}
-.abecedario{grid-column:1;grid-row:2}
-.semana{grid-column:2;grid-row:2;display:flex;flex-direction:column}
+.abecedario{grid-column:1;grid-row:3}
+.semana{grid-column:2;grid-row:3;display:flex;flex-direction:column}
 .modelo h2{font-size:1.6rem;font-weight:600}
 #dibujo{margin:10px 0 12px;border-bottom:1px solid var(--linea)}
 #dibujo img{display:block;width:100%;height:240px;object-fit:contain}
 #dibujo.zurda img{transform:scaleX(-1)}
 #descripcion{flex:1;color:var(--suave)}
 .modelo .opcion{margin:8px 0}
-.modelo #siguiente{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 22px}
-#siguiente svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ancho,.modelo #siguiente{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 22px}
+.ancho svg,#siguiente svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* Cámara */
 #escena{position:relative;aspect-ratio:4/3;max-height:52vh;width:100%;background:var(--tinta);border-radius:12px;overflow:hidden}
@@ -107,6 +107,72 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 .letra-grande{display:flex;gap:16px;align-items:center;margin-bottom:14px}
 .letra-grande #letra{font-size:3rem;font-weight:700;line-height:1;min-width:1.4em;text-align:center}
 
+/* Repaso */
+.fila-entera{grid-column:1/-1;grid-row:2}
+.repaso{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none;margin:12px 0 0;padding:0}
+.repaso button{display:flex;align-items:center;gap:12px;width:100%;height:100%;text-align:left;border:1px solid var(--linea);border-radius:12px;background:#fff;padding:8px 14px 8px 8px;font-weight:400}
+.repaso button:hover{border-color:#858d9c}
+.repaso img{flex:none;width:64px;height:64px;object-fit:contain;background:var(--panel);border-radius:8px}
+.repaso span{color:var(--suave);font-size:.84rem;line-height:1.35}
+.repaso b{display:block;color:var(--tinta);font-size:.95rem;font-weight:600}
+
+/* Abecedario */
+.fotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.fotos a{position:relative;display:block;height:100%;background:#fff;border:1px solid transparent;border-radius:14px;padding:18px;color:inherit;text-decoration:none}
+.fotos a:hover{border-color:var(--tinta)}
+.fotos img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.fotos h2{font-size:1.7rem;margin-top:8px}
+.fotos p{color:var(--suave);font-size:.9rem}
+.fotos .lograda::after{content:"✓ Practicada";position:absolute;top:14px;right:14px;background:var(--verde-claro);color:#064c2e;border-radius:99px;padding:3px 10px;font-size:.76rem}
+
+/* Deletrear */
+.escribir{align-items:end;margin:0 0 8px}
+.escribir input{font-size:1.15rem}
+.escribir button{min-height:48px;min-width:150px}
+.tira{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 0;padding:0}
+.tira:empty{display:none}
+.tira .espacio{width:18px}
+.tira button{position:relative;display:grid;justify-items:center;width:92px;border:1px solid var(--linea);border-radius:12px;background:#fff;padding:6px;font-weight:600;font-size:1.05rem}
+.tira img{width:78px;height:78px;object-fit:contain}
+.tira button[aria-current]{border-color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
+.tira .lograda{background:var(--verde-claro)}
+.tira .lograda img{background:#fff;border-radius:8px}
+.cuenta{margin:12px 0;font-weight:600}
+#dobles,#vacio{margin-top:12px}
+
+/* Juegos */
+.marcador{display:flex;justify-content:space-between;gap:12px}
+.marcador b{font-weight:600}
+.marcador span{color:var(--suave);font-variant-numeric:tabular-nums}
+.barra{height:6px;background:var(--campo);border-radius:3px;margin:10px 0 14px;overflow:hidden}
+.barra span{display:block;height:100%;background:var(--tinta);transform-origin:left}
+#avance-juego span{transform:scaleX(0)}
+.juego,.final{width:100%;max-width:640px;margin:0 auto}
+.grande{display:block;width:100%;height:min(44vh,360px);object-fit:contain}
+#respuesta{min-height:3.4em;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;padding:8px 16px;margin:12px 0;background:var(--panel);font-weight:500}
+#respuesta.bien{background:var(--verde-claro);color:#064c2e}
+#respuesta.corregir{background:var(--ambar-claro);color:var(--ambar)}
+.opciones-juego{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.opciones-juego button{border-radius:12px;min-height:64px;font-size:1.5rem;font-weight:600;border:2px solid transparent}
+.opciones-juego button:disabled{opacity:.5}
+.opciones-juego .correcta:disabled{opacity:1;background:var(--verde-claro);border-color:var(--verde)}
+.opciones-juego .errada:disabled{opacity:1;background:var(--rosa-claro);border-color:var(--rosa);text-decoration:line-through}
+.final{text-align:center}
+.puntaje{font-size:2.6rem;font-weight:600;line-height:1.2;margin:4px 0 8px}
+.fallidas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;margin:16px 0;padding:0}
+.fallidas a{display:grid;justify-items:center;width:112px;border:1px solid var(--linea);border-radius:12px;padding:10px 6px;color:inherit;text-decoration:none}
+.fallidas a:hover{border-color:var(--tinta)}
+.fallidas img{width:84px;height:84px;object-fit:contain}
+.fallidas span{color:var(--suave);font-size:.8rem}
+.enorme{font-size:8.5rem;font-weight:600;line-height:1;text-align:center;margin:26px 0}
+.solucion{display:block;width:100%;height:188px;object-fit:contain}
+.pedida #pista{flex:1;color:var(--suave);text-align:center}
+.pedida .ancho{justify-content:center;margin:12px 0}
+.puntos{display:flex;justify-content:center;gap:6px;list-style:none;margin:14px 0 0;padding:0;min-height:12px}
+.puntos li{width:12px;height:12px;border-radius:50%;background:#c9d0da}
+.puntos .bien{background:var(--verde)}
+.puntos .mal{background:#fff;border:3px solid var(--rosa)}
+
 @media(max-width:1180px){.tablero{grid-template-columns:minmax(0,1fr) 260px}}
 @media(max-width:900px){
 .contenido{gap:12px}
@@ -117,7 +183,7 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 #dibujo{border:0;margin:4px 0}
 #dibujo img{height:140px}
 .modelo .opcion{margin:0}
-.modelo #siguiente{width:auto;gap:12px;justify-content:center;padding:10px 14px}
+.modelo .ancho,.modelo #siguiente{width:auto;gap:12px;justify-content:center;padding:10px 14px}
 .tarjeta{padding:16px}
 .cifras{padding:12px 0}
 .cifra{padding:0 8px;gap:0;justify-content:center;text-align:center}
@@ -129,3 +195,27 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(min-width:901px){.practica{display:flex;flex-direction:column}.practica #escena{flex:1;aspect-ratio:auto;max-height:none;min-height:340px}.practica .pie:has(#apagar[hidden]){display:none}}
+@media(max-width:900px){
+.repaso{grid-template-columns:1fr;gap:8px}
+.fotos{gap:8px}
+.fotos a{padding:8px;text-align:center}
+.fotos h2{font-size:1.2rem;margin:2px 0 0}
+.fotos p{display:none}
+.fotos .lograda::after{content:"✓";top:6px;right:6px;padding:0 7px}
+.escribir button{width:100%}
+.tira{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+.tira li{flex:none}
+.tira button{width:76px}.tira img{width:62px;height:62px}
+.modelo.pedida{display:grid;grid-template-columns:110px 1fr;gap:0 14px;align-items:center}
+.pedida .marcador,.pedida .barra,.pedida .puntos{grid-column:1/-1}
+.pedida #pista{text-align:left;font-size:.88rem;grid-row:3;grid-column:2;margin:0}
+.pedida .enorme,.pedida .solucion{grid-row:3/span 2;grid-column:1}
+.pedida .ancho{grid-column:2;grid-row:4;margin:8px 0 0}
+.pedida .barra{margin:6px 0 8px}
+.enorme{font-size:4.6rem;margin:4px 0}
+.solucion{height:110px}
+.pedida .ancho{width:100%}
+.opciones-juego{grid-template-columns:1fr 1fr}
+.grande{height:34vh}
+}
+@media(min-width:901px) and (max-width:1180px){.repaso{grid-template-columns:1fr}}

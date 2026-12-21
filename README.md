@@ -30,10 +30,22 @@ Abre en el celular la dirección https que aparece. Desde el celular, «Enviar a
 
 La página bloquea toda conexión externa. El video no se guarda ni se envía.
 
-## Otras páginas y programas
+## Secciones
+
+- **Practicar**: la cámara revisa una letra y sugiere cuáles repasar según tus errores.
+- **Abecedario**: las 27 letras en grande.
+- **Deletrear**: escribe un nombre y hazlo letra por letra. El nombre no se guarda.
+- **Adivinar**: mira una seña y elige la letra. No usa la cámara.
+- **Reto**: 10 letras de memoria, con 20 segundos para cada una.
+
+## Herramientas internas
+
+No están en el menú; se abren con su dirección.
+
+- http://localhost:8124/?medir: muestra en Practicar el panel para guardar ejemplos de la prueba con personas (Fase 1).
 
 - [ejemplos.html](web/ejemplos.html): guarda ejemplos de referencia de las 27 letras, sin calificarlos. Solo puntos de la mano, nunca video.
-- [revision.html](web/revision.html): hoja para que una persona sorda o docente revise las 27 letras, los dibujos y los textos.
+- [revision.html](web/revision.html): hoja para que una persona sorda o docente revise las 27 letras, las fotos y los textos.
 - [evaluar.py](analisis/evaluar.py): calcula si la prueba con personas cumple las metas.
 
 ## Pruebas

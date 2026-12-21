@@ -24,7 +24,8 @@ En estos dibujos, el detector ubicó mal el pulgar tapado: varias M habrían pas
 **Guardar un ejemplo no es grabar video.** La página toma durante 1 segundo los 21 puntos de la mano que calcula MediaPipe: unas 20 listas de números. La imagen de la cámara nunca se guarda.
 
 1. ~~Probarlo con tu propia mano.~~ Hecho el 2026-12-20: detectó la mano en las 5 letras y rechazó los errores a propósito.
-2. Revisión de unos 30 minutos con una persona sorda o docente, con la [hoja de revisión](http://localhost:8124/revision.html) ([código](../web/revision.html)).
+2. Para guardar ejemplos, abre la práctica con http://localhost:8124/?medir. Sin eso, el panel no aparece.
+3. Revisión de unos 30 minutos con una persona sorda o docente, con la [hoja de revisión](http://localhost:8124/revision.html) ([código](../web/revision.html)).
 
 ### La hoja de revisión
 

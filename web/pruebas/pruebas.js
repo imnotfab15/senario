@@ -1,5 +1,7 @@
 // Pruebas con manos simuladas. Comprueban la lógica, no la precisión con personas.
 import { verificar, recorrido, mensajesPosibles, NOMBRES_MEDIDAS } from "../js/verificar.js?v=3";
+import { deletrear, mezclar, opciones, repaso } from "../js/comun.js?v=1";
+import { Revisor } from "../js/revisor.js?v=1";
 const { letras } = await (await fetch("../lecciones/peru.json")).json();
 const L = Object.fromEntries(letras.map((l) => [l.letra, l]));
 
@@ -90,6 +92,28 @@ for (const l of letras) {
 const cuadro = (dx) => ({ imagen: Array.from({ length: 21 }, (_, i) => ({ x: (i === 8 ? dx : 0) + (i === 9 ? 0 : 0), y: i === 9 ? -0.1 : 0 })) });
 probar("recorrido de una mano quieta", recorrido([cuadro(0), cuadro(0), cuadro(0)], 8) === 0);
 probar("recorrido de dos tamaños de mano", Math.abs(recorrido([cuadro(0), cuadro(0.1), cuadro(0.2)], 8) - 2) < 1e-9);
+// Deletrear, juegos y repaso
+probar("deletrear quita tildes y conserva la Ñ", deletrear("  José  Ñúñez-3 ").join("") === "JOSE ÑUÑEZ");
+probar("deletrear acepta la Ñ escrita en dos partes", deletrear("n\u0303a").join("") === "ÑA");
+probar("deletrear sin letras", deletrear(" 12 !").length === 0);
+const TODAS = letras.map((l) => l.letra);
+probar("mezclar no pierde letras", new Set(mezclar(TODAS)).size === 27);
+probar("4 opciones distintas con la correcta", TODAS.every((l) => { const o = opciones(l, TODAS); return new Set(o).size === 4 && o.includes(l) && o.every((x) => TODAS.includes(x)); }));
+const av = { letras: { A: 1 }, fallos: { B: { "Estira el índice.": 3, x: 1 } }, lectura: { N: { M: 5 } } };
+probar("repaso ordena por dificultad y completa con nuevas", repaso(TODAS, av).map((x) => x.letra).join("") === "NBC");
+probar("repaso explica el motivo", repaso(TODAS, av)[1].motivo === "Estira el índice." && repaso(TODAS, av)[0].motivo.includes("con la M"));
+// Revisor: aprueba una vez al sostener la letra y anota una corrección que dura.
+const ver = (letra, pose, ms) => {
+  const hechos = { aprobadas: 0, atascos: [] };
+  const r = new Revisor({ aviso() {}, progreso() {}, alAprobar: () => hechos.aprobadas++, alAtascar: (l, t) => hechos.atascos.push(t) });
+  r.fijar(L[letra]);
+  for (let t = 0; t <= ms; t += 33) r.ver({ worldLandmarks: [pose], landmarks: [pose] }, t);
+  return hechos;
+};
+probar("el revisor aprueba una sola vez", ver("U", camara(CASOS.U), 3000).aprobadas === 1);
+probar("el revisor no aprueba antes de tiempo", ver("U", camara(CASOS.U), 600).aprobadas === 0);
+const atasco = ver("U", camara(CASOS.L), 6000);
+probar("el revisor anota una vez la corrección que dura", atasco.aprobadas === 0 && atasco.atascos.length === 1);
 const mal = filas.filter((f) => !f.ok);
 window.resultado = { total: filas.length, fallan: mal };
 document.getElementById("salida").textContent = `${filas.length - mal.length} de ${filas.length} pasan\n` + mal.map((f) => `FALLA ${f.nombre}: ${f.nota}`).join("\n");
