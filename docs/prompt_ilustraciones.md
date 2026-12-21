@@ -249,6 +249,90 @@ Adjunta `data/dibujos/Z.png` y escribe:
 - **Comprueba:** Índice estirado; los otros 3 cerrados; flecha que dibuja una Z.
 - **Movimiento:** dibuja una flecha morada (#6c4fd8) que muestre el recorrido, igual que en la referencia.
 
+## Opción: 10 manos en una sola imagen
+
+Más rápido, pero con más riesgo de dedos equivocados. Si sale mal, usa una letra por imagen (arriba) o prueba otra IA. Las hojas de referencia están en `data/dibujos/hojas/`.
+
+Después de cada hoja, revisa mano por mano con su lista. Si solo fallan algunas, pide: «Mantén todo igual y corrige solo la letra X: el [dedo] debe estar [estirado/doblado], como en la referencia». Si fallan muchas, no insistas: cambia a una letra por imagen.
+
+### Hoja 1: A a J
+
+Adjunta `data/dibujos/hojas/hoja1_A-J.png` y escribe:
+
+> Te adjunto una hoja de referencia con 10 letras del abecedario de la Lengua de Señas Peruana. Cada mano se dibujó con los puntos reales de la mano de una persona sorda. Necesito la misma hoja convertida en ilustraciones para una página educativa gratuita.
+>
+> **Reglas que no puedes romper:**
+> 1. Las 10 manos en el mismo orden y en la misma cuadrícula: 2 filas de 5, una mano por casilla, con la letra en mayúscula encima de cada casilla, igual que en la referencia.
+> 2. Copia **exactamente** la posición de cada dedo de cada mano: qué dedos están estirados, cuáles doblados y dónde está el pulgar. No inventes la seña: sigue la referencia aunque te parezca rara.
+> 3. Cada mano es una mano derecha con **exactamente 5 dedos**, vista desde el mismo ángulo que en la referencia, con un trozo de muñeca y el puño de una manga.
+> 4. Las flechas moradas indican movimiento: mantenlas con la misma forma.
+> 5. Sin otro texto, sin marcas de agua y sin fondo decorado.
+>
+> **Estilo:** ilustración vectorial de calidad editorial, no íconos ni dibujos simples. Volumen suave, uñas visibles, pliegues ligeros en los nudillos y sombras suaves que dejen claro qué dedo está delante. Contornos limpios color #1f1a33, piel en un tono cálido medio, manga morada #6c4fd8, flechas #6c4fd8, fondo blanco. Todas las manos del mismo tamaño y con el mismo estilo.
+>
+> **Así debe quedar cada mano:**
+> - **A:** 4 dedos cerrados en puño; pulgar estirado hacia arriba, pegado al costado del índice (no delante).
+> - **B:** 4 dedos estirados y juntos hacia arriba; pulgar doblado sobre la palma.
+> - **C:** 4 dedos curvos y juntos; pulgar curvo enfrente, separado: forman una C abierta, de costado.
+> - **D:** Índice estirado hacia arriba; medio, anular y meñique doblados con sus puntas tocando la punta del pulgar.
+> - **E:** 4 dedos doblados con las puntas hacia abajo; pulgar doblado debajo de las puntas.
+> - **F:** Medio, anular y meñique estirados hacia arriba; índice doblado tocando la punta del pulgar (círculo).
+> - **G:** Índice estirado en horizontal, hacia el costado; pulgar estirado paralelo, separado; los otros 3 cerrados.
+> - **H:** Índice y medio estirados, juntos y en horizontal; anular y meñique cerrados; pulgar debajo.
+> - **I:** Meñique estirado hacia arriba; los otros 3 cerrados; pulgar cruzado por encima de ellos.
+> - **J:** Meñique estirado; los otros 3 cerrados; flecha que baja y se curva hacia un lado (la J).
+
+### Hoja 2: K a S
+
+Adjunta `data/dibujos/hojas/hoja2_K-S.png` y escribe:
+
+> Te adjunto una hoja de referencia con 10 letras del abecedario de la Lengua de Señas Peruana. Cada mano se dibujó con los puntos reales de la mano de una persona sorda. Necesito la misma hoja convertida en ilustraciones para una página educativa gratuita.
+>
+> **Reglas que no puedes romper:**
+> 1. Las 10 manos en el mismo orden y en la misma cuadrícula: 2 filas de 5, una mano por casilla, con la letra en mayúscula encima de cada casilla, igual que en la referencia.
+> 2. Copia **exactamente** la posición de cada dedo de cada mano: qué dedos están estirados, cuáles doblados y dónde está el pulgar. No inventes la seña: sigue la referencia aunque te parezca rara.
+> 3. Cada mano es una mano derecha con **exactamente 5 dedos**, vista desde el mismo ángulo que en la referencia, con un trozo de muñeca y el puño de una manga.
+> 4. Las flechas moradas indican movimiento: mantenlas con la misma forma.
+> 5. Sin otro texto, sin marcas de agua y sin fondo decorado.
+>
+> **Estilo:** ilustración vectorial de calidad editorial, no íconos ni dibujos simples. Volumen suave, uñas visibles, pliegues ligeros en los nudillos y sombras suaves que dejen claro qué dedo está delante. Contornos limpios color #1f1a33, piel en un tono cálido medio, manga morada #6c4fd8, flechas #6c4fd8, fondo blanco. Todas las manos del mismo tamaño y con el mismo estilo.
+>
+> **Así debe quedar cada mano:**
+> - **K:** Índice estirado hacia arriba; medio estirado hacia adelante; pulgar entre los dos; anular y meñique cerrados.
+> - **L:** Índice estirado hacia arriba; pulgar estirado hacia el costado; los otros 3 cerrados.
+> - **M:** Mano hacia abajo; índice, medio y anular doblados sobre el pulgar (que no se ve); meñique cerrado.
+> - **N:** Mano hacia abajo; índice y medio doblados sobre el pulgar; anular y meñique cerrados.
+> - **Ñ:** Igual que la N, mano hacia abajo; flecha doble de lado a lado.
+> - **O:** Los 4 dedos curvos y el pulgar se juntan por las puntas: forman un círculo.
+> - **P:** Medio estirado hacia abajo (el palo de la P); índice doblado y pulgar juntos forman la curva; anular y meñique cerrados.
+> - **Q:** Mano hacia abajo; índice curvo y pulgar separados, como una pinza abierta; los otros 3 cerrados.
+> - **R:** Índice y medio estirados hacia arriba y cruzados (el medio por encima); anular y meñique cerrados.
+> - **S:** Puño cerrado con el pulgar cruzado por delante de los dedos; flecha en forma de S.
+
+### Hoja 3: T a Z
+
+Adjunta `data/dibujos/hojas/hoja3_T-Z.png` y escribe:
+
+> Te adjunto una hoja de referencia con 7 letras del abecedario de la Lengua de Señas Peruana. Cada mano se dibujó con los puntos reales de la mano de una persona sorda. Necesito la misma hoja convertida en ilustraciones para una página educativa gratuita.
+>
+> **Reglas que no puedes romper:**
+> 1. Las 7 manos en el mismo orden y en la misma cuadrícula: 2 filas (5 arriba y 2 abajo), una mano por casilla, con la letra en mayúscula encima de cada casilla, igual que en la referencia.
+> 2. Copia **exactamente** la posición de cada dedo de cada mano: qué dedos están estirados, cuáles doblados y dónde está el pulgar. No inventes la seña: sigue la referencia aunque te parezca rara.
+> 3. Cada mano es una mano derecha con **exactamente 5 dedos**, vista desde el mismo ángulo que en la referencia, con un trozo de muñeca y el puño de una manga.
+> 4. Las flechas moradas indican movimiento: mantenlas con la misma forma.
+> 5. Sin otro texto, sin marcas de agua y sin fondo decorado.
+>
+> **Estilo:** ilustración vectorial de calidad editorial, no íconos ni dibujos simples. Volumen suave, uñas visibles, pliegues ligeros en los nudillos y sombras suaves que dejen claro qué dedo está delante. Contornos limpios color #1f1a33, piel en un tono cálido medio, manga morada #6c4fd8, flechas #6c4fd8, fondo blanco. Todas las manos del mismo tamaño y con el mismo estilo.
+>
+> **Así debe quedar cada mano:**
+> - **T:** Índice doblado en gancho, apoyado en la punta del pulgar; los otros 3 cerrados.
+> - **U:** Índice y meñique estirados hacia arriba; medio y anular cerrados, sujetos por el pulgar.
+> - **V:** Índice y medio estirados hacia arriba y separados en V; anular y meñique cerrados bajo el pulgar.
+> - **W:** Índice, medio y anular estirados y separados; meñique cerrado, sujeto por el pulgar.
+> - **X:** Índice hacia arriba con la punta doblada en gancho; los otros 3 cerrados; pulgar encima de ellos.
+> - **Y:** Meñique y pulgar estirados hacia los lados; los otros 3 cerrados.
+> - **Z:** Índice estirado; los otros 3 cerrados; flecha que dibuja una Z.
+
 ## Cómo revisar cada imagen
 
 1. Cuenta los dedos: deben ser 5.
