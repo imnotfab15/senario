@@ -28,9 +28,9 @@ Las 27 descripciones coinciden con los dibujos de la guía. Al medir los ejemplo
 | Letra | Dibujo y descripción | Cómo la hizo R01 | Estado |
 |---|---|---|---|
 | M, N, Ñ | Mano hacia arriba | **Mano hacia abajo** (dedos a unos −90°) | **Confirmado:** es lo habitual. Descripciones y reglas cambiadas |
-| P | Mano hacia abajo, un dedo estirado | Mano de costado; índice hacia abajo, tocando el pulgar | Ya estaba marcada como dudosa |
+| P | Mano hacia abajo, un dedo estirado | Vista de costado y de frente | **Confirmada:** la mano forma una P (medio = palo; índice y pulgar = curva) |
 | Q | Índice y pulgar estirados | Índice curvo, como pinza abierta hacia abajo | **Corregida:** índice curvo |
-| X | Índice en gancho | Índice casi recto, inclinado; solo la punta algo doblada | Preguntar |
+| X | Índice en gancho | De costado (primeras) y de frente (nueva) | **Confirmada:** es la misma seña vista desde dos ángulos |
 
 Las demás letras coinciden con la descripción: dedos estirados o cerrados donde corresponde, R cruzados, G y H con el índice horizontal, T con el índice sobre la punta del pulgar.
 
@@ -86,3 +86,14 @@ Archivo `data/referencias/referencia_2026-12-20_185814_411500.json` (SHA-256 `d6
 En los ejemplos nuevos de M y N los dedos van menos doblados (59–81°). El límite inferior es 55°: hay poco margen. Se revisará con más personas.
 
 **Las S siguen siendo las 3 antiguas, de 1 segundo**, sin el movimiento. Falta repetirlas.
+
+## Respuestas de R01 y tercer envío (2026-12-20, 19:02)
+
+- **P:** la mano forma la letra P. Dibujando los puntos se ve igual en las dos versiones: el medio apunta abajo (el palo) y el índice con el pulgar hacen la curva. La primera se vio de costado, la nueva de frente. Descripción corregida y quitada la marca de dudosa.
+- **X:** las dos son correctas: unas de costado y otra de frente.
+- **N:** la primera N del segundo envío fue un error. Queda excluida.
+- **S:** archivo `data/referencias/referencia_2026-12-20_190236_417000.json` (SHA-256 `a65c1de63dcf`), con 3 S nuevas de 2,5 segundos. La muñeca recorre una S clara en el aire (unos 0,25 del ancho de la imagen). Las 3 S antiguas quedan excluidas.
+
+Los excluidos están en `analisis/excluidos.json`.
+
+**Lo que esto enseña para las reglas:** la misma letra cambia mucho según desde dónde la vea la cámara (P y X). Las reglas deben usar medidas que no dependan del ángulo, o pedir a la persona que se ponga de frente.

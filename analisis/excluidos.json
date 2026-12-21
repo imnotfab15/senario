@@ -1,0 +1,9 @@
+{
+ "nota": "Ejemplos de referencia que no se usan. Clave: primeros 16 caracteres del SHA-1 de json.dumps(cuadros).",
+ "excluidos": {
+  "e3a122914e7363b2": "N guardada por error (R01 lo confirmó); tiene forma de M",
+  "c4786fdeec732799": "S antigua de 1 segundo, sin el movimiento",
+  "f6ded92c50577352": "S antigua de 1 segundo, sin el movimiento",
+  "a85725f1c0ebb118": "S antigua de 1 segundo, sin el movimiento"
+ }
+}

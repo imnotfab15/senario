@@ -106,9 +106,10 @@
   },
   {
    "letra": "P",
-   "descripcion": "Mano hacia abajo, con un dedo estirado hacia abajo y el pulgar separado.",
+   "descripcion": "La mano forma una P hacia abajo: el medio estirado hacia abajo es el palo, y el índice doblado con el pulgar forma la curva.",
    "movimiento": false,
-   "lectura_dudosa": true
+   "lectura_dudosa": false,
+   "correccion": "Confirmada por R01 (2026-12-20). Se puede ver de costado o de frente; es la misma seña."
   },
   {
    "letra": "Q",
@@ -156,9 +157,10 @@
   },
   {
    "letra": "X",
-   "descripcion": "Índice doblado en gancho. Los otros dedos, cerrados.",
+   "descripcion": "Índice doblado en gancho. Los otros dedos, cerrados. Se puede ver de frente o de costado.",
    "movimiento": false,
-   "lectura_dudosa": false
+   "lectura_dudosa": false,
+   "correccion": "Confirmada por R01 (2026-12-20): sus X de costado y de frente son la misma seña."
   },
   {
    "letra": "Y",
