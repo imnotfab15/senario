@@ -6,22 +6,28 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Guardar ejemplos · 27 letras de la LSP</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="estilos.css?v=3">
+<link rel="stylesheet" href="marco.css?v=1">
+<link rel="stylesheet" href="estilos.css?v=4">
 </head>
 <body>
-<header>
-  <div>
-    <h1>Guardar ejemplos de las 27 letras</h1>
-    <p>Lengua de Señas Peruana</p>
-  </div>
-  <nav class="paginas" aria-label="Páginas">
-    <a href="./">Practicar</a>
-    <a href="ejemplos.html" aria-current="page">Guardar ejemplos</a>
-    <a href="revision.html">Hoja de revisión</a>
-  </nav>
-</header>
+<div class="marco">
+  <aside class="lateral">
+    <a class="logo" href="./"><span aria-hidden="true">Ñ</span><span><b>Abecedario</b> LSP</span></a>
+    <nav class="menu" aria-label="Páginas">
+      <a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10m0-5.5v-1a1.5 1.5 0 0 1 3 0V10m0-5a1.5 1.5 0 0 1 3 0v6m0-3a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7c-3 0-4.500-1.500-6-4l-2.500-4a1.500 1.500 0 0 1 2.500-1.500L7 13"/></svg>Practicar</a>
+      <a href="ejemplos.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg>Guardar ejemplos</a>
+      <a href="revision.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17H6zM9 2.500h6V6H9zM9 11h6M9 15h4"/></svg>Hoja de revisión</a>
+    </nav>
+    <div class="aparte"><strong>No es toda la lengua</strong>El abecedario sirve para nombres y palabras sin seña. La lengua de señas también usa el rostro y el cuerpo.</div>
+  </aside>
+<main class="contenido una-columna">
+  <header class="superior">
+    <div>
+      <h1>Guardar ejemplos de las 27 letras</h1>
+      <p>Lengua de Señas Peruana</p>
+    </div>
+  </header>
 
-<main class="una-columna">
   <section class="tarjeta" id="permiso">
     <h2>Antes de empezar</h2>
     <p>Se guardan los 21 puntos de la mano durante unos segundos. <strong>Nunca el video ni la cara.</strong> Los ejemplos servirán para que la página aprenda a revisar cada letra.</p>
@@ -83,6 +89,7 @@
     <p class="nota">Los ejemplos quedan guardados en este navegador hasta que los borres, aunque se cierre la página.</p>
   </section>
 </main>
-<script type="module" src="js/ejemplos.js?v=10"></script>
+</div>
+<script type="module" src="js/ejemplos.js?v=11"></script>
 </body>
 </html>

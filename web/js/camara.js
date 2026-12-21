@@ -112,7 +112,7 @@ export class Camara {
     if (!p) return;
     const grosor = lienzo.width / 130;
     for (const [dedo, idx] of Object.entries(DEDOS)) {
-      ctx.strokeStyle = ctx.fillStyle = dedo === resaltado || resaltado === "mano" ? "#ff8a3d" : "#c9f158";
+      ctx.strokeStyle = ctx.fillStyle = dedo === resaltado || resaltado === "mano" ? "#ff8a3d" : "#5be3a5";
       ctx.lineWidth = dedo === resaltado ? grosor * 1.8 : grosor;
       ctx.beginPath();
       [0, ...idx].forEach((i, k) => ctx[k ? "lineTo" : "moveTo"](p[i].x * lienzo.width, p[i].y * lienzo.height));

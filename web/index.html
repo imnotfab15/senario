@@ -6,83 +6,119 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Practica el abecedario · Lengua de Señas Peruana</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="estilos.css?v=3">
+<link rel="stylesheet" href="marco.css?v=1">
+<link rel="stylesheet" href="estilos.css?v=4">
 </head>
 <body>
-<header>
-  <div>
-    <h1>Practica el abecedario</h1>
-    <p>Lengua de Señas Peruana</p>
-  </div>
-  <p class="borrador">Prototipo: revisado con una persona sorda; faltan pruebas con más personas</p>
-  <nav class="paginas" aria-label="Páginas">
-    <a href="./" aria-current="page">Practicar</a>
-    <a href="ejemplos.html">Guardar ejemplos</a>
-    <a href="revision.html">Hoja de revisión</a>
-  </nav>
-</header>
-
-<main>
-  <nav id="letras" aria-label="Elige una letra"></nav>
-
-  <section class="tarjeta modelo" aria-labelledby="titulo-letra">
-    <h2 id="titulo-letra"></h2>
-    <div id="dibujo"></div>
-    <p id="descripcion"></p>
-    <label class="opcion"><input type="checkbox" id="zurda"> Uso la mano izquierda</label>
-  </section>
-
-  <section class="tarjeta practica" aria-label="Cámara">
-    <div id="escena" class="espejo">
-      <video id="video" playsinline muted></video>
-      <canvas id="lienzo" aria-hidden="true"></canvas>
-      <div id="inicio">
-        <button id="encender" class="principal">Encender cámara</button>
-        <p>El video se analiza en este equipo. No se guarda ni se envía.</p>
+<div class="marco">
+  <aside class="lateral">
+    <a class="logo" href="./"><span aria-hidden="true">Ñ</span><span><b>Abecedario</b> LSP</span></a>
+    <nav class="menu" aria-label="Páginas">
+      <a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10m0-5.5v-1a1.5 1.5 0 0 1 3 0V10m0-5a1.5 1.5 0 0 1 3 0v6m0-3a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7c-3 0-4.500-1.500-6-4l-2.500-4a1.500 1.500 0 0 1 2.500-1.500L7 13"/></svg>Practicar</a>
+      <a href="ejemplos.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg>Guardar ejemplos</a>
+      <a href="revision.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17H6zM9 2.500h6V6H9zM9 11h6M9 15h4"/></svg>Hoja de revisión</a>
+    </nav>
+    <div class="aparte"><strong>No es toda la lengua</strong>El abecedario sirve para nombres y palabras sin seña. La lengua de señas también usa el rostro y el cuerpo.</div>
+  </aside>
+  <main class="contenido">
+    <header class="superior">
+      <div>
+        <h1>Practica el abecedario</h1>
+        <p>Lengua de Señas Peruana</p>
       </div>
-    </div>
-    <div id="progreso" aria-hidden="true"><span></span></div>
-    <p id="consejo" role="status" aria-live="polite">Enciende la cámara para empezar.</p>
-    <div class="pie">
-      <button id="siguiente">Siguiente letra</button>
-      <button id="apagar" hidden>Apagar cámara</button>
-      <span id="velocidad"></span>
-    </div>
-  </section>
+      <p class="borrador">Prototipo: revisado con una persona sorda; faltan pruebas con más personas</p>
+    </header>
 
-  <details class="tarjeta" id="pruebas">
-    <summary>Guardar ejemplos para medir si acierta</summary>
-    <p>Guarda los 21 puntos de la mano, nunca el video. Solo para mayores de edad que aceptaron participar.</p>
-    <label class="opcion"><input type="checkbox" id="consentimiento"> La persona es mayor de edad y aceptó</label>
-    <div class="campos">
-      <label>Código de la persona
-        <input id="codigo" maxlength="4" placeholder="P01" autocomplete="off">
-      </label>
-      <label>Qué va a hacer
-        <select id="intento">
-          <option value="correcta">La letra correcta</option>
-          <option value="indice">Un error con el índice</option>
-          <option value="medio">Un error con el medio</option>
-          <option value="anular">Un error con el anular</option>
-          <option value="menique">Un error con el meñique</option>
-          <option value="pulgar">Un error con el pulgar</option>
-          <option value="mano">Un error de posición de la mano</option>
-        </select>
-      </label>
-    </div>
-    <div class="pie">
-      <button id="grabar" class="principal">Guardar en 3 segundos</button>
-      <button id="descargar" disabled>Guardar archivo</button>
-      <button id="borrar" disabled>Borrar el último</button>
-    </div>
-    <p id="estado-pruebas" role="status">0 ejemplos. Se pierden si cierras la página sin descargarlos.</p>
-  </details>
-</main>
+    <section class="tarjeta cifras" aria-label="Tu avance">
+      <div class="cifra"><span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5 5L20 6.500"/></svg></span>
+        <div><b><span id="n-letras">0</span> <small>de 27</small></b><span>Letras practicadas</span></div></div>
+      <div class="cifra"><span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3.500 2M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z"/></svg></span>
+        <div><b id="n-hoy">0</b><span>Señas bien hechas hoy</span></div></div>
+      <div class="cifra"><span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></span>
+        <div><b id="n-dias">0</b><span>Días seguidos</span></div></div>
+    </section>
 
-<footer>
-  <p>El abecedario sirve para nombres y palabras sin seña. <strong>No es toda la lengua</strong>, que también usa el rostro y el cuerpo.</p>
-  <p>Letras según la guía del Ministerio de Educación del Perú (2015). Dibujos propios. Detección de la mano: MediaPipe, de Google.</p>
-</footer>
-<script type="module" src="js/app.js?v=15"></script>
+    <div class="tablero">
+      <section class="tarjeta modelo" aria-labelledby="titulo-letra">
+        <h2 id="titulo-letra"></h2>
+        <div id="dibujo"></div>
+        <p id="descripcion"></p>
+        <label class="opcion"><input type="checkbox" role="switch" class="interruptor" id="zurda"> Mano izquierda</label>
+        <button id="siguiente" class="principal">Siguiente letra <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+      </section>
+
+      <section class="tarjeta practica" aria-label="Cámara">
+        <div id="escena" class="espejo">
+          <video id="video" playsinline muted></video>
+          <canvas id="lienzo" aria-hidden="true"></canvas>
+          <div id="inicio">
+            <button id="encender" class="principal">Encender cámara</button>
+            <p>El video se analiza en este equipo. No se guarda ni se envía.</p>
+          </div>
+        </div>
+        <div id="progreso" aria-hidden="true"><span></span></div>
+        <p id="consejo" role="status" aria-live="polite">Enciende la cámara para empezar.</p>
+        <div class="pie">
+          <button id="apagar" hidden>Apagar cámara</button>
+          <span id="velocidad"></span>
+        </div>
+      </section>
+
+      <section class="tarjeta abecedario" aria-labelledby="titulo-abecedario">
+        <div class="titulo-fila">
+          <h2 id="titulo-abecedario">Elige una letra</h2>
+          <div class="filtros" id="filtros" role="group" aria-label="Qué letras mostrar">
+            <button data-filtro="todas" aria-pressed="true">Todas</button>
+            <button data-filtro="faltan" aria-pressed="false">Por practicar</button>
+            <button data-filtro="hechas" aria-pressed="false">Practicadas</button>
+          </div>
+        </div>
+        <nav id="letras" class="galeria" aria-labelledby="titulo-abecedario"></nav>
+        <p id="sin-letras" class="nota" hidden></p>
+      </section>
+
+      <section class="tarjeta semana" aria-labelledby="titulo-semana">
+        <h2 id="titulo-semana">Últimos 7 días</h2>
+        <p class="nota">Señas bien hechas por día</p>
+        <ul class="barras" id="barras"></ul>
+        <p class="nota">Tu avance se guarda solo en este navegador.</p>
+        <button id="borrar-avance" class="enlace">Borrar mi avance</button>
+      </section>
+    </div>
+
+    <details class="tarjeta" id="pruebas">
+      <summary>Guardar ejemplos para medir si acierta</summary>
+      <p>Guarda los 21 puntos de la mano, nunca el video. Solo para mayores de edad que aceptaron participar.</p>
+      <label class="opcion"><input type="checkbox" id="consentimiento"> La persona es mayor de edad y aceptó</label>
+      <div class="campos">
+        <label>Código de la persona
+          <input id="codigo" maxlength="4" placeholder="P01" autocomplete="off">
+        </label>
+        <label>Qué va a hacer
+          <select id="intento">
+            <option value="correcta">La letra correcta</option>
+            <option value="indice">Un error con el índice</option>
+            <option value="medio">Un error con el medio</option>
+            <option value="anular">Un error con el anular</option>
+            <option value="menique">Un error con el meñique</option>
+            <option value="pulgar">Un error con el pulgar</option>
+            <option value="mano">Un error de posición de la mano</option>
+          </select>
+        </label>
+      </div>
+      <div class="pie">
+        <button id="grabar" class="principal">Guardar en 3 segundos</button>
+        <button id="descargar" disabled>Guardar archivo</button>
+        <button id="borrar" disabled>Borrar el último</button>
+      </div>
+      <p id="estado-pruebas" role="status">0 ejemplos. Se pierden si cierras la página sin descargarlos.</p>
+    </details>
+
+    <footer class="creditos">
+      <p>Letras según la guía del Ministerio de Educación del Perú (2015). Imágenes hechas con inteligencia artificial. Detección de la mano: MediaPipe, de Google.</p>
+    </footer>
+  </main>
+</div>
+<script type="module" src="js/app.js?v=16"></script>
 </body>
 </html>

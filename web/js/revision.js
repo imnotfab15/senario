@@ -1,15 +1,15 @@
-// Arma la hoja de revisión con los mismos datos, dibujos y mensajes que usa la práctica.
+// Arma la hoja de revisión con los mismos datos, fotos y mensajes que usa la práctica.
 import { mensajesPosibles } from "./verificar.js?v=3";
 
 // Mensajes fijos de app.js e index.html que también ve la persona.
 const GENERALES = [
-  "Prototipo: ninguna persona sorda lo ha validado todavía",
+  "Prototipo: revisado con una persona sorda; faltan pruebas con más personas",
   "El video se analiza en este equipo. No se guarda ni se envía.",
   "Muestra la mano a la cámara.",
   "No veo tu mano. Acércala y busca buena luz.",
   "Así. Mantén la posición…",
   "¡Bien! Cumple lo que reviso de la L.",
-  "Los dedos parecen bien. No puedo ver el pulgar: compáralo con el dibujo.",
+  "Los dedos parecen bien. No puedo ver el pulgar: compáralo con la foto.",
   "El abecedario sirve para nombres y palabras sin seña. No es toda la lengua, que también usa el rostro y el cuerpo.",
 ];
 
@@ -60,7 +60,7 @@ document.getElementById("resto").append(...alfabeto.letras.filter((l) => !conReg
     el("td", { className: "estrecha", textContent: l.letra }),
     el("td", {}, l.descripcion,
       l.movimiento ? el("span", { className: "nota", textContent: " Tiene movimiento." }) : "",
-      l.lectura_dudosa ? el("span", {}, " ", el("span", { className: "dudosa", textContent: "dibujo poco claro" })) : ""),
+      l.lectura_dudosa ? el("span", {}, " ", el("span", { className: "dudosa", textContent: "foto poco clara" })) : ""),
     ...[0, 1, 2].map(() => el("td", { className: "marca" }, caja())),
     el("td", { className: "escribir" }))));
 document.getElementById("digrafos").textContent = alfabeto.digrafos;

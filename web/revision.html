@@ -6,16 +6,22 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Hoja de revisión · Abecedario de la LSP</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="revision.css?v=4">
+<link rel="stylesheet" href="marco.css?v=1">
+<link rel="stylesheet" href="revision.css?v=5">
 </head>
 <body>
+<div class="marco">
+  <aside class="lateral">
+    <a class="logo" href="./"><span aria-hidden="true">Ñ</span><span><b>Abecedario</b> LSP</span></a>
+    <nav class="menu" aria-label="Páginas">
+      <a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10m0-5.5v-1a1.5 1.5 0 0 1 3 0V10m0-5a1.5 1.5 0 0 1 3 0v6m0-3a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7c-3 0-4.500-1.500-6-4l-2.500-4a1.500 1.500 0 0 1 2.500-1.500L7 13"/></svg>Practicar</a>
+      <a href="ejemplos.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg>Guardar ejemplos</a>
+      <a href="revision.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17H6zM9 2.500h6V6H9zM9 11h6M9 15h4"/></svg>Hoja de revisión</a>
+    </nav>
+    <div class="aparte"><strong>No es toda la lengua</strong>El abecedario sirve para nombres y palabras sin seña. La lengua de señas también usa el rostro y el cuerpo.</div>
+  </aside>
 <main>
   <header>
-    <nav class="paginas" aria-label="Páginas">
-    <a href="./">Practicar</a>
-    <a href="ejemplos.html">Guardar ejemplos</a>
-    <a href="revision.html" aria-current="page">Hoja de revisión</a>
-  </nav>
     <h1>Hoja de revisión: abecedario de la Lengua de Señas Peruana</h1>
     <p>Gracias por revisar este proyecto. Es una página gratuita para practicar el abecedario con la cámara. Tu revisión decide qué se corrige antes de probarla con otras personas.</p>
     <p>Están las <strong>27 letras</strong>: cada una con su descripción y los mensajes que da la página cuando algo está mal.</p>
@@ -72,10 +78,11 @@
   </section>
 
   <footer>
-    <p>Fuente de las letras: Ministerio de Educación del Perú, <cite>Lengua de Señas Peruana</cite>, 2015, páginas 42, 69 y 70. Dibujos propios.</p>
+    <p>Fuente de las letras: Ministerio de Educación del Perú, <cite>Lengua de Señas Peruana</cite>, 2015, páginas 42, 69 y 70. Imágenes hechas con inteligencia artificial.</p>
     <button id="imprimir" type="button">Imprimir o guardar como PDF</button>
   </footer>
 </main>
-<script type="module" src="js/revision.js?v=15"></script>
+</div>
+<script type="module" src="js/revision.js?v=16"></script>
 </body>
 </html>
