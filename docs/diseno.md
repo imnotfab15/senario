@@ -1,7 +1,7 @@
 # Plataforma para aprender lengua de señas con la cámara
 
 - **Nombre:** pendiente
-- **Versión:** 0.15, borrador del 19 de diciembre de 2026
+- **Versión:** 0.16, borrador del 19 de diciembre de 2026
 - **Estado:** fase 0 completa, por validar. Prototipo de la [fase 1](fase1_prueba.md) construido, sin probar con personas.
 
 ## 1. Qué es
@@ -174,3 +174,4 @@ INCLUEDU (Perú), ELdeS (Uruguay), Hand Talk (Brasil), Comuseñas (Argentina), D
 | 2026-12-20 | 0.13: fotos generadas con IA para las 27 letras, con la piel igualada, con la S corregida; pendiente la revisión de R01 |
 | 2026-12-20 | 0.14: rediseño como tablero (gris azulado, blanco y negro), avance local por letra y por día, menú inferior en celular |
 | 2026-12-20 | 0.15: secciones Abecedario, Deletrear, Adivinar y Reto, y Repaso en Practicar; las herramientas internas salen del menú |
+| 2026-12-20 | 0.16: tipografía Poppins (licencia OFL) guardada en web/vendor/poppins, sin conexión a Google |

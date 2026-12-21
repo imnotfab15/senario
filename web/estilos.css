@@ -105,7 +105,7 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 .alfabeto button.lograda{background:var(--verde-claro)}
 .alfabeto button[aria-pressed=true]{background:var(--tinta);color:#fff}
 .letra-grande{display:flex;gap:16px;align-items:center;margin-bottom:14px}
-.letra-grande #letra{font-size:3rem;font-weight:700;line-height:1;min-width:1.4em;text-align:center}
+.letra-grande #letra{font-size:3rem;font-weight:600;line-height:1;min-width:1.4em;text-align:center}
 
 /* Repaso */
 .fila-entera{grid-column:1/-1;grid-row:2}

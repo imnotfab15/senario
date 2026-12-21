@@ -26,7 +26,7 @@ td.escribir{width:34%}
 .bloque{break-inside:avoid}
 .preguntas li{margin-bottom:44px}
 .parte{font-size:1.35rem;margin:28px 0 12px;padding-top:12px;border-top:3px solid var(--linea)}
-th.estrecha,td.estrecha{width:56px;font-size:1.3rem;font-weight:800;text-align:center}
+th.estrecha,td.estrecha{width:56px;font-size:1.3rem;font-weight:600;text-align:center}
 .dudosa{background:var(--ambar-claro);color:var(--ambar);border-radius:6px;padding:0 6px;font-size:.85rem;white-space:nowrap}
 footer{color:var(--suave);font-size:.9rem;border-top:1px solid var(--linea);padding-top:12px}
 button{font:inherit;border:0;border-radius:99px;padding:10px 20px;min-height:44px;background:var(--tinta);color:#fff;font-weight:600;cursor:pointer}
