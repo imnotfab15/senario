@@ -2,7 +2,7 @@
 
 Uso: .venv/Scripts/python -X utf8 -I herramientas/taller_dibujos.py
 Abre http://127.0.0.1:8125/ : la página dibuja cada mano en 3D con los puntos
-reales (data/referencias) y guarda las imágenes en web/dibujos/. Solo escucha en
+reales (data/referencias) y guarda las imágenes en data/dibujos/linea/. Solo escucha en
 este equipo (127.0.0.1) y solo acepta guardar imágenes con nombres de letra.
 """
 import http.server
@@ -17,7 +17,7 @@ import dibujar_manos as dm  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 PAGINA = Path(__file__).resolve().parent / "manos3d"
-SALIDA = RAIZ / "web" / "dibujos"
+SALIDA = RAIZ / "data" / "dibujos" / "linea"  # la página usa las fotos de igualar_piel.py
 PUERTO = 8125
 NOMBRE = re.compile(r"^/guardar/([A-Z]|enie|hoja\d)\.webp$")
 

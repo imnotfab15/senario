@@ -36,8 +36,8 @@ function elegir(i) {
   $("descripcion").textContent = l.descripcion;
   // Dibujos propios, hechos con los puntos de la mano de la persona sorda que revisó.
   const img = Object.assign(document.createElement("img"), {
-    src: `dibujos/${l.letra === "Ñ" ? "enie" : l.letra}.webp?v=3`,
-    alt: `Dibujo de la letra ${l.letra}`,
+    src: `dibujos/${l.letra === "Ñ" ? "enie" : l.letra}.webp?v=4`,
+    alt: `Imagen de la letra ${l.letra}`,
   });
   $("dibujo").replaceChildren(img);
   reiniciar();

@@ -43,12 +43,12 @@ La página bloquea toda conexión externa. El video no se guarda ni se envía.
 
 Más detalle: [diseño](docs/diseno.md), [alfabetos](docs/fase0_alfabetos.md) y [primera prueba](docs/fase1_prueba.md).
 
-## Dibujos
+## Imágenes de las letras
 
-Los dibujos de `web/dibujos/` son dibujos a línea (estilo lámina) hechos con los puntos reales de la persona sorda que revisó (no copian ninguna imagen). Para volver a generarlos:
+Las imágenes de `web/dibujos/` se generaron con inteligencia artificial, se corrigieron comparándolas con las señas grabadas de una persona sorda y todavía le falta revisarlas. Las hojas originales van en `data/dibujos/ia/hojas/`, fuera del repositorio. Este programa les iguala el tono de piel y recorta las 27 letras (necesita numpy y Pillow):
 
 ```
-.venv/Scripts/python -X utf8 -I herramientas/taller_dibujos.py
+python -X utf8 herramientas/igualar_piel.py
 ```
 
-Abre `http://127.0.0.1:8125/` y pulsa «Generar y guardar las 27». El taller solo escucha en este equipo.
+`herramientas/taller_dibujos.py` genera la versión anterior, a línea y con los puntos reales, en `data/dibujos/linea/`.

@@ -37,7 +37,7 @@ const { letras } = await (await fetch("lecciones/peru.json?v=8")).json();
 const alfabeto = await (await fetch("lecciones/peru_alfabeto.json?v=7")).json();
 for (const l of letras) {
   const figura = el("div");
-  figura.append(el("img", { src: `dibujos/${l.letra === "Ñ" ? "enie" : l.letra}.webp?v=3`, alt: `Dibujo de la letra ${l.letra}` }));
+  figura.append(el("img", { src: `dibujos/${l.letra === "Ñ" ? "enie" : l.letra}.webp?v=4`, alt: `Imagen de la letra ${l.letra}` }));
   const unicos = [...new Set(mensajesPosibles(l).map((m) => m.texto))];
   document.getElementById("letras").append(
     el("section", { className: "letra" },
@@ -48,7 +48,7 @@ for (const l of letras) {
           l.pulgar_oculto ? el("p", { className: "nota", textContent: "En esta letra la cámara no ve bien el pulgar. La página no lo califica." }) : "",
           el("p", { className: "opciones" }, "¿La seña es correcta en el Perú? ", opcion("Sí"), opcion("No"), opcion("Depende de la región")),
           l.movimiento ? el("p", { className: "nota", textContent: "Tiene movimiento." }) : "",
-          el("p", { className: "opciones" }, "¿Se entiende el dibujo? ", opcion("Sí"), opcion("No")))),
+          el("p", { className: "opciones" }, "¿Se entiende la imagen? ", opcion("Sí"), opcion("No")))),
       el("p", { textContent: "Mensajes que puede mostrar si algo está mal:" }),
       tabla(unicos),
       el("p", { textContent: "Comentarios:" }), el("span", { className: "linea" })));

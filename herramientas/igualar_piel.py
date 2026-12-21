@@ -1,10 +1,10 @@
-"""Iguala el tono de piel de las hojas de ilustraciones hechas con IA.
+"""Prepara las hojas de ilustraciones hechas con IA: iguala la piel y recorta las letras.
 
 Cada hoja salió con una piel distinta. Se mide la piel en Lab y se lleva la media y la
 variación de cada hoja a un mismo objetivo. Fondo, títulos, flechas y mangas no cambian.
 
 Uso (necesita numpy y Pillow):  python herramientas/igualar_piel.py
-Lee data/dibujos/ia/hojas/ y escribe data/dibujos/ia/iguales/<hoja>.png
+Lee data/dibujos/ia/hojas/ y escribe data/dibujos/ia/iguales/<hoja>.png y web/dibujos/<letra>.webp
 """
 from pathlib import Path
 
@@ -48,6 +48,33 @@ def medir(lab):
     return piel.mean(0), piel.std(0)
 
 
+# Por hoja: letras y, de cada fila, desde y hasta qué altura está la mano (sin el título).
+HOJAS = {
+    "A-J": ("ABCDEFGHIJ", [(42, 332), (378, 668)]),
+    "K-S": ("KLMNÑOPQRS", [(73, 412), (488, 828)]),
+    "T-Z": ("TUVWXYZ", [(42, 332), (378, 668)]),
+}
+LADO = 512
+
+
+def recortar(img, nombre, salida):
+    letras, filas = HOJAS[nombre]
+    ancho = img.shape[1] / 5
+    for i, letra in enumerate(letras):
+        y0, y1 = filas[i // 5]
+        c = i % 5
+        celda = img[y0:y1, round(c * ancho) + 4 : round((c + 1) * ancho) - 4]
+        alto, an = celda.shape[:2]
+        falta = max(0, alto - an)
+        # si el brazo sale por un costado, la mano se pega a ese costado y el blanco va al otro
+        izq = (celda[:, :3].min(2) < 200).mean()
+        der = (celda[:, -3:].min(2) < 200).mean()
+        antes = 0 if izq > max(der, 0.03) else falta if der > 0.03 else falta // 2
+        celda = np.pad(celda, ((0, 0), (antes, falta - antes), (0, 0)), constant_values=255)
+        archivo = "enie" if letra == "Ñ" else letra
+        Image.fromarray(celda).resize((LADO, LADO), Image.LANCZOS).save(salida / f"{archivo}.webp", quality=88, method=6)
+
+
 def main():
     hojas = {p.stem: a_lab(np.asarray(Image.open(p).convert("RGB")) / 255) for p in sorted((CARPETA / "hojas").iterdir())}
     medidas = {k: medir(v) for k, v in hojas.items()}
@@ -62,7 +89,13 @@ def main():
         w = peso_piel(lab)[..., None]
         res = lab + (nuevo - lab) * w
         print(k, "antes", m.round(1), d.round(1), "| después", medir(res)[0].round(1))
-        Image.fromarray((a_rgb(res) * 255 + 0.5).astype(np.uint8)).save(salida / f"{k}.png")
+        # el fondo casi blanco pasa a blanco puro, para que no se note el recorte
+        fondo = suave(res[..., 0], 95, 98) * (1 - suave(np.hypot(res[..., 1], res[..., 2]), 2, 5))
+        rgb = a_rgb(res)
+        rgb = rgb + (1 - rgb) * fondo[..., None]
+        img = (rgb * 255 + 0.5).astype(np.uint8)
+        Image.fromarray(img).save(salida / f"{k}.png")
+        recortar(img, k, CARPETA.parents[2] / "web" / "dibujos")
 
 
 if __name__ == "__main__":
