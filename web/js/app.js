@@ -1,6 +1,5 @@
 import { Camara, comoLista, entregar, hoy } from "./camara.js";
 import { verificar, recorrido, MOVIMIENTO } from "./verificar.js?v=3";
-import { dibujar } from "./dibujo.js?v=2";
 
 const $ = (id) => document.getElementById(id);
 const video = $("video");
@@ -35,14 +34,15 @@ function elegir(i) {
   [...$("letras").children].forEach((b, j) => b.setAttribute("aria-pressed", j === i));
   $("titulo-letra").textContent = `Letra ${l.letra}`;
   $("descripcion").textContent = l.descripcion;
-  // Solo hay dibujo propio para las formas que dibujo.js sabe trazar.
-  $("dibujo").innerHTML = tieneDibujo(l) ? dibujar(l) : `<p class="nota">Esta letra aún no tiene dibujo: guíate por la descripción.</p>`;
+  // Dibujos propios, hechos con los puntos de la mano de la persona sorda que revisó.
+  const img = Object.assign(document.createElement("img"), {
+    src: `dibujos/${l.letra === "Ñ" ? "enie" : l.letra}.svg?v=1`,
+    alt: `Dibujo de la letra ${l.letra}`,
+  });
+  $("dibujo").replaceChildren(img);
   reiniciar();
   aviso(camara.encendida ? "Muestra la mano a la cámara." : "Enciende la cámara para empezar.");
 }
-
-const tieneDibujo = (l) =>
-  ["afuera", "cruzado", "junto_indice", "debajo"].includes(l.pulgar) && Object.keys(l.dedos).length === 4;
 
 function reiniciar() {
   desde = null;

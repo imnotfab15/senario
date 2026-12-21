@@ -42,3 +42,13 @@ La página bloquea toda conexión externa. El video no se guarda ni se envía.
 - Cálculo de resultados: `.venv\Scripts\python -X utf8 -m unittest discover -s analisis`.
 
 Más detalle: [diseño](docs/diseno.md), [alfabetos](docs/fase0_alfabetos.md) y [primera prueba](docs/fase1_prueba.md).
+
+## Dibujos
+
+Los dibujos de `web/dibujos/` se generan con `herramientas/dibujar_manos.py` a partir de los puntos de la mano de la persona sorda que revisó (no copian ninguna imagen):
+
+```
+.venv/Scripts/python -X utf8 -I herramientas/dibujar_manos.py
+```
+
+También deja referencias en PNG en `data/dibujos/` para ilustrarlas con IA; ver [prompt_ilustraciones.md](docs/prompt_ilustraciones.md).
