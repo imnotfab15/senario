@@ -1,5 +1,5 @@
 // El recuadro de la cámara: botones, mensajes y barra de progreso.
-import { Camara } from "./camara.js?v=2";
+import { Camara } from "./camara.js?v=3";
 import { $ } from "./comun.js?v=1";
 
 export function aviso(texto, clase = "") {

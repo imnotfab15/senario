@@ -1,0 +1,27 @@
+<h2 class="sr-only">Cuatro paletas de color para Señario, aplicadas al ícono Visor y a una versión reducida de la página</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+.ps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pm{font-family:Poppins,sans-serif;background:var(--f);color:var(--t);border-radius:12px;padding:16px;font-size:12px}
+.pm .w{background:#fff;border-radius:10px;padding:12px}
+.pm .r{display:flex;align-items:center;gap:12px}
+.pm .big{font-size:24px;font-weight:600;line-height:1.1}
+.pm .cta{background:var(--p);color:var(--s);border-radius:99px;padding:8px 14px;font-weight:500}
+.pm .on{background:var(--c);color:var(--t);border-radius:8px;padding:6px 10px;font-weight:600}
+.pm .sw i{width:28px;height:28px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.12)}
+</style>
+<div class="ps" id="ps"></div>
+<script>
+const P=[
+['Cobalto y mango','#2342d9','#ffffff','#ffc23d','#e8eefb','#dbe4ff','#111a3a'],
+['Terracota y crema','#b93f26','#fff3e4','#ffc48a','#f6eee5','#f8dfd0','#2e1a14'],
+['Petróleo y coral','#0e5257','#ffffff','#ff9a7a','#e5efee','#cfe5e3','#0c2b2e'],
+['Amarillo y azul noche','#ffc83d','#14213d','#14213d','#eef1f5','#fff0c4','#14213d']];
+document.getElementById('ps').innerHTML=P.map(([n,p,h,a,f,c,t],i)=>`<div><div class="pm" style="--p:${i==3?t:p};--s:${i==3?'#ffffff':h};--f:${f};--c:${c};--t:${t}">
+<div class="r"><svg width="76" height="76" viewBox="0 0 96 96" style="flex:none" aria-hidden="true"><rect width="96" height="96" rx="22" fill="${p}"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="${a}" stroke-width="7" d="M16 31V23A7 7 0 0 1 23 16H31M65 16H73A7 7 0 0 1 80 23V31M80 65V73A7 7 0 0 1 73 80H65M31 80H23A7 7 0 0 1 16 73V65"/><path stroke="${h}" stroke-width="7.5" d="M40.5 36V54M49.5 31V54M58.5 34V54M67 42V56M29 50L40 63"/></g><path d="M36.75 50H70.75V56A15 15 0 0 1 55.75 71H51A15 15 0 0 1 37 63Z" fill="${h}"/></svg><span class="big">Señario</span></div>
+<div class="w" style="margin-top:14px"><div class="r" style="justify-content:space-between"><span class="on">Practicar</span><span>Abecedario</span><span>Reto</span></div>
+<div style="height:8px;border-radius:4px;background:var(--c);margin:14px 0"><div style="width:62%;height:8px;border-radius:4px;background:${i==3?p:'var(--p)'}"></div></div>
+<div class="r" style="justify-content:space-between"><span><b style="font-weight:600;font-size:18px">17</b> de 27 letras</span><span class="cta">Siguiente letra</span></div></div>
+<div class="r sw" style="margin-top:14px;gap:8px">${[...new Set([p,a,c,f,t])].map(x=>`<i style="background:${x}"></i>`).join('')}</div></div>
+<button style="width:100%;margin-top:8px" onclick="sendPrompt('Elijo la paleta ${n}.')">${n} ↗</button></div>`).join('');
+</script>

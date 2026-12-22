@@ -1,6 +1,6 @@
 import { $, el, foto, cargarLeccion, mezclar, anotarBien, anotarFallo } from "./comun.js?v=1";
 import { Revisor } from "./revisor.js?v=1";
-import { aviso, progreso, montarCamara, enfocar } from "./pantalla.js?v=2";
+import { aviso, progreso, montarCamara, enfocar } from "./pantalla.js?v=3";
 
 const TOTAL = 10, TIEMPO_MS = 20000, PAUSA_MS = 1200, RESPUESTA_MS = 3500;
 let letras, ronda = [], n = -1, resultados = [], queda = 0, antes = 0, jugando = false;

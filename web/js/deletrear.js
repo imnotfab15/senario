@@ -1,6 +1,6 @@
 import { $, el, foto, cargarLeccion, deletrear, anotarBien, anotarFallo } from "./comun.js?v=1";
 import { Revisor } from "./revisor.js?v=1";
-import { aviso, progreso, montarCamara, enfocar } from "./pantalla.js?v=2";
+import { aviso, progreso, montarCamara, enfocar } from "./pantalla.js?v=3";
 
 const PAUSA_MS = 1100; // para leer el mensaje antes de pasar a la siguiente letra
 const POR_LETRA_MS = 1200;

@@ -1,5 +1,5 @@
 // Guarda ejemplos de referencia de las 27 letras, sin calificarlos.
-import { Camara, comoLista, entregar, hoy } from "./camara.js?v=2";
+import { Camara, comoLista, entregar, hoy } from "./camara.js?v=3";
 
 const $ = (id) => document.getElementById(id);
 const CLAVE = "senas_referencias_v1";

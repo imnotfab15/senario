@@ -101,7 +101,7 @@ export class Camara {
     this.programar();
   }
 
-  // Dibuja los 21 puntos. resaltado: dedo en naranja, o "mano" para toda la mano.
+  // Dibuja los 21 puntos. resaltado: dedo en rojo, o "mano" para toda la mano.
   pintar(p, resaltado = null) {
     const { lienzo, ctx, video } = this;
     if (lienzo.width !== video.videoWidth) {
@@ -112,7 +112,7 @@ export class Camara {
     if (!p) return;
     const grosor = lienzo.width / 130;
     for (const [dedo, idx] of Object.entries(DEDOS)) {
-      ctx.strokeStyle = ctx.fillStyle = dedo === resaltado || resaltado === "mano" ? "#ff8a3d" : "#5be3a5";
+      ctx.strokeStyle = ctx.fillStyle = dedo === resaltado || resaltado === "mano" ? "#ff5a36" : "#ffc83d";
       ctx.lineWidth = dedo === resaltado ? grosor * 1.8 : grosor;
       ctx.beginPath();
       [0, ...idx].forEach((i, k) => ctx[k ? "lineTo" : "moveTo"](p[i].x * lienzo.width, p[i].y * lienzo.height));

@@ -4,14 +4,14 @@
 h1{font-size:1.3rem;font-weight:600;line-height:1.25}
 h2{font-size:1.05rem;font-weight:600}
 .superior p{color:var(--suave);font-size:.9rem}
-.superior .borrador{background:var(--ambar-claro);color:var(--ambar);padding:6px 12px;border-radius:99px;font-size:.8rem}
+.superior .borrador{background:var(--marca-claro);color:var(--tinta);padding:6px 12px;border-radius:99px;font-size:.8rem}
 
 /* Botones y campos */
 button,input,select{font:inherit;color:inherit}
 button{border:0;border-radius:99px;padding:10px 18px;min-height:44px;background:var(--campo);font-weight:500;cursor:pointer}
 button:hover{background:#dfe5ed}
 button.principal{background:var(--tinta);color:#fff}
-button.principal:hover{background:#2b2d38}
+button.principal:hover{background:#24365e}
 button:disabled{opacity:.45;cursor:default}
 .pie{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
 #velocidad{margin-left:auto;color:var(--suave);font-size:.8rem}
@@ -63,8 +63,8 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 .espejo #video,.espejo #lienzo{transform:scaleX(-1)}
 #inicio{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;color:#fff;text-align:center;padding:16px;background:var(--tinta)}
 #inicio p{font-size:.88rem;color:#c9ced8}
-#inicio .principal{background:#fff;color:var(--tinta)}
-#inicio .principal:hover{background:#dfe5ed}
+#inicio .principal{background:var(--marca);color:var(--tinta)}
+#inicio .principal:hover{background:#ffd76e}
 #progreso{height:6px;background:var(--campo);border-radius:3px;margin:14px 0 12px;overflow:hidden}
 #progreso span{display:block;height:100%;width:100%;background:#12a566;transform:scaleX(0);transform-origin:left}
 #consejo{font-size:1.1rem;font-weight:500;min-height:3.4em;display:flex;align-items:center;padding:8px 16px;border-radius:12px;background:var(--panel)}
@@ -81,7 +81,7 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 .galeria button{position:relative;border:1px solid var(--linea);border-radius:12px;background:#fff;padding:6px 4px;display:grid;justify-items:center;font-weight:600;line-height:1.3}
 .galeria button:hover{border-color:#858d9c}
 .galeria img{width:52px;height:52px;object-fit:contain}
-.galeria button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.galeria button[aria-pressed=true]{background:var(--marca);border-color:var(--tinta)}
 .galeria button[aria-pressed=true] img{background:#fff;border-radius:8px}
 .galeria .lograda::after{content:"✓";position:absolute;top:4px;right:4px;width:18px;height:18px;border-radius:50%;background:#0a7347;color:#fff;font-size:.68rem;display:grid;place-content:center}
 
@@ -103,7 +103,7 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 .alfabeto button{min-width:0;border-radius:12px;padding:6px 2px;display:grid;justify-items:center;line-height:1.15;background:#fff;font-size:1.1rem;font-weight:600}
 .alfabeto small{font-size:.7rem;font-weight:400;min-height:1em}
 .alfabeto button.lograda{background:var(--verde-claro)}
-.alfabeto button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.alfabeto button[aria-pressed=true]{background:var(--marca);box-shadow:inset 0 0 0 1px var(--tinta)}
 .letra-grande{display:flex;gap:16px;align-items:center;margin-bottom:14px}
 .letra-grande #letra{font-size:3rem;font-weight:600;line-height:1;min-width:1.4em;text-align:center}
 
@@ -144,8 +144,8 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 .marcador{display:flex;justify-content:space-between;gap:12px}
 .marcador b{font-weight:600}
 .marcador span{color:var(--suave);font-variant-numeric:tabular-nums}
-.barra{height:6px;background:var(--campo);border-radius:3px;margin:10px 0 14px;overflow:hidden}
-.barra span{display:block;height:100%;background:var(--tinta);transform-origin:left}
+.barra{height:8px;background:var(--marca-claro);border-radius:3px;margin:10px 0 14px;overflow:hidden}
+.barra span{display:block;height:100%;background:var(--marca);transform-origin:left}
 #avance-juego span{transform:scaleX(0)}
 .juego,.final{width:100%;max-width:640px;margin:0 auto}
 .grande{display:block;width:100%;height:min(44vh,360px);object-fit:contain}
