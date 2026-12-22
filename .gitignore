@@ -3,3 +3,5 @@ data/
 __pycache__/
 ejemplos_*.json
 .cert/
+marca/propuestas/disenos/fotos/
+marca/propuestas/disenos/letra/
