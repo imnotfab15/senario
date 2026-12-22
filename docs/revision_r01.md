@@ -2,6 +2,8 @@
 
 **Fecha:** 2026-12-20. Persona sorda, con las cuatro casillas de permiso marcadas en la página de ejemplos (sin ellas no se guarda nada).
 
+**Permiso para publicar:** lo dio el 2026-12-22, según informó Fabiana. Aparece solo como R01; sus ejemplos no se publican.
+
 ## Correcciones
 
 | Letra | Qué dijo | Qué se cambió |

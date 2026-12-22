@@ -1,66 +1,74 @@
 # Señario
 
-Página gratuita para practicar el abecedario de la Lengua de Señas Peruana con la cámara. Está en prototipo: revisa las 27 letras, con reglas hechas a partir de los ejemplos de **una** persona sorda. Falta probarla con más personas (ver [reglas_27.md](docs/reglas_27.md)).
+**Practica el abecedario de la Lengua de Señas Peruana (LSP) con la cámara.** Haces la seña y la página te dice qué dedo corregir. Es gratuita, funciona en el navegador y tu video nunca sale de tu equipo.
 
-## Abrirla
+**[Abrir Señario](https://imnotfab15.github.io/senario/)**
 
-```powershell
-python -m http.server 8124 --bind 127.0.0.1 --directory C:\PORTAFOLIO\senas\web
-```
+![Practicar: la letra U y el aviso «Cierra más el medio», con ese dedo marcado en rojo](docs/capturas/practicar.webp)
 
-Luego entra a http://localhost:8124. La cámara solo funciona en `localhost` o con https.
+*La mano de la captura es una foto de prueba.*
 
-### Desde el celular
+> **Prototipo.** Las reglas se ajustaron con los ejemplos de **una** persona sorda. Todavía no se ha medido cuánto acierta con otras personas, y las fotos de las 27 letras están pendientes de su revisión.
 
-El celular debe estar en el mismo wifi. Ejecuta:
+## El problema
 
-```powershell
-cd C:\PORTAFOLIO\senas
-.venv\Scripts\python herramientas\servidor_celular.py
-```
+Un video o una lámina muestran la seña, pero no te dicen si la estás haciendo bien. Señario mira tu mano y da una corrección concreta, como «Cierra más el medio».
 
-Abre en el celular la dirección https que aparece. Desde el celular, «Enviar a la laptop» guarda los ejemplos en `data/referencias` o `data/ejemplos`. El certificado es propio de esta laptop, así que el navegador avisará que no es privado: es esperado. La clave se guarda en `.cert`, fuera del repositorio. Cierra el servidor con Ctrl+C al terminar.
+## Qué puedes hacer
+
+| Sección | Para qué sirve |
+|---|---|
+| Practicar | Haz una letra y recibe correcciones. Sugiere cuáles repasar según tus errores |
+| Abecedario | Mira las 27 letras en grande |
+| Deletrear | Escribe tu nombre y hazlo letra por letra. El nombre no se guarda |
+| Adivinar | Mira una seña y elige la letra, sin cámara |
+| Reto | Haz 10 letras de memoria, con 20 segundos para cada una |
+
+![Abecedario con las fotos de las letras](docs/capturas/abecedario.webp)
 
 ## Cómo funciona
 
-1. MediaPipe ubica 21 puntos de la mano, dentro del navegador.
+1. [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) ubica 21 puntos de la mano, dentro del navegador.
 2. [mano.js](web/js/mano.js) mide cuánto se dobla cada dedo y dónde está el pulgar.
-3. [verificar.js](web/js/verificar.js) compara esas medidas con la letra pedida y elige qué corregir primero.
-4. Las letras están en [peru.json](web/lecciones/peru.json), separadas del programa.
+3. [verificar.js](web/js/verificar.js) compara esas medidas con las reglas de la letra y elige qué corregir primero. J, Ñ, S y Z también revisan el movimiento.
 
-La página bloquea toda conexión externa. El video no se guarda ni se envía.
+Está hecho con HTML, CSS y JavaScript, sin frameworks ni servidor propio.
 
-## Secciones
+## Decisiones
 
-- **Practicar**: la cámara revisa una letra y sugiere cuáles repasar según tus errores.
-- **Abecedario**: las 27 letras en grande.
-- **Deletrear**: escribe un nombre y hazlo letra por letra. El nombre no se guarda.
-- **Adivinar**: mira una seña y elige la letra. No usa la cámara.
-- **Reto**: 10 letras de memoria, con 20 segundos para cada una.
+- **Reglas en vez de una red entrenada.** Con los ejemplos de una sola persona no alcanza para entrenar un modelo confiable. Las reglas, además, permiten decir *qué* corregir.
+- **Privacidad.** El video se analiza en el equipo, y la página bloquea las conexiones a otros sitios. El avance se guarda solo en tu navegador.
+- **Revisión con una persona sorda.** Indicó, por ejemplo, que la S lleva movimiento, aunque la guía oficial la dibuja quieta, y que M, N y Ñ se hacen con la mano hacia abajo.
+- **Medir antes de prometer.** Las metas de la prueba con personas nuevas se fijaron [antes de hacerla](docs/fase1_prueba.md).
 
-## Herramientas internas
+## Qué falta
 
-No están en el menú; se abren con su dirección.
+- Que la persona sorda revise las 27 fotos.
+- Probarlo con al menos 5 personas que no participaron en el ajuste.
+- Pasar del abecedario a palabras y frases, y después a otros países.
 
-- http://localhost:8124/?medir: muestra en Practicar el panel para guardar ejemplos de la prueba con personas (Fase 1).
+Más detalle: [diseño](docs/diseno.md), [reglas y límites](docs/reglas_27.md) y [comparación de alfabetos](docs/fase0_alfabetos.md).
 
-- [ejemplos.html](web/ejemplos.html): guarda ejemplos de referencia de las 27 letras, sin calificarlos. Solo puntos de la mano, nunca video.
-- [revision.html](web/revision.html): hoja para que una persona sorda o docente revise las 27 letras, las fotos y los textos.
-- [evaluar.py](analisis/evaluar.py): calcula si la prueba con personas cumple las metas.
+## Créditos y uso de IA
 
-## Pruebas
+Proyecto de **Fabiana Pineda**, estudiante de Ingeniería de Sistemas: decisiones de producto y de diseño, coordinación de la revisión con la persona sorda y pruebas en laptop e iPhone.
 
-- Reglas: abre http://localhost:8124/pruebas/. Usa manos simuladas: comprueba la lógica, **no** la precisión con personas.
-- Cálculo de resultados: `.venv\Scripts\python -X utf8 -m unittest discover -s analisis`.
+- El código y la documentación se hicieron con ayuda de Claude Code.
+- Las fotos de las manos se generaron con IA y se corrigieron comparándolas con las señas de la persona sorda.
+- La persona sorda que colaboró aparece de forma anónima y dio su permiso. Sus ejemplos no están en este repositorio.
 
-Más detalle: [diseño](docs/diseno.md), [alfabetos](docs/fase0_alfabetos.md) y [primera prueba](docs/fase1_prueba.md).
+Terceros: MediaPipe (Apache-2.0) y Familjen Grotesk y Poppins (SIL OFL 1.1). Sus licencias están en `web/vendor/`.
 
-## Imágenes de las letras
+## Ejecutarlo en tu equipo
 
-Las imágenes de `web/dibujos/` se generaron con inteligencia artificial, se corrigieron comparándolas con las señas grabadas de una persona sorda y todavía le falta revisarlas. Las hojas originales van en `data/dibujos/ia/hojas/`, fuera del repositorio. Este programa les iguala el tono de piel y recorta las 27 letras (necesita numpy y Pillow):
+Necesitas Python. Desde la carpeta del proyecto:
 
 ```
-python -X utf8 herramientas/igualar_piel.py
+python -m http.server 8124 --bind 127.0.0.1 --directory web
 ```
 
-`herramientas/taller_dibujos.py` genera la versión anterior, a línea y con los puntos reales, en `data/dibujos/linea/`.
+Luego abre http://localhost:8124. La cámara solo funciona en `localhost` o con https. Para probarlo en un celular del mismo wifi, usa `python herramientas/servidor_celular.py`, que crea un certificado propio (necesita OpenSSL).
+
+**Pruebas:** abre http://localhost:8124/pruebas/ para las reglas. Usan manos simuladas: comprueban la lógica, no la precisión con personas. El cálculo de resultados se prueba con `python -m unittest discover -s analisis`.
+
+**Herramientas internas**, que no se publican en el sitio: [ejemplos.html](web/ejemplos.html) guarda puntos de la mano (nunca video) y [revision.html](web/revision.html) es la hoja de revisión.

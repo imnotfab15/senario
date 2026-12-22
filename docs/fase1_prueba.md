@@ -56,7 +56,7 @@ En al menos 4 de las 5 letras: aprueba 85 % o más de las correctas, aprueba 5 %
 Guarda los archivos descargados en `data/ejemplos` y ejecuta:
 
 ```powershell
-cd C:\PORTAFOLIO\senas
+cd senas
 .venv\Scripts\python -X utf8 analisis\evaluar.py --salida docs\resultados_fase1.md
 ```
 
