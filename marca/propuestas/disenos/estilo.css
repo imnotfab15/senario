@@ -75,3 +75,7 @@ body[data-d] .ficha:has(.ops){display:flex;align-items:stretch}.ops{grid-templat
 body[data-d] :is(.visor,.fotos,.adivina){width:100%;height:100%;margin:0}.fotos{grid-template-columns:repeat(3,1fr);gap:8px;padding:8px}.escena{border-radius:20px}.visor i{width:36px;height:36px;border-width:5px;top:16px;left:16px}.visor i:nth-child(n+2){margin:0}.visor i:nth-child(2),.visor i:nth-child(3){right:16px}.visor i:nth-child(3),.visor i:nth-child(4){bottom:16px}
 .tira{height:64px;padding:8px;border-radius:18px;gap:8px}.letras button{flex:0 0 44px}.letras.con button{flex:0 0 78px;gap:4px}.letras.con img{width:36px;height:36px}.tira label{font-size:0;padding:0;gap:0}.tira input{width:104px;height:46px;font-size:16px;padding:0 10px}.pasos{gap:4px}.pasos li{font-size:15px;border-radius:8px}}
 @media(prefers-reduced-motion:no-preference){button,.menu a{transition:background .15s,color .15s}}
+.ficha>.lamina,.escena>.lamina{display:contents}
+.ficha>.lamina>img{flex:1;min-height:0;width:100%;object-fit:contain;background:#fff;border-radius:16px}
+[data-d="2"] .ficha>.lamina>img{margin-left:auto;width:calc(100% - 150px)}
+@media(max-width:900px){body[data-d] .ficha>.lamina>img{grid-area:1/1/4/2;width:120px;height:132px;margin:0}}

@@ -3,7 +3,7 @@ const desc = Object.fromEntries(LETRAS), TODAS = LETRAS.map((x) => x[0]);
 let s = "practicar", letra = "A", nombre = "LUCÍA", paso = 0, resp = null;
 const TIT = { practicar: "Practicar", abecedario: "Abecedario", deletrear: "Deletrea tu nombre", adivinar: "Adivina la letra", reto: "Reto de memoria" };
 const camara = (t) => `<div class="visor"><i></i><i></i><i></i><i></i><button class="ppal" data-cam>${t}</button><p id="msj">El video se analiza en este equipo. No se guarda ni se envía.</p></div>`;
-const ficha = (l, boton) => `<strong class="grande">${l}</strong><img src="${foto(l)}" alt="Seña de la letra ${l}"><p>${desc[l]}</p>${boton}`;
+const ficha = (l, boton) => `<strong class="grande">${l}</strong><div class="lamina"><img src="${foto(l)}" alt="Seña de la letra ${l}"></div><p>${desc[l]}</p>${boton}`;
 const pasos = (n) => `<ol class="pasos">${[...Array(10)].map((_, i) => `<li class="${i < n ? "ok" : i === n ? "ya" : ""}">${i + 1}</li>`).join("")}</ol>`;
 const JUEGO = [["V", "UVWR"], ["C", "OCQG"], ["Y", "IYLU"], ["M", "NÑMP"]];
 const limpio = (t) => [...t.toUpperCase().replace(/Ñ/g, "\u0001").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\u0001/g, "Ñ").replace(/[^A-ZÑ]/g, "")];
@@ -28,7 +28,7 @@ function pintar() {
     $("nombre").onchange = (e) => { nombre = e.target.value; pintar(); };
   } else if (s === "adivinar") {
     const [ok, ops] = JUEGO[paso % 4];
-    $("escena").innerHTML = `<img class="adivina" src="${foto(ok)}" alt="Seña por adivinar">`;
+    $("escena").innerHTML = `<div class="lamina"><img class="adivina" src="${foto(ok)}" alt="Seña por adivinar"></div>`;
     $("ficha").innerHTML = `<h2>¿Qué letra es?</h2><div class="ops">${[...ops].map((o) => `<button data-op="${o}" ${resp ? "disabled" : ""} class="${resp ? (o === ok ? "bien" : o === resp ? "mal" : "") : ""}">${o}</button>`).join("")}</div><p>${resp ? (resp === ok ? `¡Bien! Es la ${ok}.` : `Es la ${ok}, no la ${resp}.`) : "Mira la seña y elige una."}</p><button class="ppal" data-otra ${resp ? "" : "disabled"}>Siguiente seña</button>`;
     $("tira").innerHTML = pasos(paso);
   } else {
@@ -53,4 +53,4 @@ document.addEventListener("click", (e) => {
   const y = document.querySelector(".fotos")?.scrollTop; pintar(); if (y && s === "abecedario") document.querySelector(".fotos").scrollTop = y;
 });
 const q = new URLSearchParams(location.search); if (q.get("d")) document.body.dataset.d = q.get("d"); if (TIT[q.get("s")]) s = q.get("s");
-document.querySelector(`.prueba [data-d="${document.body.dataset.d}"]`).setAttribute("aria-pressed", true); pintar();
+document.querySelector(`.prueba [data-d="${document.body.dataset.d}"]`)?.setAttribute("aria-pressed", true); pintar();

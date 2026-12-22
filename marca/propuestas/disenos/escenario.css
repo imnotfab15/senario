@@ -1,0 +1,46 @@
+@font-face{font-family:Bricolage;font-weight:200 800;src:url(letra/bricolage.woff2)}
+@font-face{font-family:Familjen;font-weight:400 700;src:url(letra/familjen.woff2)}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(letra/figtree.woff2)}
+@font-face{font-family:Instrument;font-weight:400 700;src:url(letra/instrument.woff2)}
+@font-face{font-family:Anybody;font-weight:100 900;font-stretch:50% 150%;src:url(letra/anybody.woff2)}
+/* --f fondo, --e escenario, --c ficha y franja, --o botones, --sol acento, --noche texto sobre el acento, --lam fondo de la foto */
+body[data-c=petroleo]{--f:#07323c;--e:#04222a;--c:#0d4350;--o:#175565;--b:#1c6072;--riel:#1c6072;--borde:#7fb0bb;--t:#f1fafb;--s:#b9d8de;--sol:#ff8562;--noche:#2b0c03;--lam:#ffe6dc;--ok:#ffc2ae}
+body[data-c=granate]{--f:#4a0d1f;--e:#2e0612;--c:#62142c;--o:#7a1f3a;--b:#872642;--riel:#872642;--borde:#d598a8;--t:#fff3f1;--s:#f0c4c9;--sol:#ffb347;--noche:#33100a;--lam:#ffeeda;--ok:#ffd79c}
+body[data-c=selva]{--f:#143524;--e:#0a2115;--c:#1e4732;--o:#2a5a41;--b:#31664b;--riel:#31664b;--borde:#93b8a3;--t:#f5f8ef;--s:#c5d8ca;--sol:#ff9d3c;--noche:#2b1300;--lam:#fdf0dc;--ok:#ffcb95}
+body[data-c=cobalto]{--f:#0a47c9;--e:#052a80;--c:#083bab;--o:#1c5be0;--b:#1c5be0;--riel:#052a80;--borde:#a9c4ff;--t:#fff;--s:#e6eeff;--sol:#ffd84a;--noche:#04225f;--lam:#fff;--ok:#ffe78f}
+body[data-t=bricolage]{--tit:Bricolage;--tx:Instrument;--pt:800;--esp:-.045em}
+body[data-t=familjen]{--tit:Familjen;--tx:Familjen;--pt:700;--esp:-.04em}
+body[data-t=anybody]{--tit:Anybody;--tx:Figtree;--pt:800;--esp:-.03em}
+body[data-t=anybody] :is(.grande,.logo,.ficha h2,h1,.avance b,.reloj b,.ops button){font-stretch:125%}
+body[data-c]{font-family:var(--tx),sans-serif}
+:is(.grande,.logo b,.ficha h2,h1,.avance b,.reloj b,.letras button,.ops button,.pasos li,.fotos b){font-family:var(--tit),sans-serif;font-weight:var(--pt)!important}
+.prueba{gap:36px;font-family:Figtree,sans-serif;height:52px}.prueba div{display:flex;align-items:center;gap:4px}.prueba b{margin-right:8px}
+.ico{width:52px;height:52px;flex:none}
+[data-c] .app{background:var(--f)}
+[data-c] .menu a[aria-current]{color:var(--noche)}
+[data-c] .ficha{background:var(--c);width:370px;padding:22px 24px 24px}
+[data-c] .grande{letter-spacing:var(--esp)}
+[data-c] .grande:not(.sola){font-size:148px;line-height:.78;padding:6px 0 4px;color:var(--sol)}
+[data-c] .sola{font-size:clamp(190px,38vh,300px);color:var(--sol)}
+[data-c] .ficha h2{font-size:38px;line-height:1.05;letter-spacing:-.03em}
+[data-c] .ficha p,[data-c] .visor p{color:var(--s)}[data-c] .ficha p{color:var(--t)}
+[data-c] .ops button{font-size:64px}[data-c] .letras button{font-size:25px}[data-c] .pasos li{font-size:24px}
+/* La foto trae fondo blanco: al multiplicarla toma el tono claro de la lámina y deja de deslumbrar. */
+[data-c] .ficha>img{background:none;mix-blend-mode:multiply;border-radius:0;height:100%;flex:none}
+.lamina{flex:1;min-height:0;background:var(--lam);border-radius:18px;overflow:hidden;isolation:isolate;padding:8px 8px 0}
+.lamina img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;mix-blend-mode:multiply}
+[data-c] .escena .lamina{position:absolute;inset:20px 410px 20px 20px;padding:20px 20px 0}
+[data-c] .visor,[data-c] .fotos{width:calc(100% - 410px)}
+[data-c] .fotos button{background:var(--lam);isolation:isolate;color:var(--tl,#1c1c1c);font-size:28px}[data-c] .fotos img{mix-blend-mode:multiply}
+[data-c] .letras.con button{isolation:isolate}[data-c] .letras.con img{background:var(--lam)}
+[data-c] .pasos .ok{background:var(--b);color:var(--ok)}[data-c] .pasos li{color:var(--s)}[data-c] .pasos .ya{color:var(--noche)}
+[data-c] .avance{font-size:15px}[data-c] .avance b{font-size:38px;line-height:1}
+[data-c] .fotos{scrollbar-color:var(--borde) transparent}
+@media(max-height:760px) and (min-width:901px){[data-c] .grande:not(.sola){font-size:124px}[data-c] .ficha{padding:18px 22px 20px}[data-c] .ops button{font-size:56px}}
+@media(max-width:900px){
+.prueba{height:auto;flex-direction:column;gap:2px;padding:4px}.prueba b{display:none}.prueba button{padding:4px 9px}
+body[data-c] .ficha{padding:12px;width:auto}body[data-c] .lamina{grid-area:1/1/4/2;width:120px;height:136px}body[data-c] .escena .lamina{position:static;width:100%;height:100%}
+body[data-c] :is(.visor,.fotos){width:100%}body[data-c] .grande:not(.sola){font-size:60px}body[data-c] .sola{font-size:120px}body[data-c] .ops button{font-size:34px}body[data-c] .ficha h2{font-size:26px}[data-c] .letras button{font-size:22px}[data-c] .pasos li{font-size:17px}[data-c] .fotos button{font-size:22px}}
+[data-c] .lamina{display:block!important}[data-c] .lamina>img,body[data-c] .ficha>.lamina>img{width:100%;height:100%;margin:0;background:none;border-radius:0;padding:0}
+/* Sin transición: al cambiar de tema los botones no deben quedar a medio color. */
+[data-c] :is(button,.menu a){transition:none}
