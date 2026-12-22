@@ -1,6 +1,6 @@
 // Pruebas con manos simuladas. Comprueban la lógica, no la precisión con personas.
 import { verificar, recorrido, mensajesPosibles, NOMBRES_MEDIDAS } from "../js/verificar.js?v=3";
-import { deletrear, mezclar, opciones, repaso } from "../js/comun.js?v=1";
+import { deletrear, mezclar, opciones, repaso } from "../js/comun.js?v=2";
 import { Revisor } from "../js/revisor.js?v=1";
 const { letras } = await (await fetch("../lecciones/peru.json")).json();
 const L = Object.fromEntries(letras.map((l) => [l.letra, l]));

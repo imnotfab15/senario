@@ -1,7 +1,7 @@
 """Prepara las hojas de ilustraciones hechas con IA: iguala la piel y recorta las letras.
 
 Cada hoja salió con una piel distinta. Se mide la piel en Lab y se lleva la media y la
-variación de cada hoja a un mismo objetivo. Fondo, títulos, flechas y mangas no cambian.
+variación de cada hoja a un mismo objetivo. Las flechas moradas pasan al azul noche de la marca.
 
 Uso (necesita numpy y Pillow):  python herramientas/igualar_piel.py
 Lee data/dibujos/ia/hojas/ y sueltas/ (letras que reemplazan a las de su hoja) y escribe data/dibujos/ia/iguales/<hoja>.png y web/dibujos/<letra>.webp
@@ -9,7 +9,7 @@ Lee data/dibujos/ia/hojas/ y sueltas/ (letras que reemplazan a las de su hoja) y
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 CARPETA = Path(__file__).resolve().parent.parent / "data" / "dibujos" / "ia"
 M = np.array([[0.4124564, 0.3575761, 0.1804375], [0.2126729, 0.7151522, 0.0721750], [0.0193339, 0.1191920, 0.9503041]])
@@ -48,6 +48,29 @@ def medir(lab):
     return piel.mean(0), piel.std(0)
 
 
+AZUL_NOCHE = (20, 33, 61)  # el color de la marca, #14213d
+
+
+def flechas_azules(img):
+    """Cambia el morado de las flechas por azul noche. En los bordes, solo la parte morada de la mezcla."""
+    lab = a_lab(img / 255)
+    morado = (lab[..., 2] < -20) & (lab[..., 1] > 8)
+    if morado.sum() < 200:
+        return img
+    base = np.median(img[lab[..., 2] < np.percentile(lab[morado][:, 2], 40)], 0)
+    # Lo que hay detrás (blanco o piel) se estima con el valor más amarillo de alrededor.
+    b = lab[..., 2]
+    detras = np.asarray(Image.fromarray(np.clip(b * 2 + 128, 0, 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(13))) / 2 - 64
+    detras = np.maximum(detras, 0)
+    parte = np.clip((detras - b) / (detras - a_lab(base / 255)[2]), 0, 1)
+    cerca = Image.fromarray((morado * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(1))
+    croma = np.hypot(lab[..., 1], b)
+    blanco = suave(lab[..., 0], 88, 95) * (1 - suave(croma, 5, 12))  # el fondo no se toca
+    parte = suave(parte, 0.08, 0.8) * np.asarray(cerca) / 255 * (1 - blanco)
+    nuevo = img + parte[..., None] * (np.array(AZUL_NOCHE) - base)
+    return (np.clip(nuevo, 0, 255) + 0.5).astype(np.uint8)
+
+
 # Por hoja: letras y, de cada fila, desde y hasta qué altura está la mano (sin el título).
 HOJAS = {
     "A-J": ("ABCDEFGHIJ", [(42, 332), (378, 668)]),
@@ -77,7 +100,6 @@ def recortar(img, nombre, salida):
 
 # Letras en una imagen aparte: recorte cuadrado (x, y, lado) y flecha en puntos de control
 # de curvas de Bézier, en píxeles de la imagen original.
-MORADO = (108, 79, 216)
 SUELTAS = {
     "S": ((0, 130, 760), [
         [(245, 265), (215, 225), (75, 215), (75, 320)],
@@ -113,7 +135,7 @@ def flecha(img, curvas, grosor=11):
     u = (fin - np.array(curvas[-1][2], float)) / np.linalg.norm(fin - np.array(curvas[-1][2], float))
     n = np.array([-u[1], u[0]])
     d.polygon([tuple(q * k) for q in (fin + u * 34, fin + n * 21, fin - n * 21)], fill=255)
-    img.paste(MORADO, (0, 0), capa.resize(img.size, Image.LANCZOS))
+    img.paste(AZUL_NOCHE, (0, 0), capa.resize(img.size, Image.LANCZOS))
 
 
 def main():
@@ -127,7 +149,7 @@ def main():
     web = CARPETA.parents[2] / "web" / "dibujos"
     for k, lab in hojas.items():
         print(k)
-        img = igualar(lab, media, desv)
+        img = flechas_azules(igualar(lab, media, desv))
         Image.fromarray(img).save(salida / f"{k}.png")
         recortar(img, k, web)
     for letra, ((x, y, lado), curvas) in SUELTAS.items():

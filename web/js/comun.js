@@ -5,7 +5,7 @@ export const el = (tag, props = {}, ...hijos) => {
   e.append(...hijos);
   return e;
 };
-export const foto = (letra) => `dibujos/${letra === "Ñ" ? "enie" : letra}.webp?v=5`;
+export const foto = (letra) => `dibujos/${letra === "Ñ" ? "enie" : letra}.webp?v=6`;
 
 export async function cargarLeccion() {
   const r = await fetch("lecciones/peru.json?v=8");

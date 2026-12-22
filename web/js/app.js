@@ -1,6 +1,6 @@
 import { comoLista, entregar, hoy } from "./camara.js?v=3";
 import { verificar } from "./verificar.js?v=3";
-import { $, el, foto, cargarLeccion, avance, anotarBien, anotarFallo, borrarAvance, fechaHace, hechasHace, repaso } from "./comun.js?v=1";
+import { $, el, foto, cargarLeccion, avance, anotarBien, anotarFallo, borrarAvance, fechaHace, hechasHace, repaso } from "./comun.js?v=2";
 import { Revisor, moda } from "./revisor.js?v=1";
 import { aviso, progreso, montarCamara } from "./pantalla.js?v=3";
 

@@ -1,4 +1,4 @@
-import { $, el, foto, cargarLeccion, mezclar, opciones, anotarLectura } from "./comun.js?v=1";
+import { $, el, foto, cargarLeccion, mezclar, opciones, anotarLectura } from "./comun.js?v=2";
 
 const TOTAL = 10;
 let L, todas, ronda, n, fallos, respondida;

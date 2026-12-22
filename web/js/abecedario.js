@@ -1,4 +1,4 @@
-import { $, el, foto, cargarLeccion, avance } from "./comun.js?v=1";
+import { $, el, foto, cargarLeccion, avance } from "./comun.js?v=2";
 
 cargarLeccion().then(({ letras }) => {
   $("fotos").append(...letras.map((l) => el("li", {},

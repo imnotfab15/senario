@@ -1,4 +1,4 @@
-import { $, el, foto, cargarLeccion, deletrear, anotarBien, anotarFallo } from "./comun.js?v=1";
+import { $, el, foto, cargarLeccion, deletrear, anotarBien, anotarFallo } from "./comun.js?v=2";
 import { Revisor } from "./revisor.js?v=1";
 import { aviso, progreso, montarCamara, enfocar } from "./pantalla.js?v=3";
 
