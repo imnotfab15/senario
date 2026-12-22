@@ -1,65 +1,60 @@
-# Señario
+# Señario 🖐️
 
-**Practica el abecedario de la Lengua de Señas Peruana (LSP) con la cámara.** Haces la seña y la página te dice qué dedo corregir. Es gratuita, funciona en el navegador y tu video nunca sale de tu equipo.
+**¿Sabes decir tu nombre con las manos?** Con Señario puedes practicar el abecedario de la Lengua de Señas Peruana (LSP) frente a tu cámara. Haces la letra y te dice qué dedo corregir.
 
-**[Abrir Señario](https://imnotfab15.github.io/senario/)**
+Es gratis, no pide registro y tu video nunca sale de tu equipo.
 
-![Practicar: la letra U y el aviso «Cierra más el medio», con ese dedo marcado en rojo](docs/capturas/practicar.webp)
+### 👉 [Pruébalo aquí](https://imnotfab15.github.io/senario/)
 
-*La mano de la captura es una foto de prueba.*
+> **Es un prototipo.** Las reglas salieron de los ejemplos de **una** persona sorda, que todavía debe revisar las 27 fotos. Aún no se ha medido cuánto acierta con otras personas.
 
-> **Prototipo.** Las reglas se ajustaron con los ejemplos de **una** persona sorda. Todavía no se ha medido cuánto acierta con otras personas, y las fotos de las 27 letras están pendientes de su revisión.
+## 👀 Qué vas a encontrar
 
-## El problema
+### Practicar: haz la letra y corrígela al momento
 
-Un video o una lámina muestran la seña, pero no te dicen si la estás haciendo bien. Señario mira tu mano y da una corrección concreta, como «Cierra más el medio».
+Marca en rojo el dedo que falla y te dice qué hacer con él. También sugiere qué letras repasar según tus errores.
 
-## Qué puedes hacer
+![Practicar: la cámara marca en rojo el dedo medio y el aviso dice «Cierra más el medio»](docs/capturas/practicar.webp)
 
-| Sección | Para qué sirve |
-|---|---|
-| Practicar | Haz una letra y recibe correcciones. Sugiere cuáles repasar según tus errores |
-| Abecedario | Mira las 27 letras en grande |
-| Deletrear | Escribe tu nombre y hazlo letra por letra. El nombre no se guarda |
-| Adivinar | Mira una seña y elige la letra, sin cámara |
-| Reto | Haz 10 letras de memoria, con 20 segundos para cada una |
+### Abecedario: las 27 letras en grande
 
-![Abecedario con las fotos de las letras](docs/capturas/abecedario.webp)
+Para mirar con calma antes de encender la cámara. Sí, la Ñ está incluida.
 
-## Cómo funciona
+![Abecedario: tarjetas con la foto de cada letra y la A ampliada al costado](docs/capturas/abecedario.webp)
+
+### Deletrear: empieza por tu nombre
+
+Escríbelo y hazlo letra por letra. Aquí voy por la B de Fabiana. Lo que escribes no se guarda.
+
+![Deletrear: el nombre Fabiana, con la F y la A completadas y la B en curso](docs/capturas/deletrear.webp)
+
+### Adivinar: ahora te toca leer
+
+Mira la seña y elige la letra. No necesitas cámara.
+
+![Adivinar: una seña y cuatro letras para elegir](docs/capturas/adivinar.webp)
+
+### Reto: 10 letras de memoria ⏱️
+
+Sin fotos de ayuda y con 20 segundos para cada una. Si te quedas en blanco, hay un botón de «No me acuerdo».
+
+![Reto: la letra C por hacer, con 8 segundos restantes](docs/capturas/reto.webp)
+
+### También en el celular 📱
+
+<img src="docs/capturas/celular.webp" alt="Practicar y Abecedario vistos en un celular" width="520">
+
+*En las capturas usé fotos de prueba en lugar de una persona frente a la cámara.*
+
+## ⚙️ Cómo funciona
 
 1. [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) ubica 21 puntos de la mano, dentro del navegador.
 2. [mano.js](web/js/mano.js) mide cuánto se dobla cada dedo y dónde está el pulgar.
 3. [verificar.js](web/js/verificar.js) compara esas medidas con las reglas de la letra y elige qué corregir primero. J, Ñ, S y Z también revisan el movimiento.
 
-Está hecho con HTML, CSS y JavaScript, sin frameworks ni servidor propio.
+Está hecho con HTML, CSS y JavaScript, sin frameworks ni servidor propio. Si quieres el detalle: [diseño](docs/diseno.md), [reglas y límites](docs/reglas_27.md) y [comparación de alfabetos](docs/fase0_alfabetos.md).
 
-## Decisiones
-
-- **Reglas en vez de una red entrenada.** Con los ejemplos de una sola persona no alcanza para entrenar un modelo confiable. Las reglas, además, permiten decir *qué* corregir.
-- **Privacidad.** El video se analiza en el equipo, y la página bloquea las conexiones a otros sitios. El avance se guarda solo en tu navegador.
-- **Revisión con una persona sorda.** Indicó, por ejemplo, que la S lleva movimiento, aunque la guía oficial la dibuja quieta, y que M, N y Ñ se hacen con la mano hacia abajo.
-- **Medir antes de prometer.** Las metas de la prueba con personas nuevas se fijaron [antes de hacerla](docs/fase1_prueba.md).
-
-## Qué falta
-
-- Que la persona sorda revise las 27 fotos.
-- Probarlo con al menos 5 personas que no participaron en el ajuste.
-- Pasar del abecedario a palabras y frases, y después a otros países.
-
-Más detalle: [diseño](docs/diseno.md), [reglas y límites](docs/reglas_27.md) y [comparación de alfabetos](docs/fase0_alfabetos.md).
-
-## Créditos y uso de IA
-
-Proyecto de **Fabiana Pineda**, estudiante de Ingeniería de Sistemas: decisiones de producto y de diseño, coordinación de la revisión con la persona sorda y pruebas en laptop e iPhone.
-
-- El código y la documentación se hicieron con ayuda de Claude Code.
-- Las fotos de las manos se generaron con IA y se corrigieron comparándolas con las señas de la persona sorda.
-- La persona sorda que colaboró aparece de forma anónima y dio su permiso. Sus ejemplos no están en este repositorio.
-
-Terceros: MediaPipe (Apache-2.0) y Familjen Grotesk y Poppins (SIL OFL 1.1). Sus licencias están en `web/vendor/`.
-
-## Ejecutarlo en tu equipo
+## 💻 Ejecutarlo en tu equipo
 
 Necesitas Python. Desde la carpeta del proyecto:
 
@@ -72,3 +67,15 @@ Luego abre http://localhost:8124. La cámara solo funciona en `localhost` o con 
 **Pruebas:** abre http://localhost:8124/pruebas/ para las reglas. Usan manos simuladas: comprueban la lógica, no la precisión con personas. El cálculo de resultados se prueba con `python -m unittest discover -s analisis`.
 
 **Herramientas internas**, que no se publican en el sitio: [ejemplos.html](web/ejemplos.html) guarda puntos de la mano (nunca video) y [revision.html](web/revision.html) es la hoja de revisión.
+
+## 💛 Créditos y uso de IA
+
+Me encargué de las decisiones de producto y de diseño, de coordinar la revisión con la persona sorda y de probarlo en laptop e iPhone.
+
+- El código y la documentación los hice con ayuda de Claude Code.
+- Las fotos de las manos se generaron con IA y se corrigieron comparándolas con las señas de la persona sorda.
+- Quien colaboró aparece de forma anónima y dio su permiso. Sus ejemplos no están en este repositorio. **Gracias por enseñarme.**
+
+Terceros: MediaPipe (Apache-2.0) y Familjen Grotesk y Poppins (SIL OFL 1.1). Sus licencias están en `web/vendor/`.
+
+**Fabiana Pineda** · [@imnotfab15](https://github.com/imnotfab15)
