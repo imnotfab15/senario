@@ -1,6 +1,7 @@
 import { $, el, foto, cargarLeccion, mezclar, anotarBien, anotarFallo } from "./comun.js?v=2";
 import { Revisor } from "./revisor.js?v=1";
-import { aviso, progreso, montarCamara, enfocar } from "./pantalla.js?v=3";
+import { aviso, progreso, montarCamara } from "./pantalla.js?v=4";
+import { pintarAvance, pintarPuntos } from "./marco.js?v=1";
 
 const TOTAL = 10, TIEMPO_MS = 20000, PAUSA_MS = 1200, RESPUESTA_MS = 3500;
 let letras, ronda = [], n = -1, resultados = [], queda = 0, antes = 0, jugando = false;
@@ -15,6 +16,7 @@ const revisor = new Revisor({
   aviso: sinPistas, progreso,
   alAprobar(l) {
     anotarBien(l.letra);
+    pintarAvance();
     cerrar(true);
     aviso(`¡Bien! Era la ${l.letra}.`, "bien");
   },
@@ -26,7 +28,6 @@ const camara = montarCamara({
     if (jugando) revisor.ver(r, ahora);
   },
   alEncender() {
-    enfocar("juego");
     if (n < 0) empezar();
     else aviso("Seguimos donde te quedaste.");
   },
@@ -42,9 +43,11 @@ function empezar() {
   pedir();
 }
 
+const puntos = () => pintarPuntos(TOTAL, resultados.map((r) => r.bien), n);
+
 function pedir() {
   const l = ronda[n];
-  $("cuenta").textContent = `Letra ${n + 1} de ${TOTAL}`;
+  puntos();
   $("letra").textContent = l.letra;
   $("letra").hidden = false;
   $("solucion").hidden = true;
@@ -60,7 +63,7 @@ function cerrar(bien) {
   jugando = false;
   $("saltar").disabled = true;
   resultados.push({ letra: ronda[n].letra, bien });
-  $("puntos").replaceChildren(...ronda.map((_, i) => el("li", { className: resultados[i] ? (resultados[i].bien ? "bien" : "mal") : "" })));
+  puntos();
   setTimeout(() => (++n < TOTAL ? pedir() : terminar()), bien ? PAUSA_MS : RESPUESTA_MS);
 }
 
@@ -69,8 +72,8 @@ function fallar(motivo) {
   cerrar(false);
   progreso(0);
   $("letra").hidden = true;
-  $("solucion").src = foto(l.letra);
-  $("solucion").alt = `Seña de la letra ${l.letra}`;
+  $("solucion").firstElementChild.src = foto(l.letra);
+  $("solucion").firstElementChild.alt = `Seña de la letra ${l.letra}`;
   $("solucion").hidden = false;
   $("pista").textContent = l.descripcion;
   aviso(`${motivo} Así se hace la ${l.letra}.`, "corregir");
@@ -86,6 +89,7 @@ function terminar() {
   $("repasar").replaceChildren(...mal.map(({ letra }) => el("li", {}, el("a", { href: `./?letra=${encodeURIComponent(letra)}` },
     el("img", { src: foto(letra), alt: "", width: 96, height: 96 }), el("b", { textContent: letra }), el("span", { textContent: "Practicar" })))));
   camara.apagar(false);
+  document.body.classList.remove("con-camara");
   $("inicio").hidden = false;
   $("apagar").hidden = true;
   $("otra").focus({ preventScroll: true });
@@ -112,6 +116,7 @@ $("otra").addEventListener("click", () => {
 cargarLeccion().then((d) => {
   letras = d.letras;
   $("encender").disabled = false;
+  puntos();
 }).catch((e) => {
   console.error(e);
   aviso("No se pudieron cargar las letras. Recarga la página.", "corregir");

@@ -1,7 +1,7 @@
 # Plataforma para aprender lengua de señas con la cámara
 
 - **Nombre:** pendiente
-- **Versión:** 0.18, borrador del 19 de diciembre de 2026
+- **Versión:** 0.19, borrador del 22 de diciembre de 2026
 - **Estado:** fase 0 completa, por validar. Prototipo de la [fase 1](fase1_prueba.md) construido, sin probar con personas.
 
 ## 1. Qué es
@@ -177,3 +177,4 @@ INCLUEDU (Perú), ELdeS (Uruguay), Hand Talk (Brasil), Comuseñas (Argentina), D
 | 2026-12-20 | 0.16: tipografía Poppins (licencia OFL) guardada en web/vendor/poppins, sin conexión a Google |
 | 2026-12-22 | 0.17: nombre Señario, ícono Visor (herramientas/iconos.py) y paleta amarillo #ffc83d y azul noche #14213d; amarillo solo como fondo, nunca como texto |
 | 2026-12-22 | 0.18: flechas de J, Ñ, S y Z en azul noche (igualar_piel.py las cambia al generar las fotos) |
+| 2026-12-22 | 0.19: rediseño «Escenario»: el marco mide siempre la ventana y las cinco secciones comparten escenario, ficha y franja; colores cobalto #0a47c9 y amarillo #ffd84a; letra Familjen Grotesk (OFL, en web/vendor/familjen); cifras, repaso y semana pasan al panel «Tu avance» (js/marco.js); ejemplos.html y revision.html conservan el aspecto anterior con interno.css |

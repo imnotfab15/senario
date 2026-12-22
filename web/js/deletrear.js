@@ -1,6 +1,7 @@
 import { $, el, foto, cargarLeccion, deletrear, anotarBien, anotarFallo } from "./comun.js?v=2";
 import { Revisor } from "./revisor.js?v=1";
-import { aviso, progreso, montarCamara, enfocar } from "./pantalla.js?v=3";
+import { aviso, progreso, montarCamara } from "./pantalla.js?v=4";
+import { pintarAvance, titular, centrar } from "./marco.js?v=1";
 
 const PAUSA_MS = 1100; // para leer el mensaje antes de pasar a la siguiente letra
 const POR_LETRA_MS = 1200;
@@ -10,6 +11,7 @@ const revisor = new Revisor({
   aviso, progreso,
   alAprobar(l) {
     anotarBien(l.letra);
+    pintarAvance();
     hechas.add(actual);
     pintar();
     espera = setTimeout(() => ir(siguiente()), PAUSA_MS);
@@ -21,7 +23,7 @@ const camara = montarCamara({
     if (actual < 0 || muestra) return camara.pintar(r.landmarks[0]);
     camara.pintar(r.landmarks[0], revisor.aprobada ? null : revisor.ver(r, ahora));
   },
-  alEncender: () => { enfocar("zona"); parar(); ir(siguiente()); },
+  alEncender: () => { parar(); ir(siguiente()); },
 });
 
 // Próxima letra pendiente después de la actual; -1 si ya están todas.
@@ -45,10 +47,13 @@ function escribir() {
   const dobles = ["LL", "RR"].filter((d) => texto.includes(d));
   $("dobles").hidden = !dobles.length;
   $("dobles").textContent = `${dobles.join(" y ")}: en la LSP se repite la letra con un movimiento corto al costado. La cámara revisa cada letra por separado.`;
-  $("ver").disabled = !letras.length;
+  $("ver").disabled = $("encender").disabled = !letras.length;
   $("zona").hidden = !letras.length;
   $("vacio").hidden = letras.length > 0;
-  if (letras.length) ir(siguiente());
+  $("reiniciar").hidden = true;
+  if (letras.length) return ir(siguiente());
+  progreso(0);
+  aviso("Escribe un nombre para empezar.");
 }
 
 function ir(i) {
@@ -75,13 +80,13 @@ function pintar() {
     if (i === actual) b.setAttribute("aria-current", "step");
     else b.removeAttribute("aria-current");
   });
-  const t = $("tira"), a = t.children[actual];
-  if (a) t.scrollLeft = a.offsetLeft - t.offsetLeft - (t.clientWidth - a.clientWidth) / 2;
+  if ($("tira").children[actual]) centrar($("tira"), $("tira").children[actual]);
+  $("reiniciar").hidden = !hechas.size;
   const total = letras.filter((l) => l !== " ").length;
   $("cuenta").textContent = `${hechas.size} de ${total} letras`;
   const l = letras[actual] ?? letras.findLast((x) => x !== " ");
   if (!l) return;
-  $("titulo-letra").textContent = `Letra ${l}`;
+  titular(l);
   $("dibujo").firstElementChild.src = foto(l);
   $("dibujo").firstElementChild.alt = `Seña de la letra ${l}`;
   $("descripcion").textContent = L[l].descripcion;
@@ -124,5 +129,5 @@ cargarLeccion().then((d) => {
   escribir();
 }).catch((e) => {
   console.error(e);
-  $("vacio").textContent = "No se pudieron cargar las letras. Recarga la página.";
+  $("vacio-texto").textContent = "No se pudieron cargar las letras. Recarga la página.";
 });

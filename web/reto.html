@@ -2,20 +2,21 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Reto · Señario</title>
-<meta name="theme-color" content="#eef1f5">
-<link rel="icon" href="icono.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<meta name="theme-color" content="#0a47c9">
+<link rel="icon" href="icono.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="iconos/icono-180.png?v=2">
 <link rel="manifest" href="senario.webmanifest">
-<link rel="stylesheet" href="marco.css?v=4">
-<link rel="stylesheet" href="estilos.css?v=9">
+<link rel="preload" href="vendor/familjen/familjen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="marco.css?v=5">
+<link rel="stylesheet" href="estilos.css?v=10">
 </head>
 <body>
 <div class="marco">
   <aside class="lateral">
-    <a class="logo" href="./"><img src="icono.svg" alt="" width="42" height="42"><b>Señario</b></a>
+    <a class="logo" href="./" aria-label="Señario, inicio"><img src="icono.svg?v=2" alt="" width="52" height="52"></a>
     <nav class="menu" aria-label="Secciones">
       <a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10m0-5.5v-1a1.5 1.5 0 0 1 3 0V10m0-5a1.5 1.5 0 0 1 3 0v6m0-3a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7c-3 0-4.500-1.500-6-4l-2.500-4a1.500 1.500 0 0 1 2.500-1.500L7 13"/></svg>Practicar</a>
       <a href="abecedario.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Abecedario</a>
@@ -23,58 +24,45 @@
       <a href="adivinar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM9.500 9.500a2.500 2.500 0 1 1 3.700 2.200c-.8.500-1.200 1-1.200 1.800M12 16.800v.2"/></svg>Adivinar</a>
       <a href="reto.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 5H4v1a4 4 0 0 0 4 4M16 5h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8M9.500 20c0-1.700 1-3 2.500-3s2.500 1.300 2.500 3"/></svg>Reto</a>
     </nav>
-    <div class="aparte"><strong>No es toda la lengua</strong>El abecedario sirve para nombres y palabras sin seña. La lengua de señas también usa el rostro y el cuerpo.</div>
+    <button class="avance" id="abrir-avance" aria-haspopup="dialog" hidden></button>
   </aside>
   <main class="contenido">
-    <header class="superior">
-      <div>
-        <h1>Reto</h1>
-        <p>10 letras al azar, sin ver la foto. Tienes 20 segundos para cada una.</p>
+    <h1>Reto de memoria</h1>
+    <div class="juego" id="juego">
+    <section class="escenario" aria-label="Cámara">
+      <div id="escena" class="espejo">
+        <video id="video" playsinline muted></video>
+        <canvas id="lienzo" aria-hidden="true"></canvas>
+        <div id="inicio" class="visor"><i></i><i></i><i></i><i></i>
+          <button id="encender" class="principal" disabled>Empezar el reto</button>
+          <p>El video se analiza en este equipo. No se guarda ni se envía.</p>
+        </div>
       </div>
-    </header>
-
-    <div class="tablero" id="juego">
-      <section class="tarjeta modelo pedida" aria-live="polite">
-        <div class="marcador"><b id="cuenta">10 letras</b><span id="tiempo">20 s</span></div>
-        <div class="barra" id="reloj" aria-hidden="true"><span></span></div>
-        <p id="letra" class="enorme">?</p>
-        <img id="solucion" class="solucion" hidden alt="" src="data:,">
-        <p id="pista">Aquí verás la letra que debes hacer. La foto aparece solo si no te sale.</p>
-        <ol class="puntos" id="puntos" aria-hidden="true"></ol>
-        <button id="saltar" class="ancho" disabled>No me acuerdo</button>
-      </section>
-
-      <section class="tarjeta practica" aria-label="Cámara">
-        <div id="escena" class="espejo">
-          <video id="video" playsinline muted></video>
-          <canvas id="lienzo" aria-hidden="true"></canvas>
-          <div id="inicio">
-            <button id="encender" class="principal" disabled>Empezar el reto</button>
-            <p>El video se analiza en este equipo. No se guarda ni se envía.</p>
-          </div>
-        </div>
+      <div class="estado">
         <div id="progreso" aria-hidden="true"><span></span></div>
-        <p id="consejo" role="status" aria-live="polite">Enciende la cámara para empezar.</p>
-        <div class="pie">
-          <button id="apagar" hidden>Apagar cámara</button>
-          <span id="velocidad"></span>
-        </div>
-      </section>
+        <p id="consejo" role="status" aria-live="polite">Son 10 letras, con 20 segundos para cada una.</p>
+        <span id="velocidad"></span>
+        <button id="apagar" hidden>Apagar cámara</button>
+      </div>
+    </section>
+    <section class="ficha pedida" aria-live="polite">
+      <p id="letra" class="gigante sola">?</p>
+      <div id="solucion" class="lamina" hidden><img alt="" src="data:,"></div>
+      <p id="pista">Aquí verás la letra que debes hacer. La foto aparece solo si no te sale.</p>
+      <div class="reloj" aria-hidden="true"><p id="tiempo">20 s</p><div class="barra" id="reloj"><span></span></div></div>
+      <button id="saltar" class="segundo" disabled>No me acuerdo</button>
+    </section>
     </div>
-    <p class="nota">Es un prototipo: si haces bien una letra y no la aprueba, puede ser error de la página.</p>
-    <section class="tarjeta final" id="final" hidden aria-live="polite">
-      <p class="nota">Tu resultado</p>
+    <section class="final" id="final" hidden aria-live="polite">
+      <p>Tu resultado</p>
       <p class="puntaje" id="puntaje"></p>
       <p id="resumen"></p>
       <ul class="fallidas" id="repasar"></ul>
       <button id="otra" class="principal">Jugar otra vez</button>
     </section>
-
-    <footer class="creditos">
-      <p>Letras según la guía del Ministerio de Educación del Perú (2015). Imágenes hechas con inteligencia artificial. Detección de la mano: MediaPipe, de Google.</p>
-    </footer>
+    <section class="franja" aria-label="Avance del reto"><ol class="puntos" id="puntos"></ol></section>
   </main>
 </div>
-<script type="module" src="js/reto.js?v=4"></script>
+<script type="module" src="js/reto.js?v=5"></script>
 </body>
 </html>

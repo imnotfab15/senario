@@ -1,12 +1,14 @@
 import { $, el, foto, cargarLeccion, mezclar, opciones, anotarLectura } from "./comun.js?v=2";
+import { pintarPuntos } from "./marco.js?v=1";
 
 const TOTAL = 10;
-let L, todas, ronda, n, fallos, respondida;
+let L, todas, ronda, n, fallos, resultados, respondida;
 
 function empezar() {
   ronda = mezclar(todas).slice(0, TOTAL);
   n = 0;
   fallos = [];
+  resultados = [];
   $("juego").hidden = false;
   $("final").hidden = true;
   preguntar();
@@ -15,9 +17,7 @@ function empezar() {
 function preguntar() {
   respondida = false;
   const letra = ronda[n];
-  $("cuenta").textContent = `Seña ${n + 1} de ${TOTAL}`;
-  $("aciertos").textContent = `${n - fallos.length} aciertos`;
-  $("avance-juego").firstElementChild.style.transform = `scaleX(${n / TOTAL})`;
+  pintarPuntos(TOTAL, resultados, n);
   $("foto").src = foto(letra);
   $("foto").alt = "Seña por adivinar";
   $("opciones").replaceChildren(...opciones(letra, todas).map((o) => {
@@ -25,9 +25,9 @@ function preguntar() {
     b.addEventListener("click", () => responder(o));
     return b;
   }));
-  $("respuesta").textContent = "¿Qué letra es?";
+  $("respuesta").textContent = "Mira la seña y elige una.";
   $("respuesta").className = "";
-  $("seguir").hidden = true;
+  $("seguir").disabled = true;
 }
 
 function responder(elegida) {
@@ -43,10 +43,10 @@ function responder(elegida) {
   }
   $("respuesta").textContent = bien ? `¡Bien! Es la ${letra}.` : `Es la ${letra}, no la ${elegida}. ${L[letra].descripcion}`;
   $("respuesta").className = bien ? "bien" : "corregir";
-  $("aciertos").textContent = `${n + 1 - fallos.length} aciertos`;
-  $("avance-juego").firstElementChild.style.transform = `scaleX(${(n + 1) / TOTAL})`;
-  $("seguir").firstChild.textContent = n + 1 < TOTAL ? "Siguiente " : "Ver resultado ";
-  $("seguir").hidden = false;
+  resultados.push(bien);
+  pintarPuntos(TOTAL, resultados, n);
+  $("seguir").textContent = n + 1 < TOTAL ? "Siguiente" : "Ver resultado";
+  $("seguir").disabled = false;
   $("seguir").focus({ preventScroll: true });
 }
 

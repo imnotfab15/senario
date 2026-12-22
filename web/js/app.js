@@ -1,11 +1,12 @@
-import { comoLista, entregar, hoy } from "./camara.js?v=3";
+import { comoLista, entregar, hoy } from "./camara.js?v=4";
 import { verificar } from "./verificar.js?v=3";
-import { $, el, foto, cargarLeccion, avance, anotarBien, anotarFallo, borrarAvance, fechaHace, hechasHace, repaso } from "./comun.js?v=2";
+import { $, el, foto, cargarLeccion, avance, anotarBien, anotarFallo } from "./comun.js?v=2";
 import { Revisor, moda } from "./revisor.js?v=1";
-import { aviso, progreso, montarCamara } from "./pantalla.js?v=3";
+import { aviso, progreso, montarCamara } from "./pantalla.js?v=4";
+import { pintarAvance, titular, marcarLetras, centrar } from "./marco.js?v=1";
 
 const video = $("video");
-let leccion, actual = 0, filtro = "todas";
+let leccion, actual = 0;
 let captura = null;
 const ejemplos = [];
 let descargado = true;
@@ -14,82 +15,37 @@ let descargado = true;
 async function cargar() {
   leccion = await cargarLeccion();
   $("letras").append(...leccion.letras.map((l, i) => {
-    const b = el("button", { type: "button" }, el("img", { src: foto(l.letra), alt: "", width: 52, height: 52 }), l.letra);
-    b.addEventListener("click", () => abrir(i));
+    const b = el("button", { type: "button", textContent: l.letra });
+    b.addEventListener("click", () => elegir(i));
     return b;
   }));
-  pintarAvance();
   // Desde el abecedario o los juegos se llega con ?letra=B
   const pedida = leccion.letras.findIndex((l) => l.letra === new URLSearchParams(location.search).get("letra"));
   elegir(Math.max(0, pedida));
-}
-
-function abrir(i) {
-  elegir(i);
-  if (matchMedia("(max-width:900px)").matches) $("titulo-letra").scrollIntoView({ block: "start" });
 }
 
 function elegir(i) {
   if (captura) return;
   actual = i;
   const l = leccion.letras[i];
-  [...$("letras").children].forEach((b, j) => b.setAttribute("aria-pressed", j === i));
-  $("titulo-letra").textContent = `Letra ${l.letra}`;
+  marcar();
+  centrar($("letras"), $("letras").children[i]);
+  titular(l.letra);
   $("descripcion").textContent = l.descripcion;
   $("dibujo").replaceChildren(el("img", { src: foto(l.letra), alt: `Imagen de la letra ${l.letra}` }));
   revisor.fijar(l);
   aviso(camara.encendida ? "Muestra la mano a la cámara." : "Enciende la cámara para empezar.");
 }
 
-// ---------- Avance ----------
-function pintarAvance() {
-  $("n-letras").textContent = Object.keys(avance.letras).length;
-  $("n-hoy").textContent = hechasHace(0);
-  // la racha sigue viva si hoy todavía no practicó, pero ayer sí
-  let i = hechasHace(0) ? 0 : 1, racha = 0;
-  while (hechasHace(i++)) racha++;
-  $("n-dias").textContent = racha;
-
-  const semana = [6, 5, 4, 3, 2, 1, 0].map((n) => ({ n, total: hechasHace(n), dia: fechaHace(n) }));
-  const tope = Math.max(1, ...semana.map((x) => x.total));
-  $("barras").replaceChildren(...semana.map(({ n, total, dia }) => {
-    const largo = dia.toLocaleDateString("es-PE", { weekday: "long", day: "numeric", month: "long" });
-    const barra = el("i");
-    barra.style.height = `${(100 * total) / tope}%`;
-    return el("li", { title: `${largo}: ${total}` },
-      el("b", { textContent: total || "" }),
-      el("span", { className: "via" }, barra),
-      el("span", { className: n ? "" : "hoy", textContent: n ? dia.toLocaleDateString("es-PE", { weekday: "short" }).slice(0, 3) : "hoy" }));
-  }));
-
-  $("repaso").replaceChildren(...repaso(leccion.letras.map((l) => l.letra)).map(({ letra, motivo }) => {
-    const b = el("button", { type: "button" }, el("img", { src: foto(letra), alt: "", width: 64, height: 64 }),
-      el("span", {}, el("b", { textContent: `Letra ${letra}` }), motivo));
-    b.addEventListener("click", () => {
-      elegir(leccion.letras.findIndex((l) => l.letra === letra));
-      $("titulo-letra").scrollIntoView({ block: "center" });
-    });
-    return el("li", {}, b);
-  }));
-  $("sin-repaso").hidden = $("repaso").children.length > 0;
-
-  let visibles = 0;
-  [...$("letras").children].forEach((b, j) => {
-    const { letra } = leccion.letras[j], hecha = letra in avance.letras;
-    b.classList.toggle("lograda", hecha);
-    b.setAttribute("aria-label", `Letra ${letra}${hecha ? ", practicada" : ""}`);
-    b.hidden = (filtro === "faltan" && hecha) || (filtro === "hechas" && !hecha);
-    if (!b.hidden) visibles++;
-  });
-  $("sin-letras").hidden = visibles > 0;
-  $("sin-letras").textContent = filtro === "hechas" ? "Aún no hay letras practicadas. Enciende la cámara y haz la primera." : "Ya practicaste las 27 letras.";
+function marcar() {
+  marcarLetras($("letras"), leccion.letras, actual, avance.letras);
 }
 
 // ---------- Cámara y revisión ----------
 const revisor = new Revisor({
   aviso, progreso,
-  alAprobar: (l) => { anotarBien(l.letra); pintarAvance(); },
-  alAtascar: (l, texto) => { anotarFallo(l.letra, texto); pintarAvance(); },
+  alAprobar: (l) => { anotarBien(l.letra); pintarAvance(); marcar(); },
+  alAtascar: (l, texto) => anotarFallo(l.letra, texto),
 });
 const camara = montarCamara({
   alCuadro(r, ahora) {
@@ -168,18 +124,7 @@ async function descargar() {
 // ---------- Eventos ----------
 $("siguiente").addEventListener("click", () => elegir((actual + 1) % leccion.letras.length));
 $("zurda").addEventListener("change", (e) => $("dibujo").classList.toggle("zurda", e.target.checked));
-$("filtros").addEventListener("click", (e) => {
-  const b = e.target.closest("button");
-  if (!b) return;
-  filtro = b.dataset.filtro;
-  [...$("filtros").children].forEach((x) => x.setAttribute("aria-pressed", x === b));
-  pintarAvance();
-});
-$("borrar-avance").addEventListener("click", () => {
-  if (!confirm("¿Borrar tu avance de este navegador? No se puede deshacer.")) return;
-  borrarAvance();
-  pintarAvance();
-});
+addEventListener("avance-borrado", marcar);
 // Herramienta interna para medir con personas: solo aparece al abrir la página con ?medir
 $("pruebas").hidden = !new URLSearchParams(location.search).has("medir");
 $("grabar").addEventListener("click", grabar);

@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-AMARILLO, NOCHE = "#ffc83d", "#14213d"
+AMARILLO, NOCHE = "#ffd84a", "#04225f"
 WEB = Path(__file__).resolve().parent.parent / "web"
 DEDOS = [((40.5, 36), (40.5, 54)), ((49.5, 31), (49.5, 54)), ((58.5, 34), (58.5, 54)), ((67, 42), (67, 56)), ((29, 50), (43.5, 64.5))]
 

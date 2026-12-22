@@ -1,5 +1,5 @@
 // El recuadro de la cámara: botones, mensajes y barra de progreso.
-import { Camara } from "./camara.js?v=3";
+import { Camara } from "./camara.js?v=4";
 import { $ } from "./comun.js?v=2";
 
 export function aviso(texto, clase = "") {
@@ -8,11 +8,6 @@ export function aviso(texto, clase = "") {
   c.className = clase;
 }
 export const progreso = (x) => ($("progreso").firstElementChild.style.transform = `scaleX(${x})`);
-
-// En el celular, deja a la vista la letra y la cámara a la vez.
-export function enfocar(id) {
-  if (matchMedia("(max-width:900px)").matches) $(id).scrollIntoView({ block: "start", behavior: "smooth" });
-}
 
 export function montarCamara({ alCuadro, alEncender, alApagar = () => {} }) {
   const camara = new Camara({
@@ -23,6 +18,7 @@ export function montarCamara({ alCuadro, alEncender, alApagar = () => {} }) {
     alApagar() {
       $("inicio").hidden = false;
       $("apagar").hidden = true;
+      document.body.classList.remove("con-camara");
       aviso("Cámara apagada.");
       alApagar();
     },
@@ -33,6 +29,7 @@ export function montarCamara({ alCuadro, alEncender, alApagar = () => {} }) {
       await camara.encender({ frontal: true, alEstado: aviso });
       $("inicio").hidden = true;
       $("apagar").hidden = false;
+      document.body.classList.add("con-camara");
       aviso("Muestra la mano a la cámara.");
       alEncender();
     } catch (e) {
