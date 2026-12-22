@@ -11,7 +11,7 @@
 <link rel="manifest" href="senario.webmanifest">
 <link rel="preload" href="vendor/familjen/familjen.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="marco.css?v=5">
-<link rel="stylesheet" href="estilos.css?v=11">
+<link rel="stylesheet" href="estilos.css?v=12">
 </head>
 <body>
 <div class="marco">
@@ -44,11 +44,11 @@
         <button id="apagar" hidden>Apagar cámara</button>
       </div>
     </section>
-    <section class="ficha" aria-labelledby="titulo-letra">
-      <div class="cabeza"><h2 id="titulo-letra" class="gigante"></h2>
-        <label class="opcion"><input type="checkbox" role="switch" class="interruptor" id="zurda"> Mano izquierda</label></div>
+    <section class="ficha con-mano" aria-labelledby="titulo-letra">
+      <h2 id="titulo-letra" class="gigante"></h2>
       <div id="dibujo" class="lamina"></div>
       <p id="descripcion"></p>
+      <label class="opcion">Mano izquierda <input type="checkbox" role="switch" class="interruptor" id="zurda"></label>
       <button id="siguiente" class="segundo">Siguiente letra</button>
     </section>
     <nav class="franja letras" id="letras" aria-label="Elige una letra"></nav>
